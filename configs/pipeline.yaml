@@ -19,6 +19,8 @@ simulator:
   chunk_size: 100000
   speed: 100           # hệ số tăng tốc theo event_time; 0 = tối đa (có rate limit)
   max_rate: 50000      # sự kiện/s khi speed = 0
+  metrics_port: 8001   # /metrics cho Prometheus (configs/prometheus.yml → host.docker.internal:8001)
+  log_interval_s: 5    # chu kỳ log progress (JSON)
   mode: producer       # producer | http
   fault_injection:
     enabled: false
