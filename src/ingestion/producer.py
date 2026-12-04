@@ -32,12 +32,16 @@ class EventProducer:
             self._hook(err, msg)
 
     def send(self, value, key):
-        """Đưa 1 message vào hàng đợi gửi. Hàng đợi đầy thì poll chờ giải phóng; lỗi khác ném KafkaException."""
+        """Đưa 1 message (dict C3) vào hàng đợi gửi."""
         payload = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        k = str(key).encode()
+        self.send_raw(payload, str(key).encode())
+
+    def send_raw(self, payload, key):
+        """Gửi payload JSON đã mã hoá sẵn (bytes) với key bytes. Hàng đợi đầy thì poll chờ giải phóng;
+        lỗi khác ném KafkaException."""
         while True:
             try:
-                self._p.produce(self.topic, payload, key=k, on_delivery=self._on_delivery)
+                self._p.produce(self.topic, payload, key=key, on_delivery=self._on_delivery)
                 break
             except BufferError:
                 self._p.poll(0.05)

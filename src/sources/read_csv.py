@@ -9,6 +9,7 @@ nào của ngày cần lọc và mọi dòng trong chunk đều sau ngày đó.
 """
 import io
 import itertools
+import os
 from dataclasses import dataclass
 
 import pyarrow as pa
@@ -55,7 +56,10 @@ def source_path(name):
 
 
 def open_source(name, buffer_size=8 << 20):
-    """Mở file nguồn trên MinIO dạng binary; BufferedReader cho readline tốc độ C thay vì vòng lặp Python của fsspec."""
+    """Mở file nguồn dạng binary: đường dẫn local nếu tồn tại (thử nhanh, test), không thì lake/raw/csv/<name> trên
+    MinIO; BufferedReader cho readline tốc độ C thay vì vòng lặp Python của fsspec."""
+    if os.path.isfile(name):
+        return open(name, "rb", buffering=buffer_size)
     return io.BufferedReader(filesystem().open(source_path(name), "rb", block_size=buffer_size), buffer_size)
 
 
@@ -64,13 +68,51 @@ def parse(lines):
     return pv.read_csv(io.BytesIO(b"\n".join(lines) + b"\n"), read_options=_READ, convert_options=_CONVERT)
 
 
+def skip_before(f, prefix, lineno, block_size=8 << 20):
+    """Bỏ qua các dòng có 10 byte đầu < prefix mà không parse: đọc theo khối, chỉ đếm b"\\n".
+
+    f đang đứng ở đầu một dòng và lineno là số dòng đã đọc. Đưa f về đầu dòng đầu tiên >= prefix (hoặc cuối file),
+    trả về số dòng đã đọc tới trước dòng đó, để số dòng vật lý (và event_id) giống hệt khi đọc tuần tự.
+    """
+    pos = f.tell()
+    carry = b""
+    while True:
+        block = f.read(block_size)
+        if not block:
+            break
+        data = carry + block
+        end = data.rfind(b"\n") + 1
+        if end == 0:
+            carry = data
+            continue
+        last = data[data.rfind(b"\n", 0, end - 1) + 1:end]
+        if last[:10] < prefix:  # cả khối trước ngày cần lọc (file sắp theo event_time)
+            lineno += data.count(b"\n", 0, end)
+            pos += end
+            carry = data[end:]
+            continue
+        i = 0
+        while data[i:i + 10] < prefix:
+            i = data.index(b"\n", i) + 1
+            lineno += 1
+        pos += i
+        break
+    f.seek(pos)
+    return lineno
+
+
 def iter_chunks(f, chunk_size=100_000, day=None):
-    """Sinh Chunk từ file-like binary f. day = "YYYY-MM-DD" thì chỉ giữ dòng của ngày đó."""
+    """Sinh Chunk từ file-like binary f. day = "YYYY-MM-DD" thì chỉ giữ dòng của ngày đó.
+
+    Có day và f seek được thì nhảy nhanh tới dòng đầu của ngày (skip_before) rồi mới đọc theo chunk.
+    """
     header = f.readline().rstrip(b"\r\n")
     if header != HEADER:
         raise ValueError(f"header không khớp C1: {header[:200]!r}")
     prefix = day.encode() if day else None
     lineno = 1
+    if prefix is not None and f.seekable():
+        lineno = skip_before(f, prefix, lineno)
     while True:
         raw = list(itertools.islice(f, chunk_size))
         if not raw:
