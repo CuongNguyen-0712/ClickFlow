@@ -21,7 +21,7 @@ Producer có registry Prometheus để xuất counters/histogram; simulator PR13
 
 ## TV2 ↔ TV3: wire schema và bảng Delta
 
-Đã đối chiếu đủ 12 tên trường C3 với `schemas.EVENT_COLUMNS`, các số nguyên signed 64 bit, UUID/null và timestamp có múi giờ. Ba khóa nullable vẫn bắt buộc có mặt. Kiểm thử C3 từ chối thiếu khóa, trường dư, số sai kiểu/ngoài miền, timestamp hoặc UUID sai. Các record tiêm lỗi qua đường raw không bị âm thầm coi là hợp lệ.
+Đã đối chiếu đủ 12 tên trường C3 với `schemas.EVENT_COLUMNS`, các số nguyên signed 64 bit, UUID/null và timestamp có múi giờ. Ba khóa nullable vẫn bắt buộc có mặt. Kiểm thử C3 từ chối thiếu khóa, trường dư, số sai kiểu/ngoài miền, timestamp hoặc UUID sai. Các record tiêm lỗi qua đường raw cần được đối chiếu riêng với các luật Storage. Review thực tế phát hiện bộ phân loại ở ref TV3 nêu trên chưa áp dụng toàn bộ độ chặt của C3 mới: payload thiếu brand được chuẩn hóa thành null, và event_id rỗng có thể có error_reason=None. Cả hai đều bị JSON Schema C3 mới từ chối. Đây là gap giao diện cần TV3 điều chỉnh/duyệt, không phải bằng chứng mọi vi phạm C3 đã đi vào quarantine.
 
 PR TV3 đọc Kafka value gốc thành chuỗi payload, bổ sung partition/offset, rồi phân loại trước khi ghi. `source_file` dùng trong kiểm tra dữ liệu và không được đưa vào 14 cột dữ liệu C4. C4 có thêm event_date; C5 có thêm ingest_date. Produced_at nullable ở Delta hiện hữu được giữ để tương thích dữ liệu cũ, mặc dù C3 mới yêu cầu giá trị lúc gửi.
 
@@ -35,6 +35,27 @@ Broker health/quorum/listener, acknowledgement producer và đối soát ID là 
 
 Phát hiện vận hành đã sửa trong BIG-23: Kafka có thể xác nhận tạo topic trước khi metadata đã đọc được ở client. Cần retry có hạn cho trạng thái metadata chưa sẵn sàng; lỗi khác hoặc drift phải thất bại rõ ràng. Việc xóa topic để né lỗi không phải phương án khắc phục.
 
+## Tái hiện gap C3 trên nhánh Storage hiện tại
+
+Đã kiểm tra lại trên ref tích lũy PR12 `6089b4fa452eab705ec4a2bce6900492cd6b6907` và BIG36 `c763e2f038fae73d7333c93ddf94186acd2bb6f0`. Cả hai bộ phân loại vẫn chấp nhận hai trường hợp dưới đây. Nhánh streaming gọi classify_records/UDF rồi đưa record có error_reason=null qua dedup/MERGE; không có lớp kiểm tra đủ khóa hoặc ID không rỗng bổ sung.
+
+```python
+import json
+from src.storage.quality_rules import classify_payload
+
+base = {"event_time": "2019-11-01T00:00:00Z", "event_type": "view", "product_id": 1,
+        "category_id": 2053013553056579841, "category_code": None, "brand": None,
+        "price": 1, "user_id": 42, "user_session": None, "event_id": "row-1",
+        "source_file": "2019-Nov.csv", "produced_at": "2026-12-08T08:00:00Z"}
+missing = dict(base)
+del missing["brand"]
+normalized, reason = classify_payload(json.dumps(missing))
+assert reason is None and json.loads(normalized)["brand"] is None
+assert classify_payload(json.dumps({**base, "event_id": ""}))[1] is None
+```
+
+Đây là khoảng lệch khi nâng hợp đồng C3 ở BIG-25; các ref TV3 nói trên vẫn dựa vào C3 cũ chỉ bắt buộc chín khóa. Review đã kiểm tra hàm và đường gọi; không thực thi ghi Spark để tạo một bằng chứng runtime giả. [Nguồn hàm ở ref PR12](https://github.com/CuongNguyen-0712/ClickFlow/blob/6089b4fa452eab705ec4a2bce6900492cd6b6907/src/storage/quality_rules.py) cho phép đối chiếu trước khi TV3 cập nhật.
+
 ## Phân loại kết luận
 
 | Nội dung | Kết luận review |
@@ -42,7 +63,7 @@ Phát hiện vận hành đã sửa trong BIG-23: Kafka có thể xác nhận t�
 | API Simulator → Producer | Đã đọc caller/subclass; giữ chữ ký đang được PR TV1 dùng |
 | C2 lỗi từng lô và 503 | Làm rõ kiểm tra nguyên lô so với kết quả delivery chưa rõ |
 | Key và partition | Đã sửa khác biệt mặc định Murmur2/CRC32; thêm regression test |
-| C3 → C4/C5 | Đối chiếu tên/kiểu/null/metadata và khóa khử trùng |
+| C3 → C4/C5 | Đã đối chiếu tên/kiểu/null/metadata/khóa; còn gap strict-C3: thiếu brand hoặc event_id rỗng được parser TV3 chấp nhận |
 | Tạo topic và metadata | Đã bổ sung chờ có hạn; smoke tạo/rerun thực tế |
 | Bảo đảm toàn pipeline | Cần đọc kết quả chạy và đúng đường đo; không suy từ riêng cờ idempotence |
 | Chữ ký thành viên / chạy bốn máy | Chưa có bằng chứng; giữ nguyên approval trong hợp đồng |

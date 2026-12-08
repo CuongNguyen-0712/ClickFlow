@@ -43,7 +43,7 @@ Nguồn: `contracts/source_csv.yaml`, thứ tự cột khớp `schemas.SOURCE_CO
 
 Nguồn: `contracts/collector_openapi.yaml` và `tests/test_collector_api.py`.
 
-`POST /events` nhận mảng 1–500 object C3. Kiểm tra toàn bộ lô trước khi enqueue; bất kỳ lỗi schema nào trả `400 {errors:[{index,field,message}]}` và không gửi phần tử nào. `index=-1` mô tả lỗi toàn lô. `202 {accepted:n}` chỉ trả khi đủ n sự kiện được Kafka xác nhận. `503` báo không xác nhận được cả lô; một phần có thể đã vào Kafka. Client retry phải giữ nguyên `event_id`, và downstream khử trùng bằng ID đó.
+`POST /events` nhận mảng 1–500 object C3. Kiểm tra toàn bộ lô trước khi enqueue; bất kỳ lỗi schema nào trả `400 {errors:[{index,field,message}]}` và không gửi phần tử nào. `field` chỉ có khi xác định được cột; lỗi toàn lô bắt buộc `index`, `message`, với `index=-1`. `202 {accepted:n}` chỉ trả khi đủ n sự kiện được Kafka xác nhận. `503` báo không xác nhận được cả lô; một phần có thể đã vào Kafka. Client retry phải giữ nguyên `event_id`, và downstream khử trùng bằng ID đó.
 
 `GET /health` kiểm tra API sống, độc lập với việc Kafka có sẵn. `GET /metrics` xuất Prometheus. Không suy ra readiness Kafka từ HTTP 200 của `/health`.
 
@@ -59,7 +59,7 @@ C3 chứa chín trường C1 cùng ba trường dưới đây. Tất cả 12 kh�
 | `source_file` | string không rỗng | Không | File nguồn; Storage dùng đối chiếu thời gian sự kiện |
 | `produced_at` | date-time có múi giờ | Không | Thời điểm gửi để đo độ trễ |
 
-Producer không tự tạo một `event_id` mới cho mỗi lần thử. Key không phải event_id: nhiều hành vi của cùng người dùng dùng chung `user_id`, còn mỗi sự kiện có ID riêng. Đường `send_raw` dành cho tiêm lỗi E6 có thể cố ý vi phạm C3; Storage phải giữ payload và phân loại vào C5.
+Producer không tự tạo một `event_id` mới cho mỗi lần thử. Key không phải event_id: nhiều hành vi của cùng người dùng dùng chung `user_id`, còn mỗi sự kiện có ID riêng. Đường `send_raw` dành cho tiêm lỗi E6 có thể cố ý vi phạm C3. C5 mô tả cách giữ payload và phân loại lỗi theo các luật chất lượng. Bộ phân loại Storage được review chưa cưỡng chế đầy đủ C3 mới: thiếu khóa nullable hoặc event_id rỗng có thể được chấp nhận; xem gap cụ thể trong review_ingestion_boundaries.md.
 
 ## E. C4 — Delta bronze
 
