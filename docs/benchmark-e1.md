@@ -52,3 +52,9 @@ queries và số lần thử lại enqueue để không che dấu tình trạng 
 
 Tham chiếu pinned SDK: [librdkafka2.6 topic propagation](https://github.com/confluentinc/librdkafka/blob/v2.6.0/INTRODUCTION.md#topic-metadata-propagation-for-newly-created-topics)
 và [Python2.6 Producer enqueue failure](https://github.com/confluentinc/confluent-kafka-python/blob/v2.6.0/src/confluent_kafka/src/Producer.c#L278-L309).
+
+Trước khi tạo Producer cho topic mới, create_topic còn gọi module dùng chung
+src/ingestion/topic_readiness.py: mỗi broker được liên hệ riêng và chỉ ghi nhận khi
+orig_broker_id đúng broker dự kiến; topic đủ partition, leader và ISR được thấy hai lần.
+Điều này tránh coi cache của một broker là bằng chứng cả cụm đã áp dụng metadata.
+Nếu delivery callback vẫn lỗi thì phép đo vẫn thất bại; không phát lại bản ghi đã enqueue.
