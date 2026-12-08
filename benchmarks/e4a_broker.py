@@ -1,6 +1,7 @@
 """E4a: stop one broker under paced load, restore it and audit Kafka plus isolated Delta."""
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -9,14 +10,15 @@ from collections import Counter
 from pathlib import Path
 
 from benchmarks.ingestion_common import (consume_snapshot, create_topic, isolated_topic, load_sample,
-    producer_config, publish, utc_now, write_json)
+    finite_timeout, producer_config, publish, utc_now, write_json)
 from benchmarks.spark_ingestion_probe import offset_lag
 from benchmarks.spark_probe_host import SparkProbe, compose_command, compose_run
 from src.common.config import ROOT, load
 
 
 def validate_load_window(records, stop_after, rate, outage_seconds):
-    if (not 0 < stop_after < records or rate <= 0 or outage_seconds <= 0
+    if (not math.isfinite(rate) or not math.isfinite(outage_seconds)
+            or not 0 < stop_after < records or rate <= 0 or outage_seconds <= 0
             or records <= stop_after + rate * (outage_seconds + 5)):
         raise ValueError("Load must continue through the broker outage and at least five recovery seconds")
 
@@ -29,6 +31,7 @@ class BrokerOutage:
         self.run, self.clock = run, clock
         self.injected = self.needs_restore = False
         self.stopped_at = self.restarted_at = None
+        self.actual_outage_seconds = None
         self.events = []
 
     def phase(self):
@@ -42,6 +45,7 @@ class BrokerOutage:
         if not self.injected and index >= self.stop_after:
             self.injected = self.needs_restore = True
             self.events.append({"event": "stop_requested", "at": utc_now(), "index": index})
+            print(json.dumps(self.events[-1]), flush=True)
             self.run(self.compose, "stop", "--timeout", "1", self.broker)
             self.stopped_at = self.clock()
             self.events.append({"event": "stopped", "at": utc_now()})
@@ -53,6 +57,8 @@ class BrokerOutage:
         if self.needs_restore:
             self.run(self.compose, "start", self.broker)
             self.restarted_at = self.clock()
+            if self.stopped_at is not None:
+                self.actual_outage_seconds = self.restarted_at - self.stopped_at
             self.needs_restore = False
             self.events.append({"event": "restart_requested", "at": utc_now()})
 
@@ -60,6 +66,7 @@ class BrokerOutage:
 def run(args):
     from confluent_kafka.admin import AdminClient
 
+    finite_timeout(args.timeout)
     validate_load_window(args.records, args.stop_after, args.rate, args.outage_seconds)
     compose = compose_command(args.compose_file, args.project, args.env_file)
     for service in ("kafka-1", "kafka-2", "kafka-3", "spark-master"):
@@ -132,6 +139,9 @@ def run(args):
             time.sleep(.5)
         if recovery_observed is None:
             raise TimeoutError("Three-replica ISR did not recover")
+        if outage.actual_outage_seconds is None or outage.actual_outage_seconds < args.outage_seconds:
+            raise RuntimeError("Actual broker outage was shorter than the requested window")
+        result["actual_outage_seconds"] = outage.actual_outage_seconds
         if ack_counts["new_events_acknowledged_during_outage"] < 1:
             raise RuntimeError("No proof of new events acknowledged while the broker was stopped")
         result["kafka_reconciliation"] = consume_snapshot(

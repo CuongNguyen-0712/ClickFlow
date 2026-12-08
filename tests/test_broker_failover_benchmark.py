@@ -41,3 +41,10 @@ def test_load_must_continue_past_fault_and_recovery_window():
     for values in [(10, 9, 1, 5), (100, 1, 0, 5), (100, 1, 1, -1)]:
         with pytest.raises(ValueError):
             validate_load_window(*values)
+
+
+@pytest.mark.parametrize("rate, duration", [(float("nan"), 120), (float("inf"), 120),
+                                           (200, float("nan")), (200, float("inf"))])
+def test_outage_window_rejects_nonfinite_timing_inputs(rate, duration):
+    with pytest.raises(ValueError):
+        validate_load_window(30000, 1000, rate, duration)
