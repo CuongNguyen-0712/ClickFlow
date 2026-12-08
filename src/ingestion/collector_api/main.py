@@ -96,7 +96,7 @@ def create_app(config=None, *, producer_factory=None):
             body.extend(chunk)
         try:
             batch = json.loads(body.decode("utf-8"), parse_constant=_reject_nonfinite)
-        except (ValueError, UnicodeDecodeError):
+        except (ValueError, UnicodeDecodeError, RecursionError):
             return invalid([{"index": -1, "message": "Body must be valid UTF-8 JSON"}])
         if not isinstance(batch, list) or not 1 <= len(batch) <= max_batch:
             return invalid([{"index": -1, "message": f"Expected an array of 1 to {max_batch} events"}])

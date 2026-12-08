@@ -215,3 +215,12 @@ def test_already_done_ack_is_recorded_before_the_next_enqueue():
         response = client.post("/events", json=[event(), event(event_id="row-2")])
         assert response.status_code == 202
         assert app.state.registry.get_sample_value("collector_events_delivered_total") == 2
+
+
+def test_excessive_json_nesting_is_a_batch_error_without_kafka(collector):
+    client, instances, _ = collector
+    response = client.post("/events", content="[" * 1100 + "]" * 1100,
+                           headers={"content-type": "application/json"})
+    assert response.status_code == 400
+    assert response.json()["errors"][0]["index"] == -1
+    assert not instances
