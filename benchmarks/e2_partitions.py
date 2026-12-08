@@ -139,7 +139,7 @@ def run(args):
                               "topic": topic, "status": "failed"}
                     probe = None
                     try:
-                        create_topic(config["bootstrap.servers"], topic, partitions)
+                        result["topic_readiness"] = create_topic(config["bootstrap.servers"], topic, partitions)
                         measured = publish(events, topic, config, timeout=args.timeout,
                                            expected_partitions=partitions)
                         ids = measured.pop("acknowledged_ids")
