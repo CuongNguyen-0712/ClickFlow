@@ -95,9 +95,11 @@ def isolated_topic(experiment, run_id, partitions, repetition):
     return f"clickflow.bench.{experiment}.{run_id}.p{partitions}.r{repetition}"
 
 
+
 def create_topic(bootstrap, topic, partitions, *, timeout=60):
     finite_timeout(timeout)
     from confluent_kafka.admin import AdminClient, NewTopic
+    from src.ingestion.topic_readiness import wait_for_brokers
 
     if not topic.startswith("clickflow.bench.") or not 1 <= partitions <= 12:
         raise ValueError("Experiments require a new isolated clickflow.bench.* topic, 1..12 partitions")
@@ -112,23 +114,22 @@ def create_topic(bootstrap, topic, partitions, *, timeout=60):
         detail = metadata.topics.get(topic)
         if detail and not detail.error and len(detail.partitions) == partitions:
             if all(p.leader >= 0 and len(p.isrs) >= 2 for p in detail.partitions.values()):
-                return
+                remaining = deadline - time.perf_counter()
+                if remaining <= 0:
+                    raise TimeoutError("Topic readiness deadline expired")
+                proof = wait_for_brokers(metadata.brokers, topic, partitions, timeout=remaining)
+                if time.perf_counter() >= deadline:
+                    raise TimeoutError("Topic readiness deadline expired")
+                return proof
         time.sleep(0.5)
     raise TimeoutError(f"Topic leaders/ISR did not become ready: {topic}")
 
 
 
-def _unknown_topic_metadata(error):
-    from confluent_kafka import KafkaError
-
-    return (isinstance(error, KafkaError)
-            and error.code() in (KafkaError._UNKNOWN_TOPIC, KafkaError.UNKNOWN_TOPIC_OR_PART)
-            and not error.fatal() and not error.txn_requires_abort())
-
-
 def _refresh_created_topic(producer, topic, deadline, expected_partitions):
     """Refresh this Producer's cache, not a different AdminClient's cache."""
     from confluent_kafka import KafkaException
+    from src.ingestion.topic_readiness import is_unknown_topic_metadata
 
     queries = 0
     while True:
@@ -140,14 +141,14 @@ def _refresh_created_topic(producer, topic, deadline, expected_partitions):
         try:
             metadata = producer.list_topics(topic=topic, timeout=min(5, remaining))
         except KafkaException as error:
-            if not _unknown_topic_metadata(error.args[0] if error.args else None):
+            if not is_unknown_topic_metadata(error.args[0] if error.args else None):
                 raise
         else:
             detail = metadata.topics.get(topic)
             if detail is not None:
                 errors = [detail.error, *(part.error for part in detail.partitions.values())]
                 for error in errors:
-                    if error is not None and not _unknown_topic_metadata(error):
+                    if error is not None and not is_unknown_topic_metadata(error):
                         raise KafkaException(error)
                 ready = (all(error is None for error in errors) and bool(detail.partitions)
                          and all(part.leader >= 0 for part in detail.partitions.values())
@@ -166,6 +167,7 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
     if not math.isfinite(rate) or rate < 0:
         raise ValueError("rate must be finite and non-negative")
     from confluent_kafka import KafkaError, KafkaException, Producer
+    from src.ingestion.topic_readiness import is_unknown_topic_metadata
 
     if expected_partitions is not None and not 1 <= expected_partitions <= 12:
         raise ValueError("Expected partition count must be 1..12")
@@ -220,7 +222,7 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
                 producer.poll(min(.1, max(0, queue_deadline - time.perf_counter())))
             except KafkaException as error:
                 reason = error.args[0] if error.args else None
-                if (not fresh_topic or not _unknown_topic_metadata(reason)
+                if (not fresh_topic or not is_unknown_topic_metadata(reason)
                         or reason.code() != KafkaError._UNKNOWN_TOPIC):
                     raise
                 # The C enqueue call rejected this message; a delivery callback
