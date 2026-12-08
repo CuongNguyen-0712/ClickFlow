@@ -20,7 +20,7 @@ thật của các ID benchmark; không suy luận về toàn bộ 2019-Nov hay c
 Kết quả cần đủ bằng chứng: event_id mới được gửi và ACK ngay trong lúc broker dừng,
 toàn bộ ACK thành công, Kafka snapshot và Delta read-back cùng khớp chính xác multiset ID,
 lag offset cuối bằng 0, ISR trở về 3. Chỉ bằng số lượng bằng nhau sẽ không được tính đạt.
-Thời gian phục hồi đo từ lệnh restart hoàn tất tới lần metadata đầu tiên quan sát ISR=3;
+Thời gian phục hồi đo từ khi Docker start trả về tới lần metadata đầu tiên quan sát ISR=3;
 độ phân giải poll là khoảng một giây, gồm overhead truy vấn metadata.
 
 benchmarks/results/e4a-<id>/ chứa result.json, log broker giới hạn 200 dòng cuối,
@@ -32,3 +32,7 @@ e4_failover.sh được giữ nguyên để không đè phần E4b đang có PR 
 nhưng cần chạy E4a riêng với --compose-file và --project rõ ràng.
 
 Bằng chứng thực tế ngày 08/12/2026: xem benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/README.md, gồm video Kafka UI 4x, UTC frame index và bộ đối soát Kafka/Delta.
+
+Trường lịch sử actual_outage_seconds đo cửa sổ từ Docker stop trả về đến Docker start trả về.
+Nó không phải phép đo chính xác thời gian tiến trình broker không khả dụng.
+Nhãn restart_requested trong fault_events được giữ nguyên; timestamp này được ghi sau Docker start trả về.

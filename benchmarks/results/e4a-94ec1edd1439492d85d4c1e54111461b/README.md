@@ -4,11 +4,12 @@ Runner checkout aa74d75 on 2026-12-08, isolated Compose project clickflow-tv2-20
 30,000 real sample events from 2019-11-01 were paced at 200 events/s. This is a finite sample,
 not the full day/month and not a production quality-rule experiment.
 
-- kafka-2 stopped at 09:21:48.682Z and restart completed at 09:23:49.469Z: actual outage 120.781s.
-- 24,383 new events were submitted and acknowledged while that broker was stopped.
+- Docker stop returned at 09:21:48.682Z and Docker start returned at 09:23:49.469Z: the command window was 120.781s.
+  The legacy actual_outage_seconds field is this command-window duration, not an exact measurement of process unavailability.
+- 24,383 new events were submitted and their ACK callbacks served in the stopped phase before the blocking Docker start call.
 - All 30,000 delivery callbacks succeeded. Kafka snapshot and isolated Delta read-back each contained exactly 30,000 expected IDs.
 - Missing 0, duplicates 0, unexpected 0; expected/observed sorted-ID SHA256 values matched in both audits.
-- All 6 partitions returned to ISR 3; first full-ISR metadata observation was 13.0s after restart.
+- All 6 partitions returned to ISR 3; first full-ISR metadata observation was 13.0s after Docker start returned.
 - Final Spark query offset lag 0. Delta query throughput 190.15 rows/s includes the intentionally paced input and stream startup;
   it is not a maximum throughput measurement.
 
