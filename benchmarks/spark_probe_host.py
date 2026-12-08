@@ -7,11 +7,14 @@ from pathlib import Path
 from benchmarks.ingestion_common import write_json
 
 
-def compose_command(compose_file, project):
+def compose_command(compose_file, project, env_file=None):
     if not project:
         raise ValueError("An explicit isolated Compose project is required")
-    return ["docker", "compose", "--file", str(Path(compose_file).resolve()),
-            "--project-name", project]
+    command = ["docker", "compose", "--file", str(Path(compose_file).resolve()),
+               "--project-name", project]
+    if env_file is not None:
+        command += ["--env-file", str(Path(env_file).resolve())]
+    return command
 
 
 def compose_run(compose, *args, timeout=60, check=True):
@@ -42,6 +45,7 @@ class SparkProbe:
             "spark-master", "/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077",
             "--conf", f"spark.cores.max={self.workers * 2}",
             "--conf", "spark.sql.streaming.stopTimeout=30000",
+            "--conf", f"spark.sql.shuffle.partitions={self.manifest.get('partitions', 6)}",
             f"{self.remote}/benchmarks/spark_ingestion_probe.py",
             "--manifest", f"{self.remote}/manifest.json", "--result", f"{self.remote}/result.json",
             "--ready", f"{self.remote}/ready", "--cancel", f"{self.remote}/cancel"]
