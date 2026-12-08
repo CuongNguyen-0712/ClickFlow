@@ -135,3 +135,146 @@ def test_default_metrics_are_visible_to_the_default_registry_exporter():
     first.send({"user_id": 1})
     first.flush()
     assert REGISTRY.get_sample_value("producer_events_delivered_total") == before + 1
+
+
+class ColdMetadataKafka(FakeKafka):
+    rejections = 1
+
+    def __init__(self, config):
+        super().__init__(config)
+        self.attempts = []
+        self.metadata_requests = []
+        self.remaining_rejections = self.rejections
+
+    def produce(self, topic, value, key, on_delivery):
+        from confluent_kafka import KafkaError, KafkaException
+
+        self.attempts.append((topic, value, key))
+        if self.remaining_rejections:
+            self.remaining_rejections -= 1
+            raise KafkaException(KafkaError(KafkaError._UNKNOWN_TOPIC))
+        return super().produce(topic, value, key, on_delivery)
+
+    def list_topics(self, topic, timeout):
+        from types import SimpleNamespace
+
+        self.metadata_requests.append((topic, timeout))
+        return SimpleNamespace(topics={topic: SimpleNamespace(error=None, partitions={
+            0: SimpleNamespace(error=None, leader=1)})})
+
+
+def test_synchronous_unknown_topic_is_refreshed_and_counted_only_after_enqueue():
+    p = EventProducer(config(), producer_factory=ColdMetadataKafka, registry=CollectorRegistry())
+    event = {"user_id": 1234567890123456789, "brand": "Nhãn hàng", "price": 1}
+    p.send(event)
+    assert len(p._p.attempts) == 2 and p._p.attempts[0] == p._p.attempts[1]
+    assert len(p._p.metadata_requests) == 1 and p._p.metadata_requests[0][0] == "events"
+    assert len(p._p.messages) == 1
+    assert p.sent == 1 and p.bytes_sent == len(p._p.messages[0][1])
+    assert p.delivered == p.failed == 0
+    p.flush()
+    assert p.delivered == 1 and p.failed == 0
+    assert p.registry.get_sample_value("producer_delivery_latency_seconds_count") == 1
+
+
+def test_permanently_unknown_topic_uses_the_original_queue_deadline(monkeypatch):
+    from types import SimpleNamespace
+    from src.ingestion import producer as module
+
+    clock = [0.0]
+    monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+
+    class Missing(ColdMetadataKafka):
+        rejections = 1000
+        def poll(self, timeout=0):
+            clock[0] += timeout
+            return super().poll(timeout)
+
+    p = EventProducer(config(), producer_factory=Missing, registry=CollectorRegistry(), queue_timeout=.25)
+    with pytest.raises(TimeoutError, match="metadata"):
+        p.send({"user_id": 1})
+    assert clock[0] <= .25
+    assert all(0 < timeout <= .25 for _, timeout in p._p.metadata_requests)
+    assert p.sent == p.bytes_sent == p.delivered == p.failed == 0
+    assert not p._p.messages
+    assert p.registry.get_sample_value("producer_errors_total", {"stage": "enqueue"}) == 1
+
+
+@pytest.mark.parametrize("code,fatal", [
+    ("TOPIC_AUTHORIZATION_FAILED", False), ("MSG_SIZE_TOO_LARGE", False),
+    ("_UNKNOWN_PARTITION", False), ("UNKNOWN_TOPIC_OR_PART", False), ("_UNKNOWN_TOPIC", True),
+])
+def test_nonwhitelisted_or_fatal_enqueue_error_is_never_retried(code, fatal):
+    from confluent_kafka import KafkaError, KafkaException
+
+    class Fatal(ColdMetadataKafka):
+        def produce(self, topic, value, key, on_delivery):
+            self.attempts.append((topic, value, key))
+            raise KafkaException(KafkaError(getattr(KafkaError, code), "permanent failure", fatal))
+
+    p = EventProducer(config(), producer_factory=Fatal, registry=CollectorRegistry())
+    with pytest.raises(KafkaException) as caught:
+        p.send({"user_id": 1})
+    assert caught.value.args[0].code() == getattr(KafkaError, code)
+    assert caught.value.args[0].fatal() == fatal
+    assert len(p._p.attempts) == 1 and not p._p.metadata_requests
+    assert p.sent == p.bytes_sent == 0
+
+
+def test_metadata_authorization_failure_is_visible_without_enqueue_retry():
+    from confluent_kafka import KafkaError, KafkaException
+    from types import SimpleNamespace
+
+    class Forbidden(ColdMetadataKafka):
+        def list_topics(self, topic, timeout):
+            self.metadata_requests.append((topic, timeout))
+            return SimpleNamespace(topics={topic: SimpleNamespace(
+                error=KafkaError(KafkaError.TOPIC_AUTHORIZATION_FAILED), partitions={})})
+
+    p = EventProducer(config(), producer_factory=Forbidden, registry=CollectorRegistry())
+    with pytest.raises(KafkaException) as caught:
+        p.send({"user_id": 1})
+    assert caught.value.args[0].code() == KafkaError.TOPIC_AUTHORIZATION_FAILED
+    assert len(p._p.attempts) == 1
+    assert p.sent == p.bytes_sent == 0
+
+
+def test_unknown_topic_delivery_callback_is_not_reenqueued():
+    from confluent_kafka import KafkaError
+
+    p = producer()
+    p.send({"user_id": 1})
+    p._p.error = KafkaError(KafkaError._UNKNOWN_TOPIC)
+    with pytest.raises(DeliveryError):
+        p.flush()
+    assert p.sent == 1 and p.failed == 1 and p.delivered == 0
+    assert not p._p.messages
+
+
+@pytest.mark.parametrize("mode", ["exception", "response"])
+def test_only_unknown_topic_metadata_readiness_states_are_tolerated(mode):
+    from confluent_kafka import KafkaError, KafkaException
+    from types import SimpleNamespace
+
+    class StillPropagating(ColdMetadataKafka):
+        def list_topics(self, topic, timeout):
+            self.metadata_requests.append((topic, timeout))
+            if mode == "exception":
+                raise KafkaException(KafkaError(KafkaError.UNKNOWN_TOPIC_OR_PART))
+            return SimpleNamespace(topics={topic: SimpleNamespace(
+                error=KafkaError(KafkaError.UNKNOWN_TOPIC_OR_PART), partitions={})})
+
+    p = EventProducer(config(), producer_factory=StillPropagating, registry=CollectorRegistry())
+    p.send({"user_id": 1})
+    assert len(p._p.attempts) == 2 and p.sent == 1
+    p.flush()
+    assert p.delivered == 1 and p.failed == 0
+
+
+def test_unknown_topic_with_no_queue_budget_does_not_start_metadata_request():
+    p = EventProducer(config(), producer_factory=ColdMetadataKafka,
+                      registry=CollectorRegistry(), queue_timeout=0)
+    with pytest.raises(TimeoutError, match="metadata"):
+        p.send({"user_id": 1})
+    assert len(p._p.attempts) == 1 and not p._p.metadata_requests
+    assert p.sent == p.bytes_sent == 0

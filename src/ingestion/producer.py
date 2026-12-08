@@ -3,7 +3,7 @@ import json
 import os
 import time
 
-from confluent_kafka import Producer
+from confluent_kafka import KafkaError, KafkaException, Producer
 from prometheus_client import REGISTRY, Counter, Histogram
 
 from src.common.config import load
@@ -18,6 +18,12 @@ def _metrics(registry):
 
 
 _DEFAULT_METRICS = _metrics(REGISTRY)
+
+
+def _unknown_metadata(error):
+    return (isinstance(error, KafkaError) and not error.fatal()
+            and not error.txn_requires_abort()
+            and error.code() in (KafkaError._UNKNOWN_TOPIC, KafkaError.UNKNOWN_TOPIC_OR_PART))
 
 
 class DeliveryError(RuntimeError):
@@ -64,22 +70,54 @@ class EventProducer:
         payload = payload.encode("utf-8") if isinstance(payload, str) else payload
         key = key if isinstance(key, bytes) else str(key).encode("utf-8")
         deadline = time.monotonic() + self.queue_timeout
-        while True:
-            try:
-                self._p.produce(self.topic, value=payload, key=key, on_delivery=self._on_delivery)
-                self.sent += 1
-                self.bytes_sent += len(payload)
-                self._p.poll(0)
-                return
-            except BufferError as exc:
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    self._errors.labels("enqueue").inc()
-                    raise TimeoutError("Kafka producer queue remained full") from exc
-                self._p.poll(min(0.1, remaining))
-            except Exception:
-                self._errors.labels("enqueue").inc()
+        try:
+            while True:
+                try:
+                    self._p.produce(self.topic, value=payload, key=key, on_delivery=self._on_delivery)
+                except BufferError as exc:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("Kafka producer queue remained full") from exc
+                    self._p.poll(min(0.1, remaining))
+                except KafkaException as exc:
+                    error = exc.args[0] if exc.args else None
+                    if not _unknown_metadata(error) or error.code() != KafkaError._UNKNOWN_TOPIC:
+                        raise
+                    # This synchronous rejection was not queued. Delivery callback
+                    # failures are separate outcomes and are never re-enqueued here.
+                    self._refresh_unknown_topic(deadline)
+                else:
+                    break
+        except Exception:
+            self._errors.labels("enqueue").inc()
+            raise
+        self.sent += 1
+        self.bytes_sent += len(payload)
+        self._p.poll(0)
+
+    def _refresh_unknown_topic(self, deadline):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Kafka topic metadata remained unavailable")
+        try:
+            metadata = self._p.list_topics(topic=self.topic, timeout=remaining)
+        except KafkaException as exc:
+            error = exc.args[0] if exc.args else None
+            if not _unknown_metadata(error):
                 raise
+        else:
+            topic = metadata.topics.get(self.topic)
+            if topic is not None:
+                errors = [topic.error, *(part.error for part in topic.partitions.values())]
+                for error in errors:
+                    if error is not None and not _unknown_metadata(error):
+                        raise KafkaException(error)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Kafka topic metadata remained unavailable")
+        self._p.poll(min(0.1, remaining))
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Kafka topic metadata remained unavailable")
 
     def _on_delivery(self, error, message):
         if error is not None:
