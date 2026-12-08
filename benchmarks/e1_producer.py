@@ -7,7 +7,7 @@ import uuid
 from pathlib import Path
 
 from benchmarks.ingestion_common import (consume_snapshot, create_topic, isolated_topic,
-    load_sample, producer_config, publish, publish_application, utc_now, write_json)
+    load_sample, finite_timeout, producer_config, publish, publish_application, utc_now, write_json)
 from src.common.config import ROOT, load
 
 
@@ -71,8 +71,10 @@ def main():
     parser.add_argument("--timeout", type=float, default=300)
     parser.add_argument("--output", type=Path, default=ROOT / "benchmarks/results")
     args = parser.parse_args()
-    if args.timeout <= 0:
-        parser.error("--timeout must be positive")
+    try:
+        finite_timeout(args.timeout)
+    except ValueError as error:
+        parser.error(str(error))
     try:
         run(args)
     except (Exception, KeyboardInterrupt) as error:
