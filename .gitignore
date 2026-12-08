@@ -14,3 +14,4 @@ derby.log
 
 .idea/
 .vscode/
+data/manifests/

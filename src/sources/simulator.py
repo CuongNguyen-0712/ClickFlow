@@ -17,6 +17,8 @@
   lại, hai dòng gốc giống hệt nhau vẫn khác id.
 - Log JSON mỗi dòng (stdout): progress của từng tiến trình mỗi simulator.log_interval_s giây, done của từng
   ngày (speed_actual / rate_actual so với cấu hình, within_tolerance theo ±5%), summary khi chạy nhiều ngày.
+- --faults (simulator.fault_injection.enabled): chèn bản ghi hỏng + trùng theo tỷ lệ và seed, ghi manifest
+  data/manifests/faults_<day>_seed<seed>.json để đối soát E6 (xem src/sources/fault_injector.py).
 Exit code 1 nếu có ngày gửi lỗi, còn kẹt khi flush, không có sự kiện hoặc bị ngắt.
 """
 import argparse
@@ -38,6 +40,7 @@ import pyarrow.compute as pc
 
 from src.common.config import load
 from src.sources import read_csv
+from src.sources.fault_injector import FaultInjector
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]  # không dùng %b (phụ thuộc locale)
 TOLERANCE = 0.05  # Done khi đạt tốc độ cấu hình ±5%
@@ -400,15 +403,22 @@ _report = None  # hàm nhận snapshot số liệu: Metrics.update (1 tiến tr�
 
 
 def replay_day(day, file, speed, max_rate, limit=None, mode="producer", dry_run=False, chunk_size=100_000,
-               log_interval=5.0, worker=0):
-    """Phát các sự kiện của day (YYYY-MM-DD) trong file; trả về dict tổng kết (có "ok")."""
+               log_interval=5.0, worker=0, faults=None, seed=None):
+    """Phát các sự kiện của day (YYYY-MM-DD) trong file; trả về dict tổng kết (có "ok").
+
+    faults = simulator.fault_injection (bật/tắt bởi faults["enabled"]); seed ghi đè faults["seed"].
+    """
     cfg = load()
     source_file = os.path.basename(file)  # --file có thể là đường dẫn local
     sink = make_sink(mode, dry_run, cfg)
+    injector = FaultInjector.from_config(faults, day, source_file, mode, seed)
+    if injector and mode == "http":
+        log.warning("chế độ http chỉ chèn bản ghi trùng: bản ghi hỏng làm C2 từ chối cả lô",
+                    extra={"fields": {"day": day}})
     pacer = Pacer(speed, max_rate)
     clock = ProducedAt()
     pid = os.getpid()
-    sent = produce_errors = out_of_order = 0
+    sent = produce_errors = out_of_order = injected = 0
     first_epoch = last_epoch = None
     lag = 0.0
     started = time.monotonic()
@@ -420,7 +430,8 @@ def replay_day(day, file, speed, max_rate, limit=None, mode="producer", dry_run=
     def base():
         return {"day": day, "worker": worker, "pid": pid, "file": source_file, "mode": "dry-run" if dry_run else mode,
                 "speed": speed, "sent": sent, "delivered": sink.delivered, "failed": sink.failed + produce_errors,
-                "out_of_order": out_of_order, "event_time": iso(last_epoch) if last_epoch is not None else None}
+                "out_of_order": out_of_order, "event_time": iso(last_epoch) if last_epoch is not None else None,
+                **({"injected": injected} if injector else {})}
 
     def report(now, eps):
         if _report:
@@ -430,7 +441,10 @@ def replay_day(day, file, speed, max_rate, limit=None, mode="producer", dry_run=
 
     log.info("start", extra={"fields": {"day": day, "worker": worker, "pid": pid, "file": file, "speed": speed,
                                         "max_rate": max_rate if speed == 0 else None, "mode": mode,
-                                        "dry_run": dry_run}})
+                                        "dry_run": dry_run,
+                                        "faults": {"seed": injector.seed, "corrupt_ratio": injector.corrupt_ratio,
+                                                   "duplicate_ratio": injector.duplicate_ratio}
+                                        if injector else None}})
     try:
         with read_csv.open_source(file) as f:
             batches = (build_payloads(c, source_file) for c in read_csv.iter_chunks(f, chunk_size, day=day))
@@ -455,6 +469,14 @@ def replay_day(day, file, speed, max_rate, limit=None, mode="producer", dry_run=
                     except Exception as e:  # KafkaException: message quá lớn, producer đã đóng...
                         produce_errors += 1
                         log.error("produce lỗi", extra={"fields": {"day": day, "error": str(e)}})
+                    if injector:  # bản ghi hỏng / trùng gửi ngay sau bản gốc, không tính vào sent và nhịp phát
+                        for kind, extra, extra_key in injector.after(body, key):
+                            try:
+                                sink.send_raw(finish(extra, clock.now()), extra_key)
+                                injected += 1
+                            except Exception as e:
+                                produce_errors += 1
+                                log.error("produce lỗi", extra={"fields": {"day": day, "kind": kind, "error": str(e)}})
                     if first_t is None:
                         first_t, first_epoch = time.monotonic(), epoch
                     if sent & 0xFF == 0:  # kiểm tra đồng hồ mỗi 256 sự kiện
@@ -490,6 +512,11 @@ def replay_day(day, file, speed, max_rate, limit=None, mode="producer", dry_run=
         if isinstance(sink, HttpSink):
             fields["http_requests"] = sink.requests
         ok = fields["failed"] == 0 and remaining == 0 and sent > 0 and status == "done"
+        if injector:
+            fields["faults"] = injector.summary()
+            if not dry_run:  # manifest chỉ có nghĩa khi đã thật sự gửi; complete=false nếu gửi lỗi/bị ngắt
+                fields["faults"]["manifest"] = injector.write_manifest(
+                    (faults or {}).get("manifest_dir", "data/manifests"), sent_ok=ok)
         if sent == 0 and status == "done":
             status = "empty"
         level = log.error if not ok else log.warning if fields.get("within_tolerance") is False else log.info
@@ -617,6 +644,10 @@ def parse_args(argv=None):
     ap.add_argument("--limit", type=int, help="mỗi ngày dừng sau N sự kiện (thử nhanh)")
     ap.add_argument("--dry-run", action="store_true", help="đọc + chuyển đổi nhưng không gửi")
     ap.add_argument("--metrics-port", type=int, default=cfg.get("metrics_port", 8001))
+    fi = cfg.get("fault_injection") or {}
+    ap.add_argument("--faults", action=argparse.BooleanOptionalAction, default=bool(fi.get("enabled")),
+                    help="chèn bản ghi hỏng/trùng theo simulator.fault_injection (E6)")
+    ap.add_argument("--seed", type=int, help=f"seed chèn lỗi (mặc định {fi.get('seed', 42)})")
     args = ap.parse_args(argv)
     try:
         args.days = parse_days(args.day)
@@ -639,6 +670,7 @@ def main(argv=None):
     args = parse_args(argv)
     cfg = load()
     sim = cfg["simulator"]
+    faults = {**(sim.get("fault_injection") or {}), "enabled": args.faults}
     concurrency = min(args.workers, len(args.days))
     per_rate = args.max_rate / concurrency
     jobs = []
@@ -648,13 +680,13 @@ def main(argv=None):
             log.warning("file ngoài simulator.files", extra={"fields": {"file": file, "files": sim["files"]}})
         jobs.append({"day": d.isoformat(), "file": file, "speed": args.speed, "max_rate": per_rate, "limit": args.limit,
                      "mode": args.mode, "dry_run": args.dry_run, "chunk_size": sim["chunk_size"],
-                     "log_interval": sim.get("log_interval_s", 5), "worker": i})
+                     "log_interval": sim.get("log_interval_s", 5), "worker": i, "faults": faults, "seed": args.seed})
     metrics = Metrics(args.metrics_port)
     log.info("plan", extra={"fields": {"days": [j["day"] for j in jobs], "workers": concurrency,
                                        "speed": args.speed, "max_rate_total": args.max_rate if args.speed == 0 else None,
                                        "max_rate_per_process": round(per_rate, 1) if args.speed == 0 else None,
                                        "mode": "dry-run" if args.dry_run else args.mode,
-                                       "metrics_port": args.metrics_port}})
+                                       "faults": args.faults, "metrics_port": args.metrics_port}})
     started = time.monotonic()
     if len(jobs) == 1:
         _report = metrics.update
@@ -673,7 +705,8 @@ def main(argv=None):
             "failed": sum(r.get("failed", 0) for r in results), "elapsed_s": round(elapsed, 1),
             "eps_total": round(sent / elapsed, 1) if elapsed else 0.0,
             "per_day": {r["day"]: {k: r.get(k) for k in ("status", "sent", "eps_avg", "speed_actual", "rate_actual",
-                                                         "error_pct", "within_tolerance")} for r in results}}})
+                                                         "error_pct", "within_tolerance", "injected")}
+                        for r in results}}})
     return 0 if all(r["ok"] for r in results) else 1
 
 

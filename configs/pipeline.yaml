@@ -25,11 +25,12 @@ simulator:
   http_linger_ms: 100  # mode http: gửi lô chưa đủ khi sự kiện đầu lô đã chờ chừng này
   http_retries: 5      # mode http: số lần thử lại khi 503 / 5xx / 429 / lỗi mạng (backoff 0.2s × 2^n, tối đa 5s)
   http_timeout_s: 10
-  fault_injection:
+  fault_injection:     # --faults / --no-faults ghi đè enabled, --seed ghi đè seed
     enabled: false
     corrupt_ratio: 0.001
     duplicate_ratio: 0.001
     seed: 42
+    manifest_dir: data/manifests   # faults_<day>_seed<seed>.json: số chèn theo loại để đối soát E6
 
 collector:
   url: http://localhost:8000/events
