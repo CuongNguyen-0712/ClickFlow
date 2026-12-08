@@ -121,7 +121,10 @@ def create_app(config=None, *, producer_factory=None):
                 value = json.dumps(event.model_dump(), ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
                 acknowledgement = await producer.send(config["kafka"]["topic"], value=value,
                                                       key=str(event.user_id).encode("utf-8"))
-                acknowledgement.add_done_callback(record_acknowledgement)
+                if acknowledgement.done():
+                    record_acknowledgement(acknowledgement)
+                else:
+                    acknowledgement.add_done_callback(record_acknowledgement)
                 acknowledgements.append(acknowledgement)
             results = await asyncio.gather(*acknowledgements, return_exceptions=True)
             if any(isinstance(result, BaseException) for result in results):

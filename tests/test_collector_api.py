@@ -199,3 +199,19 @@ def test_delivery_deadline_returns_503_instead_of_waiting_forever():
         assert client.post("/events", json=[event()]).status_code == 503
         assert client.get("/health").status_code == 200
     assert instances[0].future.cancelled() and instances[0].stopped
+
+
+def test_already_done_ack_is_recorded_before_the_next_enqueue():
+    app = None
+
+    class ImmediateAcknowledgements(FakeProducer):
+        async def send(self, topic, value, key):
+            if self.messages:
+                assert app.state.registry.get_sample_value("collector_events_delivered_total") == len(self.messages)
+            return await super().send(topic, value, key)
+
+    app = create_app(producer_factory=ImmediateAcknowledgements)
+    with TestClient(app) as client:
+        response = client.post("/events", json=[event(), event(event_id="row-2")])
+        assert response.status_code == 202
+        assert app.state.registry.get_sample_value("collector_events_delivered_total") == 2
