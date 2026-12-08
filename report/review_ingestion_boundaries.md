@@ -69,3 +69,21 @@ assert classify_payload(json.dumps({**base, "event_id": ""}))[1] is None
 | Chữ ký thành viên / chạy bốn máy | Chưa có bằng chứng; giữ nguyên approval trong hợp đồng |
 
 Bản tích hợp trung gian đã chạy 69 test ở commit `464dd96`; kết quả cuối và các kiểm tra runtime được bổ sung khi bộ PR được kiểm tra xong. Đây là mốc có mã nguồn cụ thể, không phải khẳng định 69 test ở từng nhánh độc lập.
+
+## Kiểm thử Kafka/Collector thật
+
+Sau khi dựng image Collector với sáu phụ thuộc runtime đã ghim, đã chạy `tests/integration/ingestion_boundary_checks.py` trên cụm kiểm thử riêng. Bằng chứng máy đọc: [ingestion_runtime_checks.json](ingestion_runtime_checks.json).
+
+- Ba sự kiện trực tiếp và ba sự kiện HTTP đều được xác nhận/đọc lại đủ, không thiếu/trùng/ngoài dự kiến.
+- `category_id=2053013553056579841` và user_id 19 chữ số giữ nguyên số nguyên; brand UTF-8 giữ nguyên.
+- Cùng user_id chọn cùng partition qua hai client: user_id 42 → partition 4, user_id 7 → partition 3, user_id 1234567890123456789 → partition 2 ở topic 6 partition.
+- Một lô có phần tử sai và một lô rỗng đều trả 400; tổng offset không đổi ở cả hai ca.
+- Collector delivered metric tăng 3, độc lập với 3 sự kiện gửi trực tiếp. Health vẫn 200.
+
+Chạy từ repo đã tích hợp BIG-26/BIG-28 và có Kafka/Collector riêng đang chạy:
+
+```powershell
+python -m tests.integration.ingestion_boundary_checks --api-url http://127.0.0.1:8000 --bootstrap-servers localhost:29092,localhost:29093,localhost:29094 --topic ecom.events.raw --output report/ingestion_runtime_checks.json
+```
+
+Bộ tích hợp ở mốc cục bộ b540312 chạy 147 test đạt và git diff --check sạch. Mốc này gồm các bản vá production, S3 Sink, Dockerfile, E1/E4a và code ma trận E2; số liệu E2 được chốt riêng sau lần chạy mới. Không coi kết quả fake-broker unit test thay cho kiểm thử mạng ở trên.

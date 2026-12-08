@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "kind": "live_direct_http_wire_boundary",
+  "run_id": "cc381308edda4f3f80ea26490f1ff110",
+  "recorded_at_utc": "2026-12-08T21:47:06.699068+07:00",
+  "topic": "ecom.events.raw",
+  "api_url": "http://127.0.0.1:8000",
+  "source": "six generated C3 fixtures, not Kaggle",
+  "direct_acknowledged": 3,
+  "http_accepted": 3,
+  "invalid_batch_status": 400,
+  "empty_batch_status": 400,
+  "invalid_batches_offset_delta": 0,
+  "collector_delivered_delta": 3,
+  "category_id": 2053013553056579841,
+  "start_offsets": {
+    "0": 62,
+    "1": 47,
+    "2": 43,
+    "3": 60,
+    "4": 49,
+    "5": 45
+  },
+  "end_offsets": {
+    "0": 62,
+    "1": 47,
+    "2": 45,
+    "3": 62,
+    "4": 51,
+    "5": 45
+  },
+  "records": [
+    {
+      "event_id": "cc381308edda4f3f80ea26490f1ff110-direct-1",
+      "user_id": 1234567890123456789,
+      "partition": 2,
+      "offset": 43
+    },
+    {
+      "event_id": "cc381308edda4f3f80ea26490f1ff110-http-1",
+      "user_id": 1234567890123456789,
+      "partition": 2,
+      "offset": 44
+    },
+    {
+      "event_id": "cc381308edda4f3f80ea26490f1ff110-direct-2",
+      "user_id": 7,
+      "partition": 3,
+      "offset": 60
+    },
+    {
+      "event_id": "cc381308edda4f3f80ea26490f1ff110-http-2",
+      "user_id": 7,
+      "partition": 3,
+      "offset": 61
+    },
+    {
+      "event_id": "cc381308edda4f3f80ea26490f1ff110-direct-0",
+      "user_id": 42,
+      "partition": 4,
+      "offset": 49
+    },
+    {
+      "event_id": "cc381308edda4f3f80ea26490f1ff110-http-0",
+      "user_id": 42,
+      "partition": 4,
+      "offset": 50
+    }
+  ],
+  "missing": 0,
+  "duplicates": 0,
+  "unexpected": 0,
+  "same_partition_per_user_across_routes": true,
+  "ids_sha256": "0e657c66dccff8040acd0f1c19bf76ec66ef36e52b22ac4548f7384ead2679bf",
+  "verification_context": {
+    "local_integration_head": "b540312e9492dbb9f6ce68a9640d2572c8a4f28b",
+    "producer_head": "faf301c880e8571b6cabe2e9351bbeb80bafb859",
+    "collector_logic_head": "484e5f8ff5ee9f8589d5d7eb74011585877c9da7",
+    "collector_docker_definition_head": "3b06e7a",
+    "collector_image_id": "sha256:bebbf9a4d94eea3f6ef0fac408faefe50ef51b2d4f5f824a9f409761a141a09f",
+    "collector_image_bytes": 269804389,
+    "harness_head": "4cbdbba",
+    "network": "dedicated local Docker project clickflow-tv2-20261208"
+  }
+}
