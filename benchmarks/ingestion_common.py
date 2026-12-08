@@ -11,6 +11,12 @@ from pathlib import Path
 from src.common.schemas import EVENT_TYPES, SOURCE_COLUMNS
 
 
+def finite_timeout(value):
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("timeout must be finite and positive")
+    return value
+
+
 def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
@@ -90,18 +96,19 @@ def isolated_topic(experiment, run_id, partitions, repetition):
 
 
 def create_topic(bootstrap, topic, partitions, *, timeout=60):
+    finite_timeout(timeout)
     from confluent_kafka.admin import AdminClient, NewTopic
 
     if not topic.startswith("clickflow.bench.") or not 1 <= partitions <= 12:
         raise ValueError("Experiments require a new isolated clickflow.bench.* topic, 1..12 partitions")
+    deadline = time.perf_counter() + timeout
     admin = AdminClient({"bootstrap.servers": bootstrap})
     created = admin.create_topics([NewTopic(topic, num_partitions=partitions, replication_factor=3,
         config={"min.insync.replicas": "2", "retention.ms": "3600000",
                 "retention.bytes": "1073741824"})], request_timeout=timeout)
-    created[topic].result(timeout=timeout)
-    deadline = time.perf_counter() + timeout
+    created[topic].result(timeout=max(.001, deadline - time.perf_counter()))
     while time.perf_counter() < deadline:
-        metadata = admin.list_topics(topic, timeout=min(10, timeout))
+        metadata = admin.list_topics(topic, timeout=min(10, max(.001, deadline - time.perf_counter())))
         detail = metadata.topics.get(topic)
         if detail and not detail.error and len(detail.partitions) == partitions:
             if all(p.leader >= 0 and len(p.isrs) >= 2 for p in detail.partitions.values()):
@@ -111,6 +118,9 @@ def create_topic(bootstrap, topic, partitions, *, timeout=60):
 
 
 def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_ack=None, producer_factory=None):
+    finite_timeout(timeout)
+    if not math.isfinite(rate) or rate < 0:
+        raise ValueError("rate must be finite and non-negative")
     from confluent_kafka import Producer
 
     if not events:
@@ -144,6 +154,8 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
         callback = lambda err, msg, eid=event["event_id"], at=submitted: delivered(err, msg, eid, at)
         queue_deadline = min(started + timeout, submitted + 30)
         while True:
+            if time.perf_counter() >= started + timeout:
+                raise TimeoutError("Producer experiment exceeded timeout")
             try:
                 producer.produce(topic, value=payload, key=str(event["user_id"]).encode(),
                                  on_delivery=callback)
@@ -155,6 +167,8 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
         total_bytes += len(payload)
         producer.poll(0)
     pending = producer.flush(max(0, min(60, started + timeout - time.perf_counter())))
+    if time.perf_counter() >= started + timeout:
+        raise TimeoutError("Producer experiment exceeded timeout during send/flush")
     if pending or errors or len(acknowledged) != len(events):
         raise RuntimeError(f"Delivery incomplete: pending={pending}, errors={len(errors)}, "
                            f"acked={len(acknowledged)}/{len(events)}; {errors[:3]}")
@@ -185,25 +199,31 @@ def reconcile(expected_ids, observed):
 
 def consume_snapshot(bootstrap, topic, partitions, expected_ids, *, timeout=180):
     """Read exactly the high-watermark snapshot after flush, independent of group commits."""
+    finite_timeout(timeout)
     from confluent_kafka import Consumer, TopicPartition
 
+    deadline = time.perf_counter() + timeout
     consumer = Consumer({"bootstrap.servers": bootstrap, "group.id": f"audit-{topic}",
                          "enable.auto.commit": False, "auto.offset.reset": "earliest"})
     observed = Counter()
     try:
         bounds = {}
         for partition in range(partitions):
-            low, high = consumer.get_watermark_offsets(TopicPartition(topic, partition), timeout=10)
+            remaining = deadline - time.perf_counter()
+            if remaining <= 0:
+                raise TimeoutError("Kafka audit metadata deadline expired")
+            low, high = consumer.get_watermark_offsets(TopicPartition(topic, partition), timeout=min(10, remaining))
             if low != 0:
                 raise ValueError("Fresh experiment topic lost its earliest records")
             bounds[partition] = high
         consumer.assign([TopicPartition(topic, p, 0) for p in bounds])
         positions = {p: 0 for p in bounds}
-        deadline = time.perf_counter() + timeout
         while any(positions[p] < high for p, high in bounds.items()):
             if time.perf_counter() >= deadline:
                 raise TimeoutError("Kafka audit did not reach saved end offsets")
-            message = consumer.poll(1)
+            message = consumer.poll(min(1, max(0, deadline - time.perf_counter())))
+            if time.perf_counter() >= deadline:
+                raise TimeoutError("Kafka audit deadline expired during poll")
             if message is None:
                 continue
             if message.error():
@@ -222,6 +242,9 @@ def consume_snapshot(bootstrap, topic, partitions, expected_ids, *, timeout=180)
 
 def publish_application(events, topic, config, *, timeout=300, producer_factory=None):
     """Measure BIG-26's EventProducer when that PR is present in the checkout."""
+    finite_timeout(timeout)
+    if not events:
+        raise ValueError("No events to publish")
     if producer_factory is None:
         try:
             from src.ingestion.producer import EventProducer
@@ -230,14 +253,19 @@ def publish_application(events, topic, config, *, timeout=300, producer_factory=
         producer_factory = EventProducer
     pipeline = {"kafka": {"bootstrap_servers": config["bootstrap.servers"], "topic": topic},
                 "producer": {key: value for key, value in config.items() if key != "bootstrap.servers"}}
-    producer = producer_factory(pipeline)
+    producer = producer_factory(pipeline, queue_timeout=min(30, timeout))
     started = time.perf_counter()
     for event in events:
         if time.perf_counter() - started >= timeout:
             raise TimeoutError("Application producer experiment exceeded timeout")
+        producer.queue_timeout = min(30, timeout, started + timeout - time.perf_counter())
         producer.send({**event, "produced_at": utc_now()})
+        if time.perf_counter() >= started + timeout:
+            raise TimeoutError("Application send crossed the experiment deadline")
     producer.flush(max(0, min(60, started + timeout - time.perf_counter())))
     elapsed = time.perf_counter() - started
+    if elapsed >= timeout:
+        raise TimeoutError("Application flush crossed the experiment deadline")
     stats = producer.stats()
     if stats["delivered"] != len(events) or stats["failed"]:
         raise RuntimeError("Application producer did not acknowledge the complete cohort")

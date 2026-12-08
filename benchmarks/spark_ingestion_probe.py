@@ -6,10 +6,11 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from benchmarks.ingestion_common import reconcile, write_json
+from benchmarks.ingestion_common import finite_timeout, reconcile, write_json
 
 
 def validate_manifest(manifest):
+    finite_timeout(manifest["timeout"])
     run_id = manifest["run_id"]
     ids = manifest["ids"]
     bucket = manifest["bucket"]

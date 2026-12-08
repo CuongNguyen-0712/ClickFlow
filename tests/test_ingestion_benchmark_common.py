@@ -126,7 +126,7 @@ def test_reconciliation_rejects_duplicates_and_foreign_ids_without_any_missing_i
 
 def test_application_engine_uses_the_pipeline_topic_and_refuses_missing_acknowledgements():
     class Application:
-        def __init__(self, config):
+        def __init__(self, config, **kwargs):
             assert config["kafka"]["topic"] == "isolated"
             self.events = []
         def send(self, event):
@@ -148,3 +148,43 @@ def test_application_engine_uses_the_pipeline_topic_and_refuses_missing_acknowle
         publish_application([{"event_id": "a", "user_id": 7}], "isolated",
                             {"bootstrap.servers": "local", "acks": "all"},
                             producer_factory=Lost)
+
+
+@pytest.mark.parametrize("timeout", [float("nan"), float("inf"), -1, 0])
+def test_all_public_benchmark_deadlines_reject_nonfinite_or_nonpositive_values(timeout):
+    from benchmarks.ingestion_common import consume_snapshot, create_topic
+    config = {"bootstrap.servers": "not-a-network-host"}
+    with pytest.raises(ValueError):
+        publish([{"event_id": "a", "user_id": 1}], "isolated", config, timeout=timeout)
+    with pytest.raises(ValueError):
+        publish_application([{"event_id": "a", "user_id": 1}], "isolated", config, timeout=timeout)
+    with pytest.raises(ValueError):
+        consume_snapshot("not-a-network-host", "isolated", 1, ["a"], timeout=timeout)
+    with pytest.raises(ValueError):
+        create_topic("not-a-network-host", "clickflow.bench.unit", 1, timeout=timeout)
+
+
+@pytest.mark.parametrize("overrun_stage", ["send", "flush"])
+def test_application_producer_rejects_a_final_send_or_flush_crossing_deadline(monkeypatch, overrun_stage):
+    from benchmarks import ingestion_common
+    clock = [1.0]
+    budgets = []
+    monkeypatch.setattr(ingestion_common.time, "perf_counter", lambda: clock[0])
+    class SlowApplication:
+        def __init__(self, config, **kwargs):
+            self.queue_timeout = kwargs.get("queue_timeout", 30)
+            budgets.append(self.queue_timeout)
+        def send(self, event):
+            budgets.append(self.queue_timeout)
+            if overrun_stage == "send":
+                clock[0] += 1
+        def flush(self, timeout):
+            if overrun_stage == "flush":
+                clock[0] += 1
+        def stats(self):
+            return {"delivered": 1, "failed": 0, "bytes_sent": 100, "delivery_latency_sum_s": .01}
+    with pytest.raises(TimeoutError):
+        publish_application([{"event_id": "a", "user_id": 1}], "isolated",
+                            {"bootstrap.servers": "local"}, timeout=.01,
+                            producer_factory=SlowApplication)
+    assert all(0 < value <= .01 for value in budgets)
