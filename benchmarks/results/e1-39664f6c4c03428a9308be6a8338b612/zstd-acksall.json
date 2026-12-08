@@ -1,0 +1,63 @@
+{
+  "experiment": "E1",
+  "run_id": "39664f6c4c03428a9308be6a8338b612",
+  "case": "zstd-acksall",
+  "recorded_at": "2026-12-08T09:08:08.967Z",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 100000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264"
+  },
+  "topic": "clickflow.bench.e1.39664f6c4c03428a9308be6a8338b612-zstd-acksall.p6.r1",
+  "config": {
+    "enable.idempotence": true,
+    "acks": "all",
+    "compression.type": "zstd",
+    "linger.ms": 20,
+    "batch.size": 262144,
+    "bootstrap.servers": "localhost:29092,localhost:29093,localhost:29094",
+    "message.timeout.ms": 60000,
+    "partitioner": "murmur2_random"
+  },
+  "status": "passed",
+  "producer": {
+    "engine": "EventProducer",
+    "delivered": 100000,
+    "delivery_errors": 0,
+    "elapsed_seconds": 2.3302026000019396,
+    "records_per_second": 42914.72338066946,
+    "mib_per_second": 15.484899252691424,
+    "bytes": 37835718,
+    "latency_mean_ms": 15.667746749999882,
+    "latency_p95_ms": null
+  },
+  "reconciliation": {
+    "expected": 100000,
+    "observed": 100000,
+    "missing": 0,
+    "duplicates": 0,
+    "unexpected": 0,
+    "matched": true,
+    "expected_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+    "observed_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+    "end_offsets": {
+      "0": 17726,
+      "1": 16326,
+      "2": 15852,
+      "3": 16130,
+      "4": 16614,
+      "5": 17352
+    },
+    "read_offsets": {
+      "0": 17726,
+      "1": 16326,
+      "2": 15852,
+      "3": 16130,
+      "4": 16614,
+      "5": 17352
+    }
+  }
+}

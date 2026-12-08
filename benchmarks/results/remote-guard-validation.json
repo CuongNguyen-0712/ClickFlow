@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-08T09:15:34.779Z",
+  "project": "clickflow-tv2-20261208",
+  "cases": [
+    {
+      "mode": "deadline",
+      "exit_code": 124,
+      "remote": "/tmp/clickflow-probe-d39cc26363e341cb869f38a32e3163d1",
+      "pids": {
+        "guard": 715,
+        "child": 721
+      },
+      "still_exists": {
+        "guard": false,
+        "child": false
+      }
+    },
+    {
+      "mode": "startup_cancel",
+      "exit_code": 143,
+      "remote": "/tmp/clickflow-probe-b59999a4ea6f418d99c6367e4302447e",
+      "pids": {
+        "guard": 734,
+        "child": 746
+      },
+      "still_exists": {
+        "guard": false,
+        "child": false
+      }
+    }
+  ]
+}
