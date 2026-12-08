@@ -25,7 +25,7 @@ paths:
               items: {$ref: "./event.schema.json"}
       responses:
         "202":
-          description: Toàn bộ lô hợp lệ, đã gửi vào Kafka (acks=all). Lô là nguyên tử — không gửi một phần.
+          description: Toàn bộ lô hợp lệ và từng sự kiện đã được Kafka xác nhận (acks=all). Kiểm tra toàn bộ lô trước khi gửi; đây không phải giao dịch Kafka.
           content:
             application/json:
               schema:
@@ -51,7 +51,7 @@ paths:
                         field: {type: string, description: "tên trường sai, bỏ trống nếu lỗi cả lô"}
                         message: {type: string}
         "503":
-          description: Không gửi được vào Kafka (không broker nào trong ISR); client thử lại sau
+          description: Không xác nhận được toàn bộ lô từ Kafka hoặc hết thời gian chờ; một phần có thể đã được gửi. Client thử lại với event_id ổn định và downstream khử trùng.
   /health:
     get:
       operationId: health
