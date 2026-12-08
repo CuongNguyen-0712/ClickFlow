@@ -39,11 +39,19 @@ def offset_lag(end_offsets, progress, topic):
     return sum(differences)
 
 
+def record_progress(batch, seen, progress):
+    if batch["numInputRows"] > 0 and batch["batchId"] not in seen:
+        progress.append(batch)
+        seen.add(batch["batchId"])
+        return batch["numInputRows"]
+    return 0
+
+
 def run_probe(manifest, ready, cancel):
     from delta.tables import DeltaTable
     from pyspark.sql import functions as F
     from src.common.config import load
-    from src.common.schemas import BRONZE_TABLE_COLUMNS, EVENT_COLUMNS, SOURCE_COLUMNS, ddl
+    from src.common.schemas import BRONZE_TABLE_COLUMNS, EVENT_COLUMNS, ddl
     from src.common.spark_session import get_spark
     from src.storage.init_lake import contract_schema, table_contract
 
@@ -82,10 +90,7 @@ def run_probe(manifest, ready, cancel):
             if time.perf_counter() >= deadline:
                 raise TimeoutError("Spark probe did not commit the finite cohort before deadline")
             for batch in query.recentProgress:
-                if batch["batchId"] not in seen:
-                    progress.append(batch)
-                    seen.add(batch["batchId"])
-                    received += batch["numInputRows"]
+                received += record_progress(batch, seen, progress)
             if not query.isActive and received < len(manifest["ids"]):
                 raise RuntimeError(f"Streaming query stopped early: {query.exception()}")
             time.sleep(.25)
