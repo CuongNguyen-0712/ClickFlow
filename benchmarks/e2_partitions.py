@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from benchmarks.ingestion_common import (consume_snapshot, create_topic, isolated_topic, load_sample,
-    producer_config, publish, utc_now, write_json)
+    finite_timeout, producer_config, publish, utc_now, write_json)
 from benchmarks.spark_ingestion_probe import offset_lag
 from benchmarks.spark_probe_host import SparkProbe, compose_command, compose_run
 from src.common.config import ROOT, load
@@ -37,8 +37,8 @@ class WorkerLayout:
             raise ValueError("Only one or two Spark workers are supported")
         wanted = count == 2
         if wanted != self.running:
-            self.run(self.compose, "start" if wanted else "stop", "spark-worker-2")
             self.running = wanted
+            self.run(self.compose, "start" if wanted else "stop", "spark-worker-2")
         deadline = time.monotonic() + 120
         while time.monotonic() < deadline:
             snapshot = self.fetch()
@@ -52,6 +52,9 @@ class WorkerLayout:
         raise TimeoutError(f"Spark master did not observe exactly {count} workers")
 
     def restore(self):
+        # A transport error may follow a successful mutation; never trust cached state here.
+        self.run(self.compose, "start" if self.was_running else "stop", "spark-worker-2")
+        self.running = self.was_running
         self.set_workers(2 if self.was_running else 1)
 
 
@@ -101,6 +104,7 @@ def plot_summary(summary, output):
 def run(args):
     import matplotlib  # Fail before changing workers if chart dependency is unavailable.
 
+    finite_timeout(args.timeout)
     if not 3 <= args.repetitions <= 10:
         raise ValueError("repetitions must be 3..10")
     compose = compose_command(args.compose_file, args.project, args.env_file)

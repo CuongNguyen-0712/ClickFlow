@@ -35,3 +35,26 @@ def test_summary_requires_three_real_trials_in_every_matrix_cell():
     trials[0]["final_offset_lag"] = 1
     with pytest.raises(ValueError):
         summarize(trials, 3)
+
+
+@pytest.mark.parametrize("initial, desired", [(True, 1), (False, 2)])
+def test_cleanup_restores_actual_worker_state_after_transport_error(initial, desired):
+    state = {"running": initial, "fail_once": True}
+    actions = []
+    def run(compose, *args, **kwargs):
+        actions.append(args)
+        if args[0] in ("start", "stop"):
+            state["running"] = args[0] == "start"
+            if state["fail_once"]:
+                state["fail_once"] = False
+                raise RuntimeError("state changed but transport timed out")
+        return SimpleNamespace(stdout="id" if state["running"] else "")
+    def snapshot():
+        assert state["running"] is initial, "worker was not restored"
+        return {"aliveworkers": 2 if state["running"] else 1}
+    layout = WorkerLayout([], "http://localhost:8090/json/", run=run, fetch=snapshot)
+    with pytest.raises(RuntimeError):
+        layout.set_workers(desired)
+    layout.restore()
+    assert state["running"] is initial
+    assert actions[-1][0] == ("start" if initial else "stop")
