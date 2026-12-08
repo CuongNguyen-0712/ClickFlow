@@ -224,3 +224,81 @@ def test_excessive_json_nesting_is_a_batch_error_without_kafka(collector):
     assert response.status_code == 400
     assert response.json()["errors"][0]["index"] == -1
     assert not instances
+
+
+def raw_price_batch(token):
+    import json
+
+    second = json.dumps(event(event_id="row-2")).replace('"price": 1.0', '"price": ' + token)
+    return "[" + json.dumps(event()) + "," + second + "]"
+
+
+@pytest.mark.parametrize("token", ["-1e-400", "-1e-9999"])
+def test_negative_decimal_price_cannot_underflow_before_validation(collector, token):
+    client, instances, _ = collector
+    response = client.post("/events", content=raw_price_batch(token),
+                           headers={"content-type": "application/json"})
+    assert response.status_code == 400
+    error = response.json()["errors"][0]
+    assert error["index"] == 1 and error["field"] == "price"
+    assert not instances
+
+
+@pytest.mark.parametrize("field", ["brand", "category_code", "event_id", "source_file"])
+@pytest.mark.parametrize("surrogate", ["\ud800", "\udfff"])
+def test_nonencodable_string_rejects_the_entire_batch(collector, field, surrogate):
+    import json
+
+    client, instances, _ = collector
+    second = event(event_id="row-2")
+    second[field] = surrogate
+    body = json.dumps([event(), second])
+    response = client.post("/events", content=body, headers={"content-type": "application/json"})
+    assert response.status_code == 400
+    error = response.json()["errors"][0]
+    assert error["index"] == 1 and error["field"] == field
+    assert not instances
+
+
+@pytest.mark.parametrize("token,expected", [("0.1", .1), ("1e-400", 0.0), ("-0.0", -0.0)])
+def test_valid_decimal_prices_keep_float_wire_values_and_bigint_precision(collector, token, expected):
+    import json
+
+    client, instances, _ = collector
+    response = client.post("/events", content=raw_price_batch(token),
+                           headers={"content-type": "application/json"})
+    assert response.status_code == 202
+    wire = json.loads(instances[0].messages[1][1])
+    assert type(wire["price"]) is float and wire["price"] == expected
+    assert type(wire["category_id"]) is int and wire["category_id"] == 2053013553056579841
+
+
+@pytest.mark.parametrize("field,value", [("price", True), ("user_id", True), ("product_id", 1.0)])
+def test_decimal_parser_does_not_enable_bool_or_integer_coercion(collector, field, value):
+    client, instances, _ = collector
+    response = client.post("/events", json=[event(), event(**{field: value})])
+    assert response.status_code == 400
+    error = response.json()["errors"][0]
+    assert error["index"] == 1 and error["field"] == field
+    assert not instances
+
+
+def test_unrepresentable_decimal_exponent_is_rejected_without_kafka(collector):
+    client, instances, _ = collector
+    response = client.post("/events", content=raw_price_batch("1e999999999999999999999"),
+                           headers={"content-type": "application/json"})
+    assert response.status_code == 400
+    assert not instances
+
+
+def test_escaped_surrogate_pair_is_preserved_as_valid_utf8(collector):
+    import json
+
+    client, instances, _ = collector
+    brand = "caf\u00e9 \U0001f4e6"
+    response = client.post("/events", content=json.dumps([event(brand=brand)]),
+                           headers={"content-type": "application/json"})
+    assert response.status_code == 202
+    wire = instances[0].messages[0][1]
+    assert brand.encode("utf-8") in wire
+    assert json.loads(wire)["brand"] == brand

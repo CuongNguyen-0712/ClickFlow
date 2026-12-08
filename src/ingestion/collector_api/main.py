@@ -5,6 +5,7 @@ import logging
 import os
 import time
 from contextlib import asynccontextmanager
+from decimal import Decimal, DecimalException
 
 from aiokafka import AIOKafkaProducer
 from fastapi import FastAPI, Request, Response
@@ -95,8 +96,8 @@ def create_app(config=None, *, producer_factory=None):
                 return invalid([{"index": -1, "message": "Request body exceeds 8 MiB"}])
             body.extend(chunk)
         try:
-            batch = json.loads(body.decode("utf-8"), parse_constant=_reject_nonfinite)
-        except (ValueError, UnicodeDecodeError, RecursionError):
+            batch = json.loads(body.decode("utf-8"), parse_float=Decimal, parse_constant=_reject_nonfinite)
+        except (ValueError, UnicodeDecodeError, RecursionError, DecimalException):
             return invalid([{"index": -1, "message": "Body must be valid UTF-8 JSON"}])
         if not isinstance(batch, list) or not 1 <= len(batch) <= max_batch:
             return invalid([{"index": -1, "message": f"Expected an array of 1 to {max_batch} events"}])

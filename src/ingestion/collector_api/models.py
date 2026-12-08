@@ -1,5 +1,6 @@
 """Strict C3 validation at the HTTP boundary, preserving JSON wire values."""
 from datetime import datetime
+from decimal import Decimal
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -38,4 +39,24 @@ class Event(BaseModel):
     def valid_uuid(cls, value):
         if value is not None and str(UUID(value)) != value.lower():
             raise ValueError("user_session must be a hyphenated UUID")
+        return value
+
+    @field_validator("price", mode="before")
+    @classmethod
+    def nonnegative_decimal_price(cls, value):
+        # Preserve the original sign before a tiny negative decimal rounds to -0.0.
+        if isinstance(value, Decimal):
+            if not value.is_finite() or value < 0:
+                raise ValueError("price must be finite and non-negative")
+            return float(value)
+        return value
+
+    @field_validator("*")
+    @classmethod
+    def valid_utf8(cls, value):
+        if isinstance(value, str):
+            try:
+                value.encode("utf-8")
+            except UnicodeEncodeError as error:
+                raise ValueError("String must be encodable as UTF-8") from error
         return value
