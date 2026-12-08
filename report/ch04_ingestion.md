@@ -51,7 +51,7 @@ Simulator chịu trách nhiệm tạo `event_id` ổn định từ dữ liệu n
 
 `send_raw` được giữ để thí nghiệm chất lượng có thể chủ động gửi payload hỏng. Đây là đường tiêm lỗi có kiểm soát; không được diễn giải là kiểm tra C3 đã thành công. Đường Collector kiểm tra toàn bộ lô theo C3 trước khi enqueue.
 
-Các giá trị mặc định là idempotence bật, `acks=all`, `lz4`, `linger.ms=20`, `batch.size=262144`. So sánh `acks=1` trong E1 phải tắt idempotence một cách tường minh và ghi rõ bảo đảm khác nhau. Kết quả nhanh hơn của cấu hình yếu hơn không tự động trở thành cấu hình mặc định.
+Hai client dùng cùng khóa UTF-8 và Murmur2: producer confluent-kafka đặt mặc định `murmur2_random` để khớp aiokafka. Các giá trị mặc định là idempotence bật, `acks=all`, `lz4`, `linger.ms=20`, `batch.size=262144`. So sánh `acks=1` trong E1 phải tắt idempotence một cách tường minh và ghi rõ bảo đảm khác nhau. Kết quả nhanh hơn của cấu hình yếu hơn không tự động trở thành cấu hình mặc định.
 
 ## 4.4. Collector API và lỗi từng lô
 

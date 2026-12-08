@@ -42,3 +42,25 @@ Baseline dùng payload tổng hợp, còn E1 serialize JSON C3 qua ứng dụng.
 Nguồn: [BIG-29, PR25](https://github.com/CuongNguyen-0712/ClickFlow/pull/25), `benchmarks/results/s3-sink-smoke-20261208.json`. 300 fixture C3 được Kafka xác nhận; tổng chênh offset là 300. Đọc lại sáu object gzipJSON cho 300 dòng, 300 ID duy nhất, 0 dòng trùng. Connector cùng hai task ở trạng thái RUNNING; đăng ký cấu hình hai lần vẫn thành công.
 
 Đường object là `lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/`, giờ UTC theo cấu hình sink. Đây là smoke bằng fixture sinh ra, không phải kết quả EDA hoặc phép đo throughput trên Kaggle.
+
+## E4a — dừng một broker dưới tải
+
+Nguồn: [BIG-30, PR23](https://github.com/CuongNguyen-0712/ClickFlow/pull/23), `benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/result.json` cùng driver log, snapshot ISR và manifest. Mẫu gồm 30.000 dòng, tốc độ phát đặt 200 sự kiện/giây, 6 partition, RF3/minimum ISR2, acks=all, LZ4, idempotence. Connect tạm dừng trong phép đo; Kafka UI vẫn chạy để ghi hình.
+
+| Đại lượng | Kết quả |
+|---|---:|
+| Broker dừng | kafka-2 |
+| Dừng được ghi nhận (UTC) | 09:21:48,682 |
+| Yêu cầu khởi động lại (UTC) | 09:23:49,469 |
+| Cửa sổ dừng thực tế | 120,781 giây |
+| Sự kiện mới được gửi và ACK trong cửa sổ dừng | 24.383 |
+| Đã ACK / Kafka đọc lại / Delta đọc lại | 30.000 / 30.000 / 30.000 |
+| Missing / duplicate / unexpected ID | 0 / 0 / 0 ở cả Kafka và Delta |
+| Lag offset cuối | 0 |
+| Quan sát ISR đủ ba replica sau restart | 13,0 giây |
+
+Hash multiset ID kỳ vọng, Kafka và Delta cùng là `361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a`. Việc đếm ACK trong outage yêu cầu cả thời điểm submit và callback đều thuộc pha broker đã dừng; không lấy ACK trễ của dữ liệu gửi trước đó làm bằng chứng chịu tải mới.
+
+Query Delta hữu hạn mất 157,768 giây, gồm thời gian nạp có rate limit và khởi động streaming. Vì vậy 190,15 dòng/giây ở phép này phản ánh kịch bản chịu lỗi có giới hạn tốc độ, không phải sức chịu tải cực đại. Probe dùng C3 hợp lệ và vùng benchmark riêng; kết quả không kiểm chứng toàn bộ luật chất lượng/replay của pipeline Storage.
+
+Video Kafka UI đi kèm PR23 dài 51,2 giây, phát nhanh 4x, ghi 41 ảnh thật trong cửa sổ 09:21:31,917–09:24:51,896 UTC. Mỗi frame có timestamp và chỉ mục nguồn; diễn biến hiển thị 3→2→3 broker. Không dùng nhãn UI thay cho đối soát ID và offset ở bảng trên.
