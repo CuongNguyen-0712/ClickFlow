@@ -4,7 +4,7 @@ from collections import Counter
 
 import pytest
 
-from benchmarks.ingestion_common import load_sample, producer_config, reconcile, publish
+from benchmarks.ingestion_common import load_sample, producer_config, reconcile, publish, publish_application
 
 COLUMNS = ["event_time", "event_type", "product_id", "category_id", "category_code",
            "brand", "price", "user_id", "user_session"]
@@ -122,3 +122,29 @@ def test_publish_pending_flush_and_callback_error_fail_the_run():
 def test_reconciliation_rejects_duplicates_and_foreign_ids_without_any_missing_id():
     assert reconcile(["a"], Counter({"a": 2}))["matched"] is False
     assert reconcile(["a"], Counter({"a": 1, "foreign": 1}))["matched"] is False
+
+
+def test_application_engine_uses_the_pipeline_topic_and_refuses_missing_acknowledgements():
+    class Application:
+        def __init__(self, config):
+            assert config["kafka"]["topic"] == "isolated"
+            self.events = []
+        def send(self, event):
+            self.events.append(event)
+        def flush(self, timeout):
+            return 0
+        def stats(self):
+            return {"delivered": len(self.events), "failed": 0, "bytes_sent": 100,
+                    "delivery_latency_sum_s": .1}
+    result = publish_application([{"event_id": "a", "user_id": 7}], "isolated",
+                                 {"bootstrap.servers": "local", "acks": "all"},
+                                 producer_factory=Application)
+    assert result["engine"] == "EventProducer"
+    assert result["acknowledged_ids"] == ["a"]
+    class Lost(Application):
+        def stats(self):
+            return {"delivered": 0, "failed": 0}
+    with pytest.raises(RuntimeError, match="acknowledge"):
+        publish_application([{"event_id": "a", "user_id": 7}], "isolated",
+                            {"bootstrap.servers": "local", "acks": "all"},
+                            producer_factory=Lost)

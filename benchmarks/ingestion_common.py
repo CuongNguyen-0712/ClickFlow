@@ -81,7 +81,8 @@ def producer_config(pipeline, compression, acks):
         raise ValueError("Unsupported compression or acks")
     return {**pipeline["producer"], "bootstrap.servers": pipeline["kafka"]["bootstrap_servers"],
             "compression.type": compression, "acks": str(acks),
-            "enable.idempotence": str(acks) == "all", "message.timeout.ms": 60000}
+            "enable.idempotence": str(acks) == "all", "message.timeout.ms": 60000,
+            "partitioner": pipeline["producer"].get("partitioner", "murmur2_random")}
 
 
 def isolated_topic(experiment, run_id, partitions, repetition):
@@ -109,7 +110,7 @@ def create_topic(bootstrap, topic, partitions, *, timeout=60):
     raise TimeoutError(f"Topic leaders/ISR did not become ready: {topic}")
 
 
-def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, producer_factory=None):
+def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_ack=None, producer_factory=None):
     from confluent_kafka import Producer
 
     if not events:
@@ -124,6 +125,8 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, pro
             errors.append(str(error))
         else:
             acknowledged.append(event_id)
+            if on_ack:
+                on_ack(event_id, time.perf_counter() - started)
             latencies.append((time.perf_counter() - submitted) * 1000)
 
     for index, event in enumerate(events):
@@ -215,3 +218,32 @@ def consume_snapshot(bootstrap, topic, partitions, expected_ids, *, timeout=180)
         return result
     finally:
         consumer.close()
+
+
+def publish_application(events, topic, config, *, timeout=300, producer_factory=None):
+    """Measure BIG-26's EventProducer when that PR is present in the checkout."""
+    if producer_factory is None:
+        try:
+            from src.ingestion.producer import EventProducer
+        except ImportError as error:
+            raise RuntimeError("Application engine requires the BIG-26 EventProducer PR") from error
+        producer_factory = EventProducer
+    pipeline = {"kafka": {"bootstrap_servers": config["bootstrap.servers"], "topic": topic},
+                "producer": {key: value for key, value in config.items() if key != "bootstrap.servers"}}
+    producer = producer_factory(pipeline)
+    started = time.perf_counter()
+    for event in events:
+        if time.perf_counter() - started >= timeout:
+            raise TimeoutError("Application producer experiment exceeded timeout")
+        producer.send({**event, "produced_at": utc_now()})
+    producer.flush(max(0, min(60, started + timeout - time.perf_counter())))
+    elapsed = time.perf_counter() - started
+    stats = producer.stats()
+    if stats["delivered"] != len(events) or stats["failed"]:
+        raise RuntimeError("Application producer did not acknowledge the complete cohort")
+    return {"engine": "EventProducer", "delivered": stats["delivered"],
+            "delivery_errors": stats["failed"], "elapsed_seconds": elapsed,
+            "records_per_second": stats["delivered"] / elapsed,
+            "mib_per_second": stats["bytes_sent"] / 1048576 / elapsed, "bytes": stats["bytes_sent"],
+            "latency_mean_ms": stats["delivery_latency_sum_s"] / stats["delivered"] * 1000,
+            "latency_p95_ms": None, "acknowledged_ids": [event["event_id"] for event in events]}

@@ -7,7 +7,7 @@ import uuid
 from pathlib import Path
 
 from benchmarks.ingestion_common import (consume_snapshot, create_topic, isolated_topic,
-    load_sample, producer_config, publish, utc_now, write_json)
+    load_sample, producer_config, publish, publish_application, utc_now, write_json)
 from src.common.config import ROOT, load
 
 
@@ -31,7 +31,8 @@ def run(args):
                       "config": config, "status": "failed"}
             try:
                 create_topic(config["bootstrap.servers"], topic, 6)
-                measured = publish(events, topic, config, timeout=args.timeout)
+                engine = publish_application if args.engine == "application" else publish
+                measured = engine(events, topic, config, timeout=args.timeout)
                 ids = measured.pop("acknowledged_ids")
                 result["producer"] = measured
                 result["reconciliation"] = consume_snapshot(
@@ -66,6 +67,7 @@ def main():
     parser.add_argument("--day", default="2019-11-01")
     parser.add_argument("--records", type=int, default=100000)
     parser.add_argument("--bootstrap-servers")
+    parser.add_argument("--engine", choices=["client", "application"], default="client")
     parser.add_argument("--timeout", type=float, default=300)
     parser.add_argument("--output", type=Path, default=ROOT / "benchmarks/results")
     args = parser.parse_args()

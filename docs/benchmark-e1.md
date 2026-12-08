@@ -27,3 +27,12 @@ Kết quả JSON từng ô, summary.csv và summary.json nằm trong benchmarks/
 Giữ pipeline.yaml mặc định tới khi nhóm xem xét số đo trên workload đại diện.
 
 Nguồn API: [Confluent Python client](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html).
+
+Dùng `--engine application` sau khi BIG-26 đã có trong checkout để đo chính EventProducer.
+Chế độ này lấy mean delivery latency từ metric librdkafka của wrapper và không cung cấp p95;
+không trộn cột latency giữa hai engine. Mỗi summary chỉ chứa một engine.
+
+Các module spark_ingestion_probe.py và spark_probe_host.py là nền tảng dùng chung cho
+E4a/E2: copy runner vào container, đọc cohort C3 sạch và ghi bảng C4 riêng trong
+lake/benchmarks/ingestion/<id>/bronze. Chúng đo ghi Delta thực tế và đối soát ID;
+không thay thế bộ luật chất lượng/quarantine/khử trùng của pipeline production.
