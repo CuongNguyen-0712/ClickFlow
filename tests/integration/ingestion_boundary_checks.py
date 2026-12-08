@@ -139,6 +139,7 @@ def run(args):
             value = json.loads(message.value().decode("utf-8"))
             original = expected[value["event_id"]]
             assert value == original, "Wire payload changed, including bigint or UTF-8 fields"
+            assert all(type(value[field]) is type(expected_value) for field, expected_value in original.items()), "Wire scalar type changed"
             assert message.key() == str(value["user_id"]).encode("utf-8")
             observed[value["event_id"]] += 1
             user_partitions[value["user_id"]].add(message.partition())
