@@ -45,4 +45,3 @@ acceptance check; one host's result does not certify all four machines.
 | TV4 | awaiting teammate run | not yet signed off | not yet signed off |
 
 Observed on TV2: all three brokers healthy after applying this branch, quorum leader 1 / voters 1,2,3 / follower lag 0; host metadata sees all three brokers. [Machine-readable evidence](kafka-cluster-20261208.json) and [Kafka UI screenshot](kafka-ui-20261208.png) show one online cluster with three brokers and six topic partitions.
-
