@@ -61,7 +61,7 @@ def run(args):
     from confluent_kafka.admin import AdminClient
 
     validate_load_window(args.records, args.stop_after, args.rate, args.outage_seconds)
-    compose = compose_command(args.compose_file, args.project)
+    compose = compose_command(args.compose_file, args.project, args.env_file)
     for service in ("kafka-1", "kafka-2", "kafka-3", "spark-master"):
         if not compose_run(compose, "ps", "--status", "running", "-q", service).stdout.strip():
             raise RuntimeError(f"Required service is not running in this project: {service}")
@@ -160,8 +160,11 @@ def run(args):
             result["status"] = "failed"
         result["fault_events"] = outage.events
         result["isr_observations"] = observations
-        logs = compose_run(compose, "logs", "--no-color", "--tail", "200", args.broker, check=False)
-        (output / "broker-tail.log").write_text(logs.stdout + logs.stderr, encoding="utf-8")
+        try:
+            logs = compose_run(compose, "logs", "--no-color", "--tail", "200", args.broker, check=False)
+            (output / "broker-tail.log").write_text(logs.stdout + logs.stderr, encoding="utf-8")
+        except Exception as error:
+            result["log_error"] = f"{type(error).__name__}: {error}"
         write_json(output / "result.json", result)
     print(f"Evidence: {output}; status={result['status']}", flush=True)
     if failure is not None:
@@ -175,6 +178,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compose-file", type=Path, required=True)
     parser.add_argument("--project", required=True)
+    parser.add_argument("--env-file", type=Path)
     parser.add_argument("--broker", choices=["kafka-1", "kafka-2", "kafka-3"], default="kafka-2")
     parser.add_argument("--sample", type=Path, default=ROOT / "data/sample/events_sample_100k.csv")
     parser.add_argument("--day", default="2019-11-01")

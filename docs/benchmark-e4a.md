@@ -3,7 +3,7 @@
 Phụ thuộc shared benchmark foundation của BIG-27. Chạy trên Compose project thử nghiệm riêng:
 
 ```powershell
-python -m benchmarks.e4a_broker --compose-file C:/path/ClickFlow/docker-compose.yml --project clickflow-test
+python -m benchmarks.e4a_broker --compose-file C:/path/ClickFlow/docker-compose.yml --env-file C:/path/ClickFlow/.env.example --project clickflow-test
 ```
 
 Lệnh mặc định phát 30.000 bản ghi sạch từ mẫu ngày 01/11/2019 với giới hạn 200 dòng/s.
