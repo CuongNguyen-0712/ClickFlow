@@ -30,8 +30,13 @@ class SparkProbe:
         self.process = None
         self.log = None
         self.result = None
+        self.lifetime_seconds = manifest["timeout"] + 180
 
     def start(self):
+        from benchmarks.spark_ingestion_probe import validate_manifest
+        from benchmarks.remote_lifetime import remote_lifetime_command
+
+        validate_manifest(self.manifest)
         self.output.mkdir(parents=True, exist_ok=True)
         manifest_path = self.output / "manifest.json"
         write_json(manifest_path, self.manifest)
@@ -41,14 +46,15 @@ class SparkProbe:
             compose_run(self.compose, "cp", str(Path(__file__).parent / name),
                         f"spark-master:{self.remote}/benchmarks/{name}")
         compose_run(self.compose, "cp", str(manifest_path), f"spark-master:{self.remote}/manifest.json")
-        command = [*self.compose, "exec", "-T", "-e", f"PYTHONPATH={self.remote}:/opt/app",
-            "spark-master", "/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077",
+        submit = ["/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077",
             "--conf", f"spark.cores.max={self.workers * 2}",
             "--conf", "spark.sql.streaming.stopTimeout=30000",
             "--conf", f"spark.sql.shuffle.partitions={self.manifest.get('partitions', 6)}",
             f"{self.remote}/benchmarks/spark_ingestion_probe.py",
             "--manifest", f"{self.remote}/manifest.json", "--result", f"{self.remote}/result.json",
             "--ready", f"{self.remote}/ready", "--cancel", f"{self.remote}/cancel"]
+        command = [*self.compose, "exec", "-T", "-e", f"PYTHONPATH={self.remote}:/opt/app",
+                   "spark-master", *remote_lifetime_command(self.remote, self.lifetime_seconds, submit)]
         write_json(self.output / "spark-command.json", command)
         self.log = (self.output / "spark-driver.log").open("w", encoding="utf-8")
         self.process = subprocess.Popen(command, stdout=self.log, stderr=subprocess.STDOUT)
@@ -68,7 +74,7 @@ class SparkProbe:
         raise TimeoutError("Spark query did not become ready")
 
     def finish(self, timeout=None):
-        code = self.process.wait(timeout=timeout or self.manifest["timeout"] + 120)
+        code = self.process.wait(timeout=timeout or self.lifetime_seconds + 30)
         self.log.close()
         result_path = self.output / "bronze.json"
         compose_run(self.compose, "cp", f"spark-master:{self.remote}/result.json", str(result_path))
@@ -82,9 +88,15 @@ class SparkProbe:
             try:
                 compose_run(self.compose, "exec", "-T", "spark-master", "python3", "-c",
                     f"from pathlib import Path;Path('{self.remote}/cancel').touch()", timeout=15)
-                self.process.wait(timeout=60)
+                self.process.wait(timeout=15)
             except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
-                self.process.terminate()
-                raise RuntimeError("Spark cancellation failed; driver retains its bounded timeout")
+                from benchmarks.remote_lifetime import signal_guard
+
+                signal_guard(self.compose, self.remote)
+                try:
+                    self.process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    signal_guard(self.compose, self.remote, force=True)
+                    self.process.wait(timeout=15)
         if self.log is not None:
             self.log.close()
