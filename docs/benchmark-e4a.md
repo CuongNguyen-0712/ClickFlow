@@ -10,7 +10,7 @@ Lệnh mặc định phát 30.000 bản ghi sạch từ mẫu ngày 01/11/2019 v
 Sau 1.000 lần enqueue, runner dừng **chỉ kafka-2** trong 120 giây rồi khởi động lại.
 Topic riêng có 6 partition, RF3, min ISR2, producer idempotent acks=all/lz4.
 Cả ba broker phải đang chạy trước phép thử. Không dùng project đang phục vụ người khác:
-phép thử thực sự dừng broker đã chọn; luôn khởi động lại trong cleanup khi lỗi/interrupt.
+phép thử thực sự dừng broker đã chọn; cleanup luôn thử khởi động lại khi lỗi/interrupt; nếu khôi phục lỗi thì kết quả là failed.
 
 Runner chờ query Spark hoạt động trước khi gửi. Spark probe chỉ xử lý cohort C3 sạch,
 ghi Delta ở lake/benchmarks/ingestion/<id>/bronze và checkpoint riêng, không dùng bảng
@@ -31,4 +31,4 @@ e4_failover.sh được giữ nguyên để không đè phần E4b đang có PR 
 Điểm vào E4a mới là e4a_broker.sh; `python run.py bench` vẫn phát hiện script e*.sh,
 nhưng cần chạy E4a riêng với --compose-file và --project rõ ràng.
 
-Không có video tự sinh: log và đối soát là bằng chứng máy đọc; quay demo nếu cần nộp video.
+Bằng chứng thực tế ngày 08/12/2026: xem benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/README.md, gồm video Kafka UI 4x, UTC frame index và bộ đối soát Kafka/Delta.

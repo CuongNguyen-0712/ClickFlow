@@ -1,0 +1,807 @@
+{
+  "kind": "actual_Kafka_UI_screenshot_timelapse",
+  "source_url": "http://localhost:8080/ui/clusters/ecom/brokers",
+  "playback_speed_factor": 4.0,
+  "nominal_capture_interval_seconds": 5,
+  "source_window_start_utc": "2026-12-08T09:21:31.917+00:00",
+  "source_window_end_utc": "2026-12-08T09:24:51.896+00:00",
+  "source_frame_count": 41,
+  "video_duration_seconds_expected": 51.242999999999995,
+  "last_frame_hold_source_seconds": 4.993,
+  "video_sha256": "ce5c03d59f08cbf7e9356c801fbf21fc2daf4b7965e77565badd0f209573fc7c",
+  "video_file": "e4a-broker-failover.mp4",
+  "capture_method": "Owned headless Chrome context, 1280x900 viewport, page screenshot only; reloaded between captures",
+  "scope": "Actual screenshots only; no desktop, personal tabs, audio, synthetic statuses or interpolated states",
+  "timestamp_note": "UTC timestamps identify completed screenshot capture. Capture request start is retained per frame.",
+  "cadence_gaps_over_12_seconds": [],
+  "encode_command": [
+    "ffmpeg",
+    "-hide_banner",
+    "-loglevel",
+    "warning",
+    "-nostdin",
+    "-y",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    "clip.ffconcat",
+    "-vf",
+    "subtitles=clip.srt:force_style='FontName=Arial,FontSize=8,Alignment=2,BackColour=&H80000000,BorderStyle=3,MarginV=12'",
+    "-r",
+    "25",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "20",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    "-an",
+    "-t",
+    "51.243000",
+    "C:\\Users\\Asus\\AppData\\Local\\Temp\\clickflow-e4a-video-20261208\\e4a-broker-failover.mp4"
+  ],
+  "frames": [
+    {
+      "frame": 55,
+      "file": "frames/frame-0055.png",
+      "capture_started_at_utc": "2026-12-08T09:21:31.845+00:00",
+      "captured_at_utc": "2026-12-08T09:21:31.917+00:00",
+      "elapsed_seconds": 274.25,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "b699ed18e3dbe1c84db4a33c22a873bed022236c3e64d2f855db98b2e879f7b3",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n126 of 126\nURP\n0\nIn Sync Replicas\n378 of 378\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 126 segment(s)\t\n-\n\t42\t\n-\n\t\n126\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 126 segment(s)\t\n-\n\t44\t\n4.80%\n\t\n126\n\t9092\tkafka-2\n\n3\n\t118.06 MB, 126 segment(s)\t\n-\n\t40\t\n-4.80%\n\t\n126\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 0.0,
+      "video_duration_seconds": 1.24775,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 56,
+      "file": "frames/frame-0056.png",
+      "capture_started_at_utc": "2026-12-08T09:21:36.822+00:00",
+      "captured_at_utc": "2026-12-08T09:21:36.908+00:00",
+      "elapsed_seconds": 279.2340000000004,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "e66738c16fcd8b5bd16c067cbbdd51974675880dbcc89852328da27c8033ba53",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 132 segment(s)\t\n-\n\t44\t\n-\n\t\n132\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 132 segment(s)\t\n-\n\t46\t\n4.50%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t118.06 MB, 132 segment(s)\t\n-\n\t42\t\n-4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 1.24775,
+      "video_duration_seconds": 1.2985,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 57,
+      "file": "frames/frame-0057.png",
+      "capture_started_at_utc": "2026-12-08T09:21:42.021+00:00",
+      "captured_at_utc": "2026-12-08T09:21:42.102+00:00",
+      "elapsed_seconds": 284.4370000000017,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "ebef6e03f7b101beb184803d7a199bfd997da24b442b3c37adf31e4ed3332df0",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 132 segment(s)\t\n-\n\t44\t\n-\n\t\n132\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 132 segment(s)\t\n-\n\t46\t\n4.50%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t118.06 MB, 132 segment(s)\t\n-\n\t42\t\n-4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 2.5462499999999997,
+      "video_duration_seconds": 1.21675,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 58,
+      "file": "frames/frame-0058.png",
+      "capture_started_at_utc": "2026-12-08T09:21:46.883+00:00",
+      "captured_at_utc": "2026-12-08T09:21:46.969+00:00",
+      "elapsed_seconds": 289.29599999999846,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "ebef6e03f7b101beb184803d7a199bfd997da24b442b3c37adf31e4ed3332df0",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 132 segment(s)\t\n-\n\t44\t\n-\n\t\n132\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 132 segment(s)\t\n-\n\t46\t\n4.50%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t118.06 MB, 132 segment(s)\t\n-\n\t42\t\n-4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 3.763,
+      "video_duration_seconds": 1.28775,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 59,
+      "file": "frames/frame-0059.png",
+      "capture_started_at_utc": "2026-12-08T09:21:52.032+00:00",
+      "captured_at_utc": "2026-12-08T09:21:52.120+00:00",
+      "elapsed_seconds": 294.45300000000134,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "ebef6e03f7b101beb184803d7a199bfd997da24b442b3c37adf31e4ed3332df0",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 132 segment(s)\t\n-\n\t44\t\n-\n\t\n132\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 132 segment(s)\t\n-\n\t46\t\n4.50%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t118.06 MB, 132 segment(s)\t\n-\n\t42\t\n-4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 5.05075,
+      "video_duration_seconds": 1.248,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 60,
+      "file": "frames/frame-0060.png",
+      "capture_started_at_utc": "2026-12-08T09:21:56.945+00:00",
+      "captured_at_utc": "2026-12-08T09:21:57.112+00:00",
+      "elapsed_seconds": 299.4370000000017,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "ebef6e03f7b101beb184803d7a199bfd997da24b442b3c37adf31e4ed3332df0",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 132 segment(s)\t\n-\n\t44\t\n-\n\t\n132\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 132 segment(s)\t\n-\n\t46\t\n4.50%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t118.06 MB, 132 segment(s)\t\n-\n\t42\t\n-4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 6.29875,
+      "video_duration_seconds": 1.2325,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 61,
+      "file": "frames/frame-0061.png",
+      "capture_started_at_utc": "2026-12-08T09:22:01.943+00:00",
+      "captured_at_utc": "2026-12-08T09:22:02.042+00:00",
+      "elapsed_seconds": 304.375,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "4019f9a744d2e7a261fcb17af30fb33f5e771ee6d266fe6ce599e3f2eae29c67",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n2\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t118.06 MB, 132 segment(s)\t\n-\n\t44\t\n-\n\t\n132\n\t9092\tkafka-1\n\n2\n\t118.06 MB, 132 segment(s)\t\n-\n\t\t\n-\n\t\n\t\t\n\n3\n\t118.06 MB, 132 segment(s)\t\n-\n\t42\t\n-4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 7.53125,
+      "video_duration_seconds": 1.2235,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 62,
+      "file": "frames/frame-0062.png",
+      "capture_started_at_utc": "2026-12-08T09:22:06.850+00:00",
+      "captured_at_utc": "2026-12-08T09:22:06.936+00:00",
+      "elapsed_seconds": 309.2649999999994,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "c76a18b9ad7d9945beeba4b64f09ba8d13b6e0056ce482971dccb72d246072f1",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 8.75475,
+      "video_duration_seconds": 1.2465,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 63,
+      "file": "frames/frame-0063.png",
+      "capture_started_at_utc": "2026-12-08T09:22:11.838+00:00",
+      "captured_at_utc": "2026-12-08T09:22:11.922+00:00",
+      "elapsed_seconds": 314.25,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "44f7f013388756106d88731123afeccb4767a05065a76e5bcf2c42f0a4b280b3",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 10.001249999999999,
+      "video_duration_seconds": 1.30275,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 64,
+      "file": "frames/frame-0064.png",
+      "capture_started_at_utc": "2026-12-08T09:22:17.044+00:00",
+      "captured_at_utc": "2026-12-08T09:22:17.133+00:00",
+      "elapsed_seconds": 319.46800000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "44f7f013388756106d88731123afeccb4767a05065a76e5bcf2c42f0a4b280b3",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 11.303999999999998,
+      "video_duration_seconds": 1.32275,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 65,
+      "file": "frames/frame-0065.png",
+      "capture_started_at_utc": "2026-12-08T09:22:22.279+00:00",
+      "captured_at_utc": "2026-12-08T09:22:22.424+00:00",
+      "elapsed_seconds": 324.75,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "f901a374087511cf72c6de1fd815208394d216330881aca9382a215f699abd2d",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 12.626749999999998,
+      "video_duration_seconds": 1.18775,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 66,
+      "file": "frames/frame-0066.png",
+      "capture_started_at_utc": "2026-12-08T09:22:27.089+00:00",
+      "captured_at_utc": "2026-12-08T09:22:27.175+00:00",
+      "elapsed_seconds": 329.5,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "f901a374087511cf72c6de1fd815208394d216330881aca9382a215f699abd2d",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 13.814499999999997,
+      "video_duration_seconds": 1.20275,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 67,
+      "file": "frames/frame-0067.png",
+      "capture_started_at_utc": "2026-12-08T09:22:31.888+00:00",
+      "captured_at_utc": "2026-12-08T09:22:31.986+00:00",
+      "elapsed_seconds": 334.3120000000017,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "0dda5a2f6f8030b13fcff5c3125faaea9cd2f739f8992ef566dfd3ec8510daea",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 15.017249999999997,
+      "video_duration_seconds": 2.121,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 68,
+      "file": "frames/frame-0068.png",
+      "capture_started_at_utc": "2026-12-08T09:22:40.383+00:00",
+      "captured_at_utc": "2026-12-08T09:22:40.470+00:00",
+      "elapsed_seconds": 342.79599999999846,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "c76a18b9ad7d9945beeba4b64f09ba8d13b6e0056ce482971dccb72d246072f1",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t119.41 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t119.41 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 17.138249999999996,
+      "video_duration_seconds": 0.4255,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 69,
+      "file": "frames/frame-0069.png",
+      "capture_started_at_utc": "2026-12-08T09:22:42.109+00:00",
+      "captured_at_utc": "2026-12-08T09:22:42.172+00:00",
+      "elapsed_seconds": 344.5,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "f9646b9eeecda1e029276175a8f0eb76cd880e642ebc64660789375eb760218e",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t121.25 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t121.25 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 17.563749999999995,
+      "video_duration_seconds": 1.21575,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 70,
+      "file": "frames/frame-0070.png",
+      "capture_started_at_utc": "2026-12-08T09:22:46.954+00:00",
+      "captured_at_utc": "2026-12-08T09:22:47.035+00:00",
+      "elapsed_seconds": 349.3590000000004,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "94a134c18521b79d056d29563c5410d3af8fbab4e9ae592b7d389e611ebf2841",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t121.25 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t121.25 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 18.779499999999995,
+      "video_duration_seconds": 1.2365,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 71,
+      "file": "frames/frame-0071.png",
+      "capture_started_at_utc": "2026-12-08T09:22:51.887+00:00",
+      "captured_at_utc": "2026-12-08T09:22:51.981+00:00",
+      "elapsed_seconds": 354.3120000000017,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "f9646b9eeecda1e029276175a8f0eb76cd880e642ebc64660789375eb760218e",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t121.25 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t121.25 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 20.015999999999995,
+      "video_duration_seconds": 1.24675,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 72,
+      "file": "frames/frame-0072.png",
+      "capture_started_at_utc": "2026-12-08T09:22:56.890+00:00",
+      "captured_at_utc": "2026-12-08T09:22:56.968+00:00",
+      "elapsed_seconds": 359.29599999999846,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "3dbae9b9bad65abde9194b1e78530a1200d4b78d70818fe95c08f868f657f8de",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t121.25 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t121.25 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 21.262749999999993,
+      "video_duration_seconds": 1.29675,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 73,
+      "file": "frames/frame-0073.png",
+      "capture_started_at_utc": "2026-12-08T09:23:01.940+00:00",
+      "captured_at_utc": "2026-12-08T09:23:02.155+00:00",
+      "elapsed_seconds": 364.4840000000004,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "3dbae9b9bad65abde9194b1e78530a1200d4b78d70818fe95c08f868f657f8de",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t121.25 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t121.25 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 22.559499999999993,
+      "video_duration_seconds": 1.25425,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 74,
+      "file": "frames/frame-0074.png",
+      "capture_started_at_utc": "2026-12-08T09:23:07.060+00:00",
+      "captured_at_utc": "2026-12-08T09:23:07.172+00:00",
+      "elapsed_seconds": 369.5,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "55d028696498311595608d87c4f7318dfb85bfc0e6ad4e2fd2d96efd23397894",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t123.11 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t123.11 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 23.81374999999999,
+      "video_duration_seconds": 1.21175,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 75,
+      "file": "frames/frame-0075.png",
+      "capture_started_at_utc": "2026-12-08T09:23:11.907+00:00",
+      "captured_at_utc": "2026-12-08T09:23:12.019+00:00",
+      "elapsed_seconds": 374.34300000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "55d028696498311595608d87c4f7318dfb85bfc0e6ad4e2fd2d96efd23397894",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t123.11 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t123.11 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 25.02549999999999,
+      "video_duration_seconds": 1.255,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 76,
+      "file": "frames/frame-0076.png",
+      "capture_started_at_utc": "2026-12-08T09:23:16.921+00:00",
+      "captured_at_utc": "2026-12-08T09:23:17.039+00:00",
+      "elapsed_seconds": 379.3590000000004,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "2dcc43a47d1afe8b89572dce8c22620f113214dc5b270ecc5b5d0996b84b55cd",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t123.11 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t123.11 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 26.28049999999999,
+      "video_duration_seconds": 1.25925,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 77,
+      "file": "frames/frame-0077.png",
+      "capture_started_at_utc": "2026-12-08T09:23:21.998+00:00",
+      "captured_at_utc": "2026-12-08T09:23:22.076+00:00",
+      "elapsed_seconds": 384.40599999999904,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "2dcc43a47d1afe8b89572dce8c22620f113214dc5b270ecc5b5d0996b84b55cd",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t123.11 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t123.11 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 27.53974999999999,
+      "video_duration_seconds": 1.215,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 78,
+      "file": "frames/frame-0078.png",
+      "capture_started_at_utc": "2026-12-08T09:23:26.864+00:00",
+      "captured_at_utc": "2026-12-08T09:23:26.936+00:00",
+      "elapsed_seconds": 389.2649999999994,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "43c5aa4eb3cafc15d7eb5ecdf6e27a07a1eadb8b4a69cc75903e6c330ba5a68d",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t123.11 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t123.11 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 28.75474999999999,
+      "video_duration_seconds": 1.277,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 79,
+      "file": "frames/frame-0079.png",
+      "capture_started_at_utc": "2026-12-08T09:23:31.965+00:00",
+      "captured_at_utc": "2026-12-08T09:23:32.044+00:00",
+      "elapsed_seconds": 394.375,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "2dcc43a47d1afe8b89572dce8c22620f113214dc5b270ecc5b5d0996b84b55cd",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t123.11 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t123.11 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 30.03174999999999,
+      "video_duration_seconds": 1.239,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 80,
+      "file": "frames/frame-0080.png",
+      "capture_started_at_utc": "2026-12-08T09:23:36.922+00:00",
+      "captured_at_utc": "2026-12-08T09:23:37.000+00:00",
+      "elapsed_seconds": 399.32800000000134,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "31c5062f0a0a8bc9678671d16ab9da0bcf518f77277970c23185649b3070697c",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t124.95 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t124.95 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 31.270749999999992,
+      "video_duration_seconds": 1.26275,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 81,
+      "file": "frames/frame-0081.png",
+      "capture_started_at_utc": "2026-12-08T09:23:41.964+00:00",
+      "captured_at_utc": "2026-12-08T09:23:42.051+00:00",
+      "elapsed_seconds": 404.375,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "4a2f043f335e910152c42689001e1f38ff93a10af9d4473769675cf1acf50f4d",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t124.95 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t124.95 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 32.53349999999999,
+      "video_duration_seconds": 1.251,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 82,
+      "file": "frames/frame-0082.png",
+      "capture_started_at_utc": "2026-12-08T09:23:46.948+00:00",
+      "captured_at_utc": "2026-12-08T09:23:47.055+00:00",
+      "elapsed_seconds": 409.3899999999994,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "31c5062f0a0a8bc9678671d16ab9da0bcf518f77277970c23185649b3070697c",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t124.95 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t124.95 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 33.78449999999999,
+      "video_duration_seconds": 1.254,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 83,
+      "file": "frames/frame-0083.png",
+      "capture_started_at_utc": "2026-12-08T09:23:51.970+00:00",
+      "captured_at_utc": "2026-12-08T09:23:52.071+00:00",
+      "elapsed_seconds": 414.40599999999904,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "290ac9dae829871606a8bada45eab90d1041d594b3e33a812053daed3f4cd1ea",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t124.95 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t124.95 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 35.038499999999985,
+      "video_duration_seconds": 1.2625,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 84,
+      "file": "frames/frame-0084.png",
+      "capture_started_at_utc": "2026-12-08T09:23:57.029+00:00",
+      "captured_at_utc": "2026-12-08T09:23:57.121+00:00",
+      "elapsed_seconds": 419.45300000000134,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "290ac9dae829871606a8bada45eab90d1041d594b3e33a812053daed3f4cd1ea",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t124.95 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t124.95 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 36.30099999999999,
+      "video_duration_seconds": 1.24225,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 85,
+      "file": "frames/frame-0085.png",
+      "capture_started_at_utc": "2026-12-08T09:24:01.994+00:00",
+      "captured_at_utc": "2026-12-08T09:24:02.090+00:00",
+      "elapsed_seconds": 424.42099999999846,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "290ac9dae829871606a8bada45eab90d1041d594b3e33a812053daed3f4cd1ea",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n2\nActive Controller\n3\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n132\nIn Sync Replicas\n264 of 396\nOut Of Sync Replicas\n132\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t124.95 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n3\n\t124.95 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 37.543249999999986,
+      "video_duration_seconds": 1.231,
+      "observed_ui_broker_count": 2
+    },
+    {
+      "frame": 86,
+      "file": "frames/frame-0086.png",
+      "capture_started_at_utc": "2026-12-08T09:24:06.913+00:00",
+      "captured_at_utc": "2026-12-08T09:24:07.014+00:00",
+      "elapsed_seconds": 429.34300000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "92a1b8083633043f9654501c5f445a48c8a3b883913378c9b53f2876857958e1",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t126.76 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t126.77 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t126.76 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 38.77424999999999,
+      "video_duration_seconds": 1.255,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 87,
+      "file": "frames/frame-0087.png",
+      "capture_started_at_utc": "2026-12-08T09:24:11.925+00:00",
+      "captured_at_utc": "2026-12-08T09:24:12.034+00:00",
+      "elapsed_seconds": 434.3590000000004,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "8f4cbc2ef5e7c920f042718487b18a89033c8ee7e6da5bd237b6c80834ca13bc",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t126.76 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t126.77 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t126.76 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 40.02924999999999,
+      "video_duration_seconds": 1.2135,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 88,
+      "file": "frames/frame-0088.png",
+      "capture_started_at_utc": "2026-12-08T09:24:16.831+00:00",
+      "captured_at_utc": "2026-12-08T09:24:16.888+00:00",
+      "elapsed_seconds": 439.21800000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "8f4cbc2ef5e7c920f042718487b18a89033c8ee7e6da5bd237b6c80834ca13bc",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t126.76 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t126.77 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t126.76 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 41.242749999999994,
+      "video_duration_seconds": 1.273,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 89,
+      "file": "frames/frame-0089.png",
+      "capture_started_at_utc": "2026-12-08T09:24:21.908+00:00",
+      "captured_at_utc": "2026-12-08T09:24:21.980+00:00",
+      "elapsed_seconds": 444.3120000000017,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "9f6d6d9191fc63754fd795b9557a313e8e0e02bca05a8479545c9e6ce350e46c",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t126.76 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t126.77 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t126.76 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 42.51575,
+      "video_duration_seconds": 1.2305,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 90,
+      "file": "frames/frame-0090.png",
+      "capture_started_at_utc": "2026-12-08T09:24:26.824+00:00",
+      "captured_at_utc": "2026-12-08T09:24:26.902+00:00",
+      "elapsed_seconds": 449.2340000000004,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "8f4cbc2ef5e7c920f042718487b18a89033c8ee7e6da5bd237b6c80834ca13bc",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t126.76 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t126.77 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t126.76 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 43.746249999999996,
+      "video_duration_seconds": 1.2455,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 91,
+      "file": "frames/frame-0091.png",
+      "capture_started_at_utc": "2026-12-08T09:24:31.805+00:00",
+      "captured_at_utc": "2026-12-08T09:24:31.884+00:00",
+      "elapsed_seconds": 454.21800000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "8f4cbc2ef5e7c920f042718487b18a89033c8ee7e6da5bd237b6c80834ca13bc",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t126.76 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t126.77 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t126.76 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 44.991749999999996,
+      "video_duration_seconds": 1.2485,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 92,
+      "file": "frames/frame-0092.png",
+      "capture_started_at_utc": "2026-12-08T09:24:36.808+00:00",
+      "captured_at_utc": "2026-12-08T09:24:36.878+00:00",
+      "elapsed_seconds": 459.20300000000134,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "e865dcaee69e28215bc928b0807ed166c8935d0b21afcb3dbc8fa5311a01f1cc",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t127.2 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t127.2 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t127.2 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 46.240249999999996,
+      "video_duration_seconds": 1.25125,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 93,
+      "file": "frames/frame-0093.png",
+      "capture_started_at_utc": "2026-12-08T09:24:41.807+00:00",
+      "captured_at_utc": "2026-12-08T09:24:41.883+00:00",
+      "elapsed_seconds": 464.21800000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "48a6d4c6ae0499b322bdd8c3a90c40571093b7a14d3dcc4c2f34fe6bdf65061d",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t127.2 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t127.2 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t127.2 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 47.491499999999995,
+      "video_duration_seconds": 1.25,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 94,
+      "file": "frames/frame-0094.png",
+      "capture_started_at_utc": "2026-12-08T09:24:46.809+00:00",
+      "captured_at_utc": "2026-12-08T09:24:46.883+00:00",
+      "elapsed_seconds": 469.21800000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "252a4642795e4d06921f9be85c12bd0bd802d6d7d6b35eec0e47fa1c3058aa41",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t127.2 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t127.2 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t127.2 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 48.741499999999995,
+      "video_duration_seconds": 1.25325,
+      "observed_ui_broker_count": 3
+    },
+    {
+      "frame": 95,
+      "file": "frames/frame-0095.png",
+      "capture_started_at_utc": "2026-12-08T09:24:51.826+00:00",
+      "captured_at_utc": "2026-12-08T09:24:51.896+00:00",
+      "elapsed_seconds": 474.21800000000076,
+      "url": "http://localhost:8080/ui/clusters/ecom/brokers",
+      "sha256": "252a4642795e4d06921f9be85c12bd0bd802d6d7d6b35eec0e47fa1c3058aa41",
+      "body_text": "UI for Apache Kafka\n83b5a60\nv0.7.2\nDashboard\necom\nBrokers\nTopics\nConsumers\nKafka Connect\nBrokers\nUptime\nBroker Count\n3\nActive Controller\n1\nVersion\n3.8-IV0\nPartitions\nOnline\n132 of 132\nURP\n0\nIn Sync Replicas\n396 of 396\nOut Of Sync Replicas\n0\nBroker ID\n\t\nDisk usage\n\t\nPartitions skew\n\t\nLeaders\n\t\nLeader skew\n\t\nOnline partitions\n\t\nPort\n\t\nHost\n\n\n1\n\t127.2 MB, 132 segment(s)\t\n-\n\t63\t\n-4.50%\n\t\n132\n\t9092\tkafka-1\n\n2\n\t127.2 MB, 132 segment(s)\t\n-\n\t\t\n-100.00%\n\t\n132\n\t9092\tkafka-2\n\n3\n\t127.2 MB, 132 segment(s)\t\n-\n\t69\t\n4.50%\n\t\n132\n\t9092\tkafka-3",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "video_start_seconds": 49.994749999999996,
+      "video_duration_seconds": 1.24825,
+      "observed_ui_broker_count": 3
+    }
+  ],
+  "video_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "51.200000",
+      "size": "435375"
+    }
+  },
+  "video_duration_seconds_actual": 51.2,
+  "related_jira_task": "BIG-30",
+  "experiment_run_id": "94ec1edd1439492d85d4c1e54111461b",
+  "experiment_result_repo_path": "benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/result.json",
+  "reported_fault_events": [
+    {
+      "event": "stop_requested",
+      "at": "2026-12-08T09:21:46.749Z",
+      "index": 1000
+    },
+    {
+      "event": "stopped",
+      "at": "2026-12-08T09:21:48.682Z"
+    },
+    {
+      "event": "restart_requested",
+      "at": "2026-12-08T09:23:49.469Z"
+    }
+  ],
+  "reported_actual_outage_seconds": 120.78099999999904,
+  "reported_recovery_seconds_after_restart": 13.0,
+  "source_frame_archive": "e4a-source-frames.zip",
+  "source_frames_note": "Original PNGs in archive are byte-identical to captured inputs; captions exist only in the encoded MP4.",
+  "capture_window_note": "Preflight UI-unavailable frames around 09:18 UTC are outside this actual-run clip window and excluded.",
+  "nominal_speed_note": "Frame intervals are divided by four; 25 fps output rounds the final duration by approximately one frame. The last frame hold is recorded explicitly.",
+  "observed_ui_broker_count_transitions": [
+    {
+      "source_frame": 55,
+      "captured_at_utc": "2026-12-08T09:21:31.917+00:00",
+      "broker_count": 3
+    },
+    {
+      "source_frame": 62,
+      "captured_at_utc": "2026-12-08T09:22:06.936+00:00",
+      "broker_count": 2
+    },
+    {
+      "source_frame": 86,
+      "captured_at_utc": "2026-12-08T09:24:07.014+00:00",
+      "broker_count": 3
+    }
+  ]
+}
