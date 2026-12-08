@@ -110,6 +110,18 @@ def run(args):
         errors = json.loads(body)["errors"]
         assert status == 400 and errors[0]["index"] == -1 and errors[0]["message"]
         assert snapshot() == accepted_offsets
+        underflow_json = json.dumps([over_http[0], {**over_http[1], "price": 0}]).replace(
+            '"price": 0', '"price": -1e-400', 1).encode("utf-8")
+        status, body = http("/events", raw=underflow_json)
+        errors = json.loads(body)["errors"]
+        assert status == 400 and errors[0]["index"] == 1 and errors[0]["field"] == "price"
+        assert snapshot() == accepted_offsets
+        surrogate_json = json.dumps([over_http[0], {**over_http[1], "brand": chr(0xd800)}],
+                                    ensure_ascii=True).encode("ascii")
+        status, body = http("/events", raw=surrogate_json)
+        errors = json.loads(body)["errors"]
+        assert status == 400 and errors[0]["index"] == 1 and errors[0]["field"] == "brand"
+        assert snapshot() == accepted_offsets
 
         consumer.assign([TopicPartition(args.topic, p, start_offsets[p]) for p in partitions])
         position = dict(start_offsets)
@@ -143,7 +155,8 @@ def run(args):
             "api_url": args.api_url, "source": "six generated C3 fixtures, not Kaggle",
             "direct_acknowledged": producer.delivered, "http_accepted": 3,
             "invalid_batch_status": 400, "empty_batch_status": 400, "nested_json_status": 400,
-            "nested_json_bytes": len(nested_json), "invalid_batches_offset_delta": 0,
+            "nested_json_bytes": len(nested_json), "negative_underflow_status": 400,
+            "lone_surrogate_status": 400, "invalid_batches_offset_delta": 0,
             "collector_delivered_delta": 3, "category_id": base["category_id"],
             "start_offsets": start_offsets, "end_offsets": accepted_offsets,
             "records": records, "missing": 0, "duplicates": 0, "unexpected": 0,
