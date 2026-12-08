@@ -136,9 +136,9 @@ def _refresh_created_topic(producer, topic, deadline, expected_partitions):
         if remaining <= 0:
             raise TimeoutError("Fresh Kafka topic metadata remained unavailable")
         ready = False
+        queries += 1
         try:
             metadata = producer.list_topics(topic=topic, timeout=min(5, remaining))
-            queries += 1
         except KafkaException as error:
             if not _unknown_topic_metadata(error.args[0] if error.args else None):
                 raise

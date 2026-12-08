@@ -146,3 +146,20 @@ def test_unknown_topic_on_non_benchmark_name_is_not_retried():
     with pytest.raises(KafkaException):
         common.publish([EVENT], "production", {"bootstrap.servers": "local"},
                        producer_factory=OrdinaryTopic)
+
+
+def test_metadata_request_counter_includes_temporary_query_exception():
+    instances = []
+    class QueryExceptionOnce(MetadataProducer):
+        def list_topics(self, topic, timeout):
+            self.metadata_calls += 1
+            if self.metadata_calls == 1:
+                raise KafkaException(KafkaError(KafkaError.UNKNOWN_TOPIC_OR_PART))
+            return metadata(topic)
+    def factory(config):
+        instance = QueryExceptionOnce(config)
+        instances.append(instance)
+        return instance
+    result = common.publish([EVENT], TOPIC, {"bootstrap.servers": "local"},
+                            expected_partitions=1, producer_factory=factory)
+    assert result["producer_metadata_queries"] == instances[0].metadata_calls == 2
