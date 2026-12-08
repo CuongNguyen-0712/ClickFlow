@@ -140,7 +140,8 @@ def run(args):
                     probe = None
                     try:
                         create_topic(config["bootstrap.servers"], topic, partitions)
-                        measured = publish(events, topic, config, timeout=args.timeout)
+                        measured = publish(events, topic, config, timeout=args.timeout,
+                                           expected_partitions=partitions)
                         ids = measured.pop("acknowledged_ids")
                         result["producer"] = measured
                         result["kafka_reconciliation"] = consume_snapshot(
