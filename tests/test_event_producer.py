@@ -125,7 +125,7 @@ def test_partitioning_matches_java_and_aiokafka_user_keys():
     assert p._p.config["partitioner"] == "murmur2_random"
 
 
-def test_default_metrics_are_visible_to_the_simulator_exporter():
+def test_default_metrics_are_visible_to_the_default_registry_exporter():
     from prometheus_client import REGISTRY
 
     first = EventProducer(config(), producer_factory=FakeKafka)
