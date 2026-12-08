@@ -36,8 +36,8 @@ def run(args):
             raise TimeoutError("Boundary check exceeded its deadline")
         return min(cap, remaining)
 
-    def http(path, value=None):
-        data = None if value is None else json.dumps(value, ensure_ascii=False).encode("utf-8")
+    def http(path, value=None, *, raw=None):
+        data = raw if raw is not None else (None if value is None else json.dumps(value, ensure_ascii=False).encode("utf-8"))
         request = Request(args.api_url.rstrip("/") + path, data=data,
                           headers={"Content-Type": "application/json"})
         try:
@@ -105,6 +105,11 @@ def run(args):
         status, body = http("/events", [])
         assert status == 400 and json.loads(body)["errors"][0]["index"] == -1
         assert snapshot() == accepted_offsets
+        nested_json = b"[" * 1100 + b"]" * 1100
+        status, body = http("/events", raw=nested_json)
+        errors = json.loads(body)["errors"]
+        assert status == 400 and errors[0]["index"] == -1 and errors[0]["message"]
+        assert snapshot() == accepted_offsets
 
         consumer.assign([TopicPartition(args.topic, p, start_offsets[p]) for p in partitions])
         position = dict(start_offsets)
@@ -137,7 +142,8 @@ def run(args):
             "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "topic": args.topic,
             "api_url": args.api_url, "source": "six generated C3 fixtures, not Kaggle",
             "direct_acknowledged": producer.delivered, "http_accepted": 3,
-            "invalid_batch_status": 400, "empty_batch_status": 400, "invalid_batches_offset_delta": 0,
+            "invalid_batch_status": 400, "empty_batch_status": 400, "nested_json_status": 400,
+            "nested_json_bytes": len(nested_json), "invalid_batches_offset_delta": 0,
             "collector_delivered_delta": 3, "category_id": base["category_id"],
             "start_offsets": start_offsets, "end_offsets": accepted_offsets,
             "records": records, "missing": 0, "duplicates": 0, "unexpected": 0,
