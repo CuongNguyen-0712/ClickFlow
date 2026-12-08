@@ -118,3 +118,20 @@ def test_nonfinite_json_values_are_rejected_before_enqueue():
     with pytest.raises(ValueError):
         p.send({"user_id": 1, "price": float("nan")})
     assert p.sent == 0 and not p._p.messages
+
+
+def test_partitioning_matches_java_and_aiokafka_user_keys():
+    p = producer()
+    assert p._p.config["partitioner"] == "murmur2_random"
+
+
+def test_default_metrics_are_visible_to_the_simulator_exporter():
+    from prometheus_client import REGISTRY
+
+    first = EventProducer(config(), producer_factory=FakeKafka)
+    second = EventProducer(config(), producer_factory=FakeKafka)
+    assert first.registry is REGISTRY and second.registry is REGISTRY
+    before = REGISTRY.get_sample_value("producer_events_delivered_total")
+    first.send({"user_id": 1})
+    first.flush()
+    assert REGISTRY.get_sample_value("producer_events_delivered_total") == before + 1

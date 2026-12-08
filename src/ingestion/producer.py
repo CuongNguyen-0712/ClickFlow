@@ -4,9 +4,20 @@ import os
 import time
 
 from confluent_kafka import Producer
-from prometheus_client import CollectorRegistry, Counter, Histogram
+from prometheus_client import REGISTRY, Counter, Histogram
 
 from src.common.config import load
+
+
+def _metrics(registry):
+    return (
+        Counter("producer_events_delivered", "Events acknowledged by Kafka", registry=registry),
+        Counter("producer_errors", "Producer failures", ["stage"], registry=registry),
+        Histogram("producer_delivery_latency_seconds", "Time until Kafka delivery acknowledgement", registry=registry),
+    )
+
+
+_DEFAULT_METRICS = _metrics(REGISTRY)
 
 
 class DeliveryError(RuntimeError):
@@ -28,16 +39,16 @@ class EventProducer:
         self.queue_timeout = queue_timeout
         self.topic = config["kafka"]["topic"]
         settings = dict(config["producer"])
+        settings.setdefault("partitioner", "murmur2_random")
         settings["bootstrap.servers"] = os.environ.get(
             "KAFKA_BOOTSTRAP_SERVERS", config["kafka"]["bootstrap_servers"]
         )
         if settings.get("enable.idempotence", False) and settings.get("acks", "all") not in ("all", -1, "-1"):
             raise ValueError("enable.idempotence requires acks=all")
         self._p = (Producer if producer_factory is None else producer_factory)(settings)
-        self.registry = CollectorRegistry() if registry is None else registry
-        self._delivered = Counter("producer_events_delivered", "Events acknowledged by Kafka", registry=self.registry)
-        self._errors = Counter("producer_errors", "Producer failures", ["stage"], registry=self.registry)
-        self._latency = Histogram("producer_delivery_latency_seconds", "Time until Kafka delivery acknowledgement", registry=self.registry)
+        self.registry = REGISTRY if registry is None else registry
+        metrics = _DEFAULT_METRICS if registry is None else _metrics(registry)
+        self._delivered, self._errors, self._latency = metrics
         self.sent = 0
         self.delivered = 0
         self.failed = 0
