@@ -10,6 +10,7 @@ from confluent_kafka import KafkaError, KafkaException
 from confluent_kafka.admin import AdminClient, ConfigResource, NewTopic
 
 from src.common.config import load
+from src.ingestion import topic_readiness
 
 TIMEOUT = 20
 
@@ -96,6 +97,9 @@ def ensure_topics(definitions, admin):
                 raise
             status = "already_exists"
         _verify_topic(admin, definition)
+        if status == "created":
+            metadata = admin.list_topics(topic=name, timeout=TIMEOUT)
+            topic_readiness.wait_for_brokers(metadata.brokers, name, definition["partitions"], timeout=TIMEOUT)
         results.append({"topic": name, "status": status, "partitions": definition["partitions"],
                         "replication_factor": definition["replication_factor"]})
     return results

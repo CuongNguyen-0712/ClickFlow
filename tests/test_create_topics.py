@@ -39,7 +39,8 @@ class FakeAdmin:
     def list_topics(self, topic, **kwargs):
         partitions = {i: SimpleNamespace(replicas=list(range(self.replicas)))
                       for i in range(self.partitions)}
-        return SimpleNamespace(topics={topic: SimpleNamespace(partitions=partitions, error=None)})
+        return SimpleNamespace(topics={topic: SimpleNamespace(partitions=partitions, error=None)},
+                               brokers={i: SimpleNamespace(host=f"b{i}", port=9092) for i in (1, 2, 3)})
 
     def describe_configs(self, resources, **kwargs):
         future = Future()
@@ -104,3 +105,21 @@ def test_new_topic_waits_for_controller_metadata_propagation():
     admin = PropagatingAdmin()
     assert ensure_topics(topic_definitions(spec()), admin)[0]["status"] == "created"
     assert admin.reads == 2
+
+
+@pytest.fixture(autouse=True)
+def broker_readiness_boundary(monkeypatch):
+    from src.ingestion import topic_readiness
+    invocations = []
+    def ready(brokers, topic, partitions, **kwargs):
+        invocations.append((set(brokers), topic, partitions, kwargs))
+        return {'brokers': sorted(brokers), 'verified_rounds': 2, 'observations': []}
+    monkeypatch.setattr(topic_readiness, 'wait_for_brokers', ready)
+    return invocations
+
+
+def test_only_new_topics_wait_for_all_advertised_brokers(broker_readiness_boundary):
+    ensure_topics(topic_definitions(spec()), FakeAdmin())
+    assert broker_readiness_boundary == [({1, 2, 3}, 'ecom.events.raw', 6, {'timeout': 20})]
+    ensure_topics(topic_definitions(spec()), FakeAdmin(exists=True))
+    assert len(broker_readiness_boundary) == 1

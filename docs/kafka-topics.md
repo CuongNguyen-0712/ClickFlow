@@ -29,3 +29,19 @@ Verification: `python -m pytest -q tests/test_create_topics.py` covers creation,
 idempotent repeat, partition/RF/config drift, isolated topic overrides, invalid
 partition counts and broker errors. Runtime verification on a running cluster
 is `python run.py topics` twice, followed by Kafka UI's topic configuration tab.
+
+## Fresh-topic propagation
+
+After Kafka acknowledges a newly created topic and its YAML settings match,
+the command waits for the shared `src/ingestion/topic_readiness.py` barrier.
+Every advertised broker must return the expected partition count, elected
+leaders and at least two in-sync replicas in two observations. A response only
+counts for a broker when `orig_broker_id` identifies that actual responder:
+bootstrapping to one broker does not guarantee that the SDK answers from it.
+The barrier has one finite 20-second duration across its broker requests.
+
+This closes the observed startup window where one broker already knows a new
+topic while others still report it unknown. Authorization, fatal and unrelated
+errors propagate. This is a metadata-only check; it enqueues or replays no
+records. Existing topics keep the same idempotent configuration/drift checks;
+the new startup barrier is specific to successful fresh creation.
