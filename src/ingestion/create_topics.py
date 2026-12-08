@@ -4,6 +4,7 @@ import copy
 import json
 import os
 import sys
+import time
 
 from confluent_kafka import KafkaError, KafkaException
 from confluent_kafka.admin import AdminClient, ConfigResource, NewTopic
@@ -44,11 +45,13 @@ def topic_definitions(document, partitions=None, topic=None):
     return definitions
 
 
-def _verify_topic(admin, definition):
+def _verify_topic_once(admin, definition, timeout):
     name = definition["name"]
-    metadata = admin.list_topics(topic=name, timeout=TIMEOUT).topics.get(name)
-    if metadata is None or metadata.error is not None:
-        raise TopicConfigurationError(f"{name}: cannot read topic metadata: {getattr(metadata, 'error', None)}")
+    metadata = admin.list_topics(topic=name, timeout=timeout).topics.get(name)
+    if metadata is None:
+        raise KafkaException(KafkaError(KafkaError.UNKNOWN_TOPIC_OR_PART))
+    if metadata.error is not None:
+        raise KafkaException(metadata.error)
     differences = {}
     if len(metadata.partitions) != definition["partitions"]:
         differences["partitions"] = {"expected": definition["partitions"], "actual": len(metadata.partitions)}
@@ -56,7 +59,7 @@ def _verify_topic(admin, definition):
     if replication != {definition["replication_factor"]}:
         differences["replication_factor"] = {"expected": definition["replication_factor"], "actual": sorted(replication)}
     resource = ConfigResource(ConfigResource.Type.TOPIC, name)
-    actual = admin.describe_configs([resource], request_timeout=TIMEOUT)[resource].result(timeout=TIMEOUT)
+    actual = admin.describe_configs([resource], request_timeout=timeout)[resource].result(timeout=timeout)
     for key, expected in definition["config"].items():
         value = actual[key].value if key in actual else None
         if value != expected:
@@ -64,6 +67,18 @@ def _verify_topic(admin, definition):
     if differences:
         raise TopicConfigurationError(f"{name}: configuration drift: {json.dumps(differences, sort_keys=True)}")
 
+
+def _verify_topic(admin, definition):
+    deadline = time.monotonic() + TIMEOUT
+    while True:
+        try:
+            _verify_topic_once(admin, definition, max(0.1, deadline - time.monotonic()))
+            return
+        except KafkaException as exc:
+            if (not exc.args or exc.args[0].code() != KafkaError.UNKNOWN_TOPIC_OR_PART
+                    or time.monotonic() >= deadline):
+                raise
+            time.sleep(min(0.2, max(0, deadline - time.monotonic())))
 
 def ensure_topics(definitions, admin):
     topics = [NewTopic(item["name"], num_partitions=item["partitions"],

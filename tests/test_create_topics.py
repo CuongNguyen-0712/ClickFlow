@@ -88,3 +88,19 @@ def test_unexpected_kafka_creation_errors_are_not_swallowed():
     failure = KafkaException(KafkaError(KafkaError.TOPIC_AUTHORIZATION_FAILED))
     with pytest.raises(KafkaException):
         ensure_topics(topic_definitions(spec()), FakeAdmin(create_error=failure))
+
+def test_new_topic_waits_for_controller_metadata_propagation():
+    class PropagatingAdmin(FakeAdmin):
+        reads = 0
+
+        def describe_configs(self, resources, **kwargs):
+            self.reads += 1
+            if self.reads == 1:
+                future = Future()
+                future.set_exception(KafkaException(KafkaError(KafkaError.UNKNOWN_TOPIC_OR_PART)))
+                return {resources[0]: future}
+            return super().describe_configs(resources, **kwargs)
+
+    admin = PropagatingAdmin()
+    assert ensure_topics(topic_definitions(spec()), admin)[0]["status"] == "created"
+    assert admin.reads == 2
