@@ -145,6 +145,9 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
         if rate:
             delay = started + index / rate - time.perf_counter()
             if delay > 0:
+                remaining = started + timeout - time.perf_counter()
+                if delay >= remaining:
+                    raise TimeoutError("Next paced event cannot fit before the experiment deadline")
                 time.sleep(delay)
         if time.perf_counter() - started >= timeout:
             raise TimeoutError("Producer experiment exceeded timeout")

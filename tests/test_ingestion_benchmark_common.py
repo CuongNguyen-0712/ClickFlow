@@ -188,3 +188,19 @@ def test_application_producer_rejects_a_final_send_or_flush_crossing_deadline(mo
                             {"bootstrap.servers": "local"}, timeout=.01,
                             producer_factory=SlowApplication)
     assert all(0 < value <= .01 for value in budgets)
+
+
+def test_paced_producer_never_sleeps_past_remaining_deadline(monkeypatch):
+    from benchmarks import ingestion_common
+    clock, waits = [1.0], []
+    monkeypatch.setattr(ingestion_common.time, "perf_counter", lambda: clock[0])
+    def sleep(seconds):
+        waits.append(seconds)
+        clock[0] += seconds
+    monkeypatch.setattr(ingestion_common.time, "sleep", sleep)
+    events = [{"event_id": str(i), "user_id": i} for i in range(2)]
+    with pytest.raises(TimeoutError):
+        publish(events, "isolated", {"bootstrap.servers": "local"}, timeout=.01,
+                rate=.01, producer_factory=FakeProducer)
+    assert all(wait <= .01 for wait in waits)
+    assert clock[0] < 1.1
