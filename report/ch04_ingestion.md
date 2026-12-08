@@ -59,7 +59,7 @@ Lô HTTP phải là mảng JSON có 1–500 phần tử. Mỗi sự kiện đủ
 
 | Kết quả | Ý nghĩa đối với client | Bằng chứng cần kiểm thử |
 |---|---|---|
-| `400 {errors}` | Lỗi toàn lô hoặc từng sự kiện; chưa gửi phần tử nào | Lỗi có `index`, `field`, `message`; index -1 cho lỗi toàn lô |
+| `400 {errors}` | Lỗi toàn lô hoặc từng sự kiện; chưa gửi phần tử nào | Lỗi phần tử xác định cột có `index`, `field`, `message`; lỗi toàn lô chỉ bắt buộc `index`, `message`, index -1 |
 | `202 {accepted}` | Tất cả sự kiện hợp lệ và đã được Kafka xác nhận | accepted bằng kích thước lô |
 | `503` | Không xác nhận được toàn bộ việc gửi | Có thể đã gửi một phần; giữ `event_id` khi retry |
 
@@ -75,4 +75,4 @@ Bản lưu JSON gzip nằm dưới `lake/raw/ecom.events.raw/dt=YYYY-MM-dd/hour=
 
 Baseline dùng công cụ chuẩn Kafka, còn E1 dùng client Python; hai phép đo phải ghi rõ record size, số sự kiện, nén, acks và cửa sổ thời gian. E2 so sánh số partition và worker bằng tốc độ ghi bronze/lag thật, không đổi tên throughput producer thành throughput Storage. E4a giữ tải trong lúc một broker dừng, phục hồi broker và đối chiếu các tập ID.
 
-Nguồn đầu vào sẵn có là mẫu hữu hạn 100.000 dòng ngày 01/11/2019. Phép đo trên mẫu này không đại diện cho toàn bộ một ngày hay 67 triệu dòng của mức Full. Cấu hình phần cứng, dữ liệu đầu vào, SHA-256, số lần lặp và log gốc được giữ cùng kết quả; số liệu và nhận xét định lượng nằm trong phần thực nghiệm ingestion đi kèm.
+Xem [bảng số liệu và phương pháp đối soát](ch06_ingestion_experiments.md). Nguồn đầu vào sẵn có là mẫu hữu hạn 100.000 dòng ngày 01/11/2019. Phép đo trên mẫu này không đại diện cho toàn bộ một ngày hay 67 triệu dòng của mức Full. Cấu hình phần cứng, dữ liệu đầu vào, SHA-256, số lần lặp và log gốc được giữ cùng kết quả; số liệu và nhận xét định lượng nằm trong phần thực nghiệm ingestion đi kèm.
