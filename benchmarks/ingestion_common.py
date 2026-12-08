@@ -117,18 +117,69 @@ def create_topic(bootstrap, topic, partitions, *, timeout=60):
     raise TimeoutError(f"Topic leaders/ISR did not become ready: {topic}")
 
 
-def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_ack=None, producer_factory=None):
+
+def _unknown_topic_metadata(error):
+    from confluent_kafka import KafkaError
+
+    return (isinstance(error, KafkaError)
+            and error.code() in (KafkaError._UNKNOWN_TOPIC, KafkaError.UNKNOWN_TOPIC_OR_PART)
+            and not error.fatal() and not error.txn_requires_abort())
+
+
+def _refresh_created_topic(producer, topic, deadline, expected_partitions):
+    """Refresh this Producer's cache, not a different AdminClient's cache."""
+    from confluent_kafka import KafkaException
+
+    queries = 0
+    while True:
+        remaining = deadline - time.perf_counter()
+        if remaining <= 0:
+            raise TimeoutError("Fresh Kafka topic metadata remained unavailable")
+        ready = False
+        try:
+            metadata = producer.list_topics(topic=topic, timeout=min(5, remaining))
+            queries += 1
+        except KafkaException as error:
+            if not _unknown_topic_metadata(error.args[0] if error.args else None):
+                raise
+        else:
+            detail = metadata.topics.get(topic)
+            if detail is not None:
+                errors = [detail.error, *(part.error for part in detail.partitions.values())]
+                for error in errors:
+                    if error is not None and not _unknown_topic_metadata(error):
+                        raise KafkaException(error)
+                ready = (all(error is None for error in errors) and bool(detail.partitions)
+                         and all(part.leader >= 0 for part in detail.partitions.values())
+                         and (expected_partitions is None or len(detail.partitions) == expected_partitions))
+        remaining = deadline - time.perf_counter()
+        if remaining <= 0:
+            raise TimeoutError("Fresh Kafka topic metadata remained unavailable")
+        if ready:
+            return queries
+        producer.poll(min(.1, remaining))
+
+
+def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_ack=None,
+            producer_factory=None, expected_partitions=None):
     finite_timeout(timeout)
     if not math.isfinite(rate) or rate < 0:
         raise ValueError("rate must be finite and non-negative")
-    from confluent_kafka import Producer
+    from confluent_kafka import KafkaError, KafkaException, Producer
 
+    if expected_partitions is not None and not 1 <= expected_partitions <= 12:
+        raise ValueError("Expected partition count must be 1..12")
     if not events:
         raise ValueError("No events to publish")
     producer = (producer_factory or Producer)(config)
     started = time.perf_counter()
     acknowledged, errors, latencies = [], [], []
     total_bytes = 0
+    metadata_queries = rejected_unknown_retries = 0
+    fresh_topic = topic.startswith("clickflow.bench.")
+    if fresh_topic:
+        metadata_queries += _refresh_created_topic(
+            producer, topic, min(started + timeout, started + 30), expected_partitions)
 
     def delivered(error, message, event_id, submitted):
         if error is not None:
@@ -157,8 +208,8 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
         callback = lambda err, msg, eid=event["event_id"], at=submitted: delivered(err, msg, eid, at)
         queue_deadline = min(started + timeout, submitted + 30)
         while True:
-            if time.perf_counter() >= started + timeout:
-                raise TimeoutError("Producer experiment exceeded timeout")
+            if time.perf_counter() >= min(started + timeout, queue_deadline):
+                raise TimeoutError("Producer experiment/queue deadline expired")
             try:
                 producer.produce(topic, value=payload, key=str(event["user_id"]).encode(),
                                  on_delivery=callback)
@@ -166,7 +217,21 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
             except BufferError:
                 if time.perf_counter() >= queue_deadline:
                     raise TimeoutError("Producer queue remained full")
-                producer.poll(0.1)
+                producer.poll(min(.1, max(0, queue_deadline - time.perf_counter())))
+            except KafkaException as error:
+                reason = error.args[0] if error.args else None
+                if (not fresh_topic or not _unknown_topic_metadata(reason)
+                        or reason.code() != KafkaError._UNKNOWN_TOPIC):
+                    raise
+                # The C enqueue call rejected this message; a delivery callback
+                # error is not caught here and is never re-enqueued.
+                rejected_unknown_retries += 1
+                metadata_queries += _refresh_created_topic(
+                    producer, topic, queue_deadline, expected_partitions)
+                remaining = queue_deadline - time.perf_counter()
+                if remaining <= 0:
+                    raise TimeoutError("Fresh Kafka topic enqueue deadline expired")
+                producer.poll(min(.1, remaining))
         total_bytes += len(payload)
         producer.poll(0)
     pending = producer.flush(max(0, min(60, started + timeout - time.perf_counter())))
@@ -178,6 +243,8 @@ def publish(events, topic, config, *, timeout=300, rate=0, before_send=None, on_
     elapsed = time.perf_counter() - started
     ordered = sorted(latencies)
     return {"engine": "confluent-kafka-client", "delivered": len(acknowledged),
+            "producer_metadata_queries": metadata_queries,
+            "enqueue_unknown_topic_retries": rejected_unknown_retries,
             "delivery_errors": len(errors), "elapsed_seconds": elapsed,
             "records_per_second": len(acknowledged) / elapsed,
             "mib_per_second": total_bytes / 1048576 / elapsed, "bytes": total_bytes,

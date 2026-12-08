@@ -36,3 +36,19 @@ Các module spark_ingestion_probe.py và spark_probe_host.py là nền tảng d�
 E4a/E2: copy runner vào container, đọc cohort C3 sạch và ghi bảng C4 riêng trong
 lake/benchmarks/ingestion/<id>/bronze. Chúng đo ghi Delta thực tế và đối soát ID;
 không thay thế bộ luật chất lượng/quarantine/khử trùng của pipeline production.
+
+## Topic mới và metadata của Producer
+
+AdminClient thấy topic sẵn sàng không bảo đảm Producer mới đã có metadata tương ứng.
+Native benchmark kiểm tra cache của chính Producer cho topic clickflow.bench.*, gồm leader
+và số partition khi runner truyền expected_partitions. Warmup/refresh vẫn nằm trong đồng hồ
+producer và deadline; E2 chỉ bắt đầu đồng hồ ghi Delta sau khi publish và Kafka audit hoàn tất.
+
+Chỉ synchronous KafkaError._UNKNOWN_TOPIC không fatal/abortable, phát sinh trực tiếp từ
+produce() và chưa enqueue, mới được refresh rồi thử lại đúng payload/key/callback trong
+queue deadline ban đầu. Lỗi auth, mã produce khác, fatal/abortable và delivery callback
+vẫn làm run thất bại; không phát lại thông điệp đã enqueue. Kết quả native ghi số metadata
+queries và số lần thử lại enqueue để không che dấu tình trạng cluster.
+
+Tham chiếu pinned SDK: [librdkafka2.6 topic propagation](https://github.com/confluentinc/librdkafka/blob/v2.6.0/INTRODUCTION.md#topic-metadata-propagation-for-newly-created-topics)
+và [Python2.6 Producer enqueue failure](https://github.com/confluentinc/confluent-kafka-python/blob/v2.6.0/src/confluent_kafka/src/Producer.c#L278-L309).
