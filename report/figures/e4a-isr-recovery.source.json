@@ -1,0 +1,79 @@
+{
+  "run_id": "94ec1edd1439492d85d4c1e54111461b",
+  "source_file": "result-summary.json",
+  "source_sha256": "8bd03d1b4f4d56237cef55345441c847bfd9eb6973b1832da15dfec3ab1cea8c",
+  "series": [
+    {
+      "at": "2026-12-08T09:23:49.472Z",
+      "seconds_after_start_returned": 0.003,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:50.466Z",
+      "seconds_after_start_returned": 0.997,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:51.466Z",
+      "seconds_after_start_returned": 1.997,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:52.474Z",
+      "seconds_after_start_returned": 3.005,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:53.468Z",
+      "seconds_after_start_returned": 3.999,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:54.470Z",
+      "seconds_after_start_returned": 5.001,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:55.468Z",
+      "seconds_after_start_returned": 5.999,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:56.467Z",
+      "seconds_after_start_returned": 6.998,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:57.472Z",
+      "seconds_after_start_returned": 8.003,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:58.466Z",
+      "seconds_after_start_returned": 8.997,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:23:59.466Z",
+      "seconds_after_start_returned": 9.997,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:24:00.479Z",
+      "seconds_after_start_returned": 11.01,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:24:01.470Z",
+      "seconds_after_start_returned": 12.001,
+      "minimum_isr": 2
+    },
+    {
+      "at": "2026-12-08T09:24:02.467Z",
+      "seconds_after_start_returned": 12.998,
+      "minimum_isr": 3
+    }
+  ],
+  "origin_semantics": "legacy restart_requested event is recorded after Docker start returns",
+  "measurement": "discrete metadata observations, approximately one-second polling"
+}
