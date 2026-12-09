@@ -3,10 +3,12 @@
 #        make replay DAY=2019-11-01..2019-11-04 SPEED=0 WORKERS=4   # nhiều ngày song song
 DAY   ?= 2019-11-01
 SPEED ?= 100
-export DAY SPEED WORKERS MODE
+export DAY SPEED WORKERS MODE STREAM_CONFIG CLOSED_BEFORE
 
 TARGETS := up up-core up-storage down init-lake smoke-storage smoke-storage-real test-storage \
-           topics download upload sample replay stream stream-sample test-sample-bronze sink verify bench test
+           topics download upload sample replay stream stream-sample test-sample-bronze sink verify bench test \
+           up-stream stream-drain test-checkpoint-binding maintenance test-maintenance verify-sample \
+           test-processing-queries bench-e3 bench-e4b bench-e5
 .PHONY: $(TARGETS)
 
 up:        ## toàn bộ stack (core + monitoring)

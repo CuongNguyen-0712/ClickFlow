@@ -155,6 +155,8 @@ python run.py down
 
 `up-core` bỏ qua Prometheus/Grafana/kafka-exporter cho máy yếu. `test` chạy pytest trên host. `bench` chạy E1–E5, kết quả vào `benchmarks/results/`.
 
+Xem [runbook storage](docs/runbook.md) để chạy Kafka → Delta, resume từ checkpoint và kiểm chứng bronze/quarantine.
+
 ### Trạng thái (03/11/2026)
 
 | Luồng | Lệnh | Trạng thái |
@@ -228,6 +230,21 @@ và `ingest_date` là cột thứ 6. Xem [bản bàn giao và phiếu duyệt nh
 để xác nhận nullability, UTC, dedup toàn bảng, payload gốc và thứ tự lỗi.
 Watermark 1 giờ chưa thay cho bảo đảm unique key toàn bảng; sink Kafka ở
 bước streaming Kafka phải có chống replay bền và đối soát.
+
+## Quản lý công việc
+
+- Backlog và sprint: [Jira BIG](https://nguyenquoccuong07122004.atlassian.net/jira/software/projects/BIG/boards/3/backlog), 6 sprint theo tuần từ 29/10 đến 09/12/2026.
+- Epic theo tầng: Sources, Ingestion, Storage, Infra, Report. Label `week-N` là tuần, `tvN` là người phụ trách:
+
+  | Label | Thành viên | Phụ trách |
+  |---|---|---|
+  | `tv1` | Thơ Trần | Sources: dữ liệu, EDA, simulator, fault injector, chương 3, video |
+  | `tv2` | Tiến An | Ingestion: Kafka, producer, Collector API, Kafka Connect, chương 2/4 (Kafka) |
+  | `tv3` | Thanh Trúc | Storage: Spark Streaming, Delta, quality rules, chương 2/4 (Data Lake) |
+  | `tv4` | Nguyễn Quốc Cường (nhóm trưởng) | Hạ tầng, giám sát, benchmark, nạp Full, chương 1/5/6/7, ghép báo cáo |
+
+- Dàn ý báo cáo và người viết từng chương: `report/outline.md`.
+- Tên nhánh và commit mang key issue để Jira liên kết, ví dụ `feat/sources-simulator-BIG-18`.
 
 ## Quy ước
 
