@@ -18,13 +18,19 @@ simulator:
   files: [2019-Nov.csv]        # ưu tiên 1; thêm 2019-Oct.csv (ưu tiên 2) khi mở rộng Full — xem README "Dữ liệu nguồn"
   chunk_size: 100000
   speed: 100           # hệ số tăng tốc theo event_time; 0 = tối đa (có rate limit)
-  max_rate: 50000      # sự kiện/s khi speed = 0
-  mode: producer       # producer | http
-  fault_injection:
+  max_rate: 50000      # sự kiện/s khi speed = 0, tính cho tổng các tiến trình (chia đều cho từng tiến trình)
+  metrics_port: 8001   # /metrics cho Prometheus (configs/prometheus.yml → host.docker.internal:8001)
+  log_interval_s: 5    # chu kỳ log progress (JSON)
+  mode: producer       # producer | http (lô <= collector.max_batch tới collector.url)
+  http_linger_ms: 100  # mode http: gửi lô chưa đủ khi sự kiện đầu lô đã chờ chừng này
+  http_retries: 5      # mode http: số lần thử lại khi 503 / 5xx / 429 / lỗi mạng (backoff 0.2s × 2^n, tối đa 5s)
+  http_timeout_s: 10
+  fault_injection:     # --faults / --no-faults ghi đè enabled, --seed ghi đè seed
     enabled: false
     corrupt_ratio: 0.001
     duplicate_ratio: 0.001
     seed: 42
+    manifest_dir: data/manifests   # faults_<day>_seed<seed>.json: số chèn theo loại để đối soát E6
 
 collector:
   url: http://localhost:8000/events
