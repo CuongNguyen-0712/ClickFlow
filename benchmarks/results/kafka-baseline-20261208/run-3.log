@@ -1,0 +1,5 @@
+started_at=2026-12-08T08:52:11.2320150Z
+iteration=3
+exit_code=0
+898775 records sent, 179755.0 records/sec (68.57 MB/sec), 23.6 ms avg latency, 502.0 ms max latency.
+1000000 records sent, 181192.244972 records/sec (69.12 MB/sec), 25.26 ms avg latency, 502.00 ms max latency, 18 ms 50th, 71 ms 95th, 100 ms 99th, 130 ms 99.9th.

@@ -1,0 +1,131 @@
+{
+  "kind": "kafka_native_baseline",
+  "topic": "ecom.bench.baseline.20261208",
+  "kafka_image": "apache/kafka:3.8.1",
+  "compose_project": "clickflow-tv2-20261208",
+  "base_commit": "6278966",
+  "record_size_bytes": 400,
+  "record_payload": "Kafka performance tool synthetic bytes, approximately C3-sized; not C3 JSON",
+  "partitions": 6,
+  "replication_factor": 3,
+  "min_insync_replicas": 2,
+  "producer": {
+    "acks": "all",
+    "compression.type": "lz4",
+    "enable.idempotence": true,
+    "linger.ms": 20,
+    "batch.size": 262144,
+    "delivery.timeout.ms": 120000
+  },
+  "create_command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".env.example",
+    "-p",
+    "clickflow-tv2-20261208",
+    "exec",
+    "-T",
+    "kafka-1",
+    "/opt/kafka/bin/kafka-topics.sh",
+    "--bootstrap-server",
+    "kafka-1:9092",
+    "--create",
+    "--if-not-exists",
+    "--topic",
+    "ecom.bench.baseline.20261208",
+    "--partitions",
+    "6",
+    "--replication-factor",
+    "3",
+    "--config",
+    "min.insync.replicas=2"
+  ],
+  "measure_command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".env.example",
+    "-p",
+    "clickflow-tv2-20261208",
+    "exec",
+    "-T",
+    "kafka-1",
+    "/opt/kafka/bin/kafka-producer-perf-test.sh",
+    "--topic",
+    "ecom.bench.baseline.20261208",
+    "--num-records",
+    "1000000",
+    "--record-size",
+    "400",
+    "--throughput",
+    "-1",
+    "--producer-props",
+    "bootstrap.servers=kafka-1:9092,kafka-2:9092,kafka-3:9092",
+    "acks=all",
+    "compression.type=lz4",
+    "enable.idempotence=true",
+    "linger.ms=20",
+    "batch.size=262144",
+    "delivery.timeout.ms=120000"
+  ],
+  "runs": [
+    {
+      "iteration": 1,
+      "started_at_utc": "2026-12-08T08:51:56.1548819Z",
+      "raw_log": "run-1.log",
+      "exit_code": 0,
+      "records": 1000000,
+      "records_per_second": 159464.200287,
+      "tool_mb_per_second": 60.83,
+      "latency_ms": {
+        "mean": 150.47,
+        "max": 652.0,
+        "p50": 143.0,
+        "p95": 286.0,
+        "p99": 372.0,
+        "p999": 413.0
+      }
+    },
+    {
+      "iteration": 2,
+      "started_at_utc": "2026-12-08T08:52:04.2151675Z",
+      "raw_log": "run-2.log",
+      "exit_code": 0,
+      "records": 1000000,
+      "records_per_second": 193498.452012,
+      "tool_mb_per_second": 73.81,
+      "latency_ms": {
+        "mean": 20.55,
+        "max": 542.0,
+        "p50": 13.0,
+        "p95": 58.0,
+        "p99": 115.0,
+        "p999": 243.0
+      }
+    },
+    {
+      "iteration": 3,
+      "started_at_utc": "2026-12-08T08:52:11.2320150Z",
+      "raw_log": "run-3.log",
+      "exit_code": 0,
+      "records": 1000000,
+      "records_per_second": 181192.244972,
+      "tool_mb_per_second": 69.12,
+      "latency_ms": {
+        "mean": 25.26,
+        "max": 502.0,
+        "p50": 18.0,
+        "p95": 71.0,
+        "p99": 100.0,
+        "p999": 130.0
+      }
+    }
+  ],
+  "scope": "One local Docker host; first run is cold. Native payload throughput, not compressed network bandwidth or full pipeline throughput.",
+  "docker_environment": {
+    "engine_version": "29.9.3",
+    "cpus": 12,
+    "memory_bytes": 8182251520
+  }
+}
