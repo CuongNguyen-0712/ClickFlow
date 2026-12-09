@@ -14,6 +14,7 @@ x-kafka-env: &kafka-env
   KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
   KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
   KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+  KAFKA_UNCLEAN_LEADER_ELECTION_ENABLE: "false"
   KAFKA_HEAP_OPTS: -Xmx512m -Xms512m
 
 x-kafka: &kafka
@@ -22,6 +23,7 @@ x-kafka: &kafka
   # shortcut: log Kafka nằm trong container (không volume), `make down` xoá dữ liệu; raw/ mới là nơi lưu lâu dài
   healthcheck:
     test: /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1
+    start_period: 30s
     interval: 10s
     timeout: 10s
     retries: 12
@@ -79,7 +81,10 @@ services:
   kafka-ui:
     image: provectuslabs/kafka-ui:v0.7.2
     ports: ["8080:8080"]
-    depends_on: [kafka-1, kafka-2, kafka-3]
+    depends_on:
+      kafka-1: {condition: service_healthy}
+      kafka-2: {condition: service_healthy}
+      kafka-3: {condition: service_healthy}
     environment:
       KAFKA_CLUSTERS_0_NAME: ecom
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
