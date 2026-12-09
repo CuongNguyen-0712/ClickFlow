@@ -38,17 +38,22 @@ class EventProducer:
     send_raw() intentionally permits corrupt records used by quality experiments.
     """
 
-    def __init__(self, config=None, *, producer_factory=None, registry=None, queue_timeout=30.0):
+    def __init__(self, bootstrap_servers=None, topic=None, overrides=None, on_delivery=None, *, config=None, producer_factory=None, registry=None, queue_timeout=30.0):
+        if isinstance(bootstrap_servers, dict) and config is None:
+            config, bootstrap_servers = bootstrap_servers, None
         config = load() if config is None else config
         if queue_timeout < 0 or not queue_timeout < float("inf"):
             raise ValueError("queue_timeout must be finite and nonnegative")
         self.queue_timeout = queue_timeout
-        self.topic = config["kafka"]["topic"]
+        self.last_error = None
+        self._hook = on_delivery
+        self.topic = topic or config["kafka"]["topic"]
         settings = dict(config["producer"])
         settings.setdefault("partitioner", "murmur2_random")
-        settings["bootstrap.servers"] = os.environ.get(
+        settings["bootstrap.servers"] = bootstrap_servers or os.environ.get(
             "KAFKA_BOOTSTRAP_SERVERS", config["kafka"]["bootstrap_servers"]
         )
+        settings.update(overrides or {})
         if settings.get("enable.idempotence", False) and settings.get("acks", "all") not in ("all", -1, "-1"):
             raise ValueError("enable.idempotence requires acks=all")
         self._p = (Producer if producer_factory is None else producer_factory)(settings)
@@ -62,9 +67,9 @@ class EventProducer:
         self.latency_sum = 0.0
         self._first_error = None
 
-    def send(self, event):
+    def send(self, event, key=None):
         payload = json.dumps(event, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
-        self.send_raw(payload, event["user_id"])
+        self.send_raw(payload, event["user_id"] if key is None else key)
 
     def send_raw(self, payload, key):
         payload = payload.encode("utf-8") if isinstance(payload, str) else payload
@@ -120,14 +125,17 @@ class EventProducer:
             raise TimeoutError("Kafka topic metadata remained unavailable")
 
     def _on_delivery(self, error, message):
+        if self._hook is not None:
+            self._hook(error, message)
         if error is not None:
+            self.last_error = str(error)
             self.failed += 1
             self._first_error = self._first_error or str(error)
             self._errors.labels("delivery").inc()
             return
         self.delivered += 1
         self._delivered.inc()
-        latency = message.latency()
+        latency = message.latency() if message is not None else None
         if latency is not None:
             self.latency_sum += latency
             self._latency.observe(latency)

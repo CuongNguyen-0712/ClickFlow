@@ -1,8 +1,9 @@
 # Mọi target gọi run.py để Windows không có GNU Make vẫn chạy được: `python run.py <target>`.
-# Ví dụ: make replay DAY=2019-11-02 SPEED=1000   (DAY/SPEED export sang run.py)
+# Ví dụ: make replay DAY=2019-11-02 SPEED=1000   (DAY/SPEED/WORKERS/MODE export sang run.py)
+#        make replay DAY=2019-11-01..2019-11-04 SPEED=0 WORKERS=4   # nhiều ngày song song
 DAY   ?= 2019-11-01
 SPEED ?= 100
-export DAY SPEED
+export DAY SPEED WORKERS MODE
 
 TARGETS := up up-core up-storage down init-lake smoke-storage smoke-storage-real test-storage \
            topics download upload sample replay stream stream-sample test-sample-bronze sink verify bench test
@@ -22,7 +23,7 @@ topics:    ## tạo topic theo configs/kafka_topics.yaml
 download:  ## tải CSV trong pipeline.yaml -> simulator.files từ Kaggle về data/raw/ (giải nén zip có sẵn nếu có)
 upload:    ## đẩy data/raw/*.csv lên lake/raw/csv/; hoặc kéo thả trên MinIO Console :9003
 sample:    ## cắt data/sample/events_sample_100k.csv từ raw/csv bằng Spark
-replay:    ## make replay DAY=2019-11-01 SPEED=100
+replay:    ## make replay DAY=2019-11-01 SPEED=100 [WORKERS=n] [MODE=producer|http]
 stream:    ## chạy nguồn cấu hình trong stream.source (hiện: sample)
 sink:      ## đăng ký Kafka Connect S3 Sink -> lake/raw/
 verify:    ## đối soát số dòng nguồn vs bronze theo ngày

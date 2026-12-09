@@ -1,0 +1,82 @@
+{
+  "recorded_at": "2026-12-08T09:17:47.659Z",
+  "phase": "after_E1_before_timed_Spark_trials",
+  "docker_memory_bytes": 8182251520,
+  "docker_cpus": 12,
+  "services": [
+    {
+      "Service": "kafka-1",
+      "Name": "clickflow-tv2-20261208-kafka-1-1",
+      "Image": "apache/kafka:3.8.1",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "kafka-2",
+      "Name": "clickflow-tv2-20261208-kafka-2-1",
+      "Image": "apache/kafka:3.8.1",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "kafka-3",
+      "Name": "clickflow-tv2-20261208-kafka-3-1",
+      "Image": "apache/kafka:3.8.1",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "kafka-connect",
+      "Name": "clickflow-tv2-20261208-kafka-connect-1",
+      "Image": "ecom/kafka-connect:7.7.1",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "kafka-ui",
+      "Name": "clickflow-tv2-20261208-kafka-ui-1",
+      "Image": "provectuslabs/kafka-ui:v0.7.2",
+      "State": "running",
+      "Health": ""
+    },
+    {
+      "Service": "minio",
+      "Name": "clickflow-tv2-20261208-minio-1",
+      "Image": "cgr.dev/chainguard/minio:latest@sha256:2136d593beacf4461187035eca949fe49abd589d5079735025c711ca58fee0c8",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "minio-init",
+      "Name": "clickflow-tv2-20261208-minio-init-1",
+      "Image": "cgr.dev/chainguard/minio:latest@sha256:2136d593beacf4461187035eca949fe49abd589d5079735025c711ca58fee0c8",
+      "State": "exited",
+      "Health": ""
+    },
+    {
+      "Service": "spark-master",
+      "Name": "clickflow-tv2-20261208-spark-master-1",
+      "Image": "ecom/spark:3.5.3",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "spark-worker-1",
+      "Name": "clickflow-tv2-20261208-spark-worker-1-1",
+      "Image": "ecom/spark:3.5.3",
+      "State": "running",
+      "Health": "healthy"
+    },
+    {
+      "Service": "spark-worker-2",
+      "Name": "clickflow-tv2-20261208-spark-worker-2-1",
+      "Image": "ecom/spark:3.5.3",
+      "State": "running",
+      "Health": "healthy"
+    }
+  ],
+  "restore_running": {
+    "kafka-connect": true,
+    "kafka-ui": true
+  }
+}

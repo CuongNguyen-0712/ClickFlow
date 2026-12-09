@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-08T09:00:41.8458646Z",
+  "compose_project": "clickflow-tv2-20261208",
+  "base_commit": "6278966",
+  "configuration_commit": "8998d51",
+  "image": "apache/kafka:3.8.1",
+  "broker_health": {
+    "kafka-2": "healthy",
+    "kafka-3": "healthy",
+    "kafka-1": "healthy"
+  },
+  "quorum": {
+    "cluster_id": "MkU3OEVBNTcwNTJENDM2Qk",
+    "voters": [
+      1,
+      2,
+      3
+    ],
+    "max_follower_lag": 0,
+    "leader_id": 1
+  },
+  "host_metadata_brokers": [
+    1,
+    2,
+    3
+  ],
+  "kafka_ui": {
+    "cluster": "ecom",
+    "online_clusters": 1,
+    "topic_partitions": 6,
+    "screenshot": "kafka-ui-20261208.png",
+    "url": "http://localhost:8080",
+    "brokers_count": 3
+  },
+  "scope": "This host only. Teammate machines and broker-stop reconciliation are separate checks."
+}
