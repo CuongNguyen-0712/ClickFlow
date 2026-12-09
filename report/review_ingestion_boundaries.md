@@ -1,6 +1,6 @@
 # Review các giao diện ingestion — BIG-58
 
-Ngày 08/12/2026; review kỹ thuật bằng mã nguồn, kiểm thử và bằng chứng chạy. Nội dung này không thay thế chữ ký duyệt của từng thành viên trong hợp đồng C4/C5.
+Review nguồn ngày 08/12/2026, xác nhận HTTP cuối ngày 09/12/2026; review kỹ thuật bằng mã nguồn, kiểm thử và bằng chứng chạy. Nội dung này không thay thế chữ ký duyệt của từng thành viên trong hợp đồng C4/C5.
 
 ## Phạm vi nguồn
 
@@ -33,7 +33,7 @@ Broker health/quorum/listener, acknowledgement producer và đối soát ID là 
 
 `src/monitoring/reconcile.py` trên develop vẫn là phần của task BIG-46 do TV4 phụ trách. Các audit độc lập trong thí nghiệm TV2 không được mô tả thành việc task đó đã hoàn tất. Probe Delta hữu hạn của bộ benchmark là đường đo riêng trên dữ liệu C3 hợp lệ, không thay thế kiểm chứng đầy đủ luật chất lượng và khử trùng của pipeline sản xuất.
 
-Phát hiện vận hành đã sửa trong BIG-23: Kafka có thể xác nhận tạo topic trước khi metadata đã đọc được ở client. Cần retry có hạn cho trạng thái metadata chưa sẵn sàng; lỗi khác hoặc drift phải thất bại rõ ràng. Việc xóa topic để né lỗi không phải phương án khắc phục.
+Phát hiện vận hành đã sửa trong BIG-23/BIG-27: Kafka có thể xác nhận tạo topic trước khi metadata đã lan tới mọi broker. Helper chung chờ từng broker thực sự trả lời metadata đúng origin, đủ partition/leader/ISR trong hai lượt liên tiếp, dưới một deadline hữu hạn. Lệnh tạo topic mới và benchmark cùng gọi helper; topic hiện hữu giữ kiểm tra drift. Producer chỉ thử lại lỗi synchronous local UNKNOWN_TOPIC khi bản tin chưa được enqueue, trong thời hạn hàng đợi gốc. Delivery callback báo lỗi vẫn là thất bại, không tự phát lại bản tin để che mất lỗi hoặc tạo trùng.
 
 ## Tái hiện gap C3 trên nhánh Storage hiện tại
 
@@ -68,7 +68,6 @@ assert classify_payload(json.dumps({**base, "event_id": ""}))[1] is None
 | Bảo đảm toàn pipeline | Cần đọc kết quả chạy và đúng đường đo; không suy từ riêng cờ idempotence |
 | Chữ ký thành viên / chạy bốn máy | Chưa có bằng chứng; giữ nguyên approval trong hợp đồng |
 
-Bản tích hợp trung gian đã chạy 69 test ở commit `464dd96`; kết quả cuối và các kiểm tra runtime được bổ sung khi bộ PR được kiểm tra xong. Đây là mốc có mã nguồn cụ thể, không phải khẳng định 69 test ở từng nhánh độc lập.
 
 ## Kiểm thử Kafka/Collector thật
 
@@ -77,7 +76,8 @@ Sau khi dựng image Collector với sáu phụ thuộc runtime đã ghim, đã 
 - Ba sự kiện trực tiếp và ba sự kiện HTTP đều được xác nhận/đọc lại đủ, không thiếu/trùng/ngoài dự kiến.
 - `category_id=2053013553056579841` và user_id 19 chữ số giữ nguyên số nguyên; brand UTF-8 giữ nguyên.
 - Cùng user_id chọn cùng partition qua hai client: user_id 42 → partition 4, user_id 7 → partition 3, user_id 1234567890123456789 → partition 2 ở topic 6 partition.
-- Một lô có phần tử sai và một lô rỗng đều trả 400; tổng offset không đổi ở cả hai ca.
+- Năm ca đều trả 400 với cấu trúc lỗi đúng, tổng offset Kafka không đổi: phần tử sai trong lô, lô rỗng, JSON lồng 1.100 lớp, giá âm underflow `-1e-400`, và lone surrogate trong lô có phần tử hợp lệ trước nó. Hai ca cuối giữ index/field đúng và không gửi phần tử đầu của lô.
+- Payload đọc lại khớp cả giá trị lẫn kiểu scalar; boolean hoặc float không thể thay một trường bigint mà vẫn vượt qua phép đối chiếu.
 - Collector delivered metric tăng 3, độc lập với 3 sự kiện gửi trực tiếp. Health vẫn 200.
 
 Chạy từ repo đã tích hợp BIG-26/BIG-28 và có Kafka/Collector riêng đang chạy:
@@ -86,4 +86,6 @@ Chạy từ repo đã tích hợp BIG-26/BIG-28 và có Kafka/Collector riêng �
 python -m tests.integration.ingestion_boundary_checks --api-url http://127.0.0.1:8000 --bootstrap-servers localhost:29092,localhost:29093,localhost:29094 --topic ecom.events.raw --output report/ingestion_runtime_checks.json
 ```
 
-Bộ tích hợp ở mốc cục bộ b540312 chạy 147 test đạt và git diff --check sạch. Mốc này gồm các bản vá production, S3 Sink, Dockerfile, E1/E4a và code ma trận E2; số liệu E2 được chốt riêng sau lần chạy mới. Không coi kết quả fake-broker unit test thay cho kiểm thử mạng ở trên.
+Bộ ghép thật 12 nhánh từ develop không có xung đột. Cây mã ở mốc cục bộ `d7b5ee1d57f2c133d384806840946a47bfa83b1b` đạt **181 test**; bằng chứng HTTP dùng Producer `faf301c`, Collector `52e9ae5`, harness `4e3df1c`. Đã hash và đối chiếu 32 file Python/schema/config trong image với mã nguồn được review; image ID và digest nằm trong JSON. Các bản vá nesting/decimal/UTF-8 đã có trong lần kiểm tra mạng này. E2 hoàn tất 24/24 và được kiểm tra ID/offset/số liệu độc lập, xem PR24 và phần thực nghiệm của BIG-53. Không coi unit test bằng fake broker hoặc probe C3 hợp lệ là kiểm chứng đầy đủ production quality/quarantine/dedup.
+
+PR23 và PR24 dựa trên shared foundation PR19; cần giữ thứ tự phụ thuộc này khi ghép trên GitHub. Các tiêu chí nhóm duyệt hợp đồng, chạy trên máy cả bốn thành viên, ảnh Grafana và gap parser TV3 vẫn cần phối hợp với chủ sở hữu tương ứng; không tự điền chữ ký hoặc đánh dấu các tiêu chí đó đã đạt.
