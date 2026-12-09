@@ -36,3 +36,7 @@ Kết quả từng phép đo nằm trong benchmarks/results/e2-<id>/pN-wN-rN/res
 summary.csv/json, trials.csv và bronze-throughput.png/svg chỉ hoàn tất khi đủ mọi ô.
 Biểu đồ hiển thị trung bình ± độ lệch chuẩn mẫu qua tối thiểu 3 lần chạy.
 Giữ driver log, source hash, worker snapshots và các kết quả failed để giải thích phép đo.
+
+## Verified full run
+
+The complete 24-trial finite-sample run is [e2-d388f52197a44fce85c75bba01f92448](../benchmarks/results/e2-d388f52197a44fce85c75bba01f92448/README.md). All trials passed exact Kafka/Delta ID and final-offset audits. Its CSV/JSON, mean ± sample SD plots, original compressed evidence with SHA-256 index, and genuine one/two-worker Spark UI captures are committed together. Grafana evidence and production quality/replay validation remain outside this valid-C3 probe.
