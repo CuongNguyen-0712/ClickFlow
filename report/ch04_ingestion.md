@@ -43,6 +43,8 @@ Nguồn CSV gốc nằm ở `lake/raw/csv/`. Connector chỉ ghi nhánh `raw/eco
 
 `python run.py topics` (hoặc `make topics`) đọc `configs/kafka_topics.yaml`. Chạy lại phải xác nhận topic có đúng số partition, số replica và các giá trị cấu hình đã khai báo. Nếu khác, chương trình báo drift và thoát lỗi; không tự xóa hoặc thay đổi topic có dữ liệu. E2 dùng `python -m src.ingestion.create_topics --topic <tên-riêng> --partitions <n>` để tách từng phép đo.
 
+Sau khi tạo mới, công cụ chờ metadata của topic sẵn sàng qua từng broker trong hai lượt liên tiếp, kiểm tra đúng broker trả lời, đủ partition, leader và ISR tối thiểu. Thời hạn hữu hạn được dùng chung cho cả hàng rào; timeout hoặc lỗi quyền truy cập làm lệnh thất bại. Topic đã tồn tại vẫn theo đường kiểm tra cấu hình và drift. Cùng helper được bộ benchmark sử dụng trước khi phát dữ liệu, vì ACK tạo topic chưa chứng minh metadata đã lan tới mọi broker.
+
 Các listener host và Docker được công bố riêng. Readiness kiểm tra API broker trước khi dịch vụ phụ thuộc khởi động; kiểm tra quorum bổ sung bằng chứng metadata có đủ ba voter. Kafka UI phục vụ quan sát, còn kết luận thực nghiệm dựa trên metadata, acknowledgement và đối soát.
 
 ## 4.3. Producer và danh tính sự kiện

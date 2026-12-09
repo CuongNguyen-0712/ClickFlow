@@ -43,21 +43,48 @@ Nguồn: [BIG-29, PR25](https://github.com/CuongNguyen-0712/ClickFlow/pull/25), 
 
 Đường object là `lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/`, giờ UTC theo cấu hình sink. Đây là smoke bằng fixture sinh ra, không phải kết quả EDA hoặc phép đo throughput trên Kaggle.
 
+## E2 — partition và worker Spark
+
+Nguồn: [BIG-31, PR24](https://github.com/CuongNguyen-0712/ClickFlow/pull/24), `benchmarks/results/e2-d388f52197a44fce85c75bba01f92448/`. Mã runner được giữ nguyên ở `c1be4ca`, shared benchmark ở `4fcb0b3`. Ma trận 1/3/6/12 partition × 1/2 worker × 3 lần lặp đã hoàn tất: **24/24 đạt**, mỗi phép đo 100.000 dòng cùng mẫu và hash cohort như E1.
+
+Mọi ca đều có 100.000 ACK, đọc lại 100.000 ID tại Kafka và Delta, không missing/duplicate/unexpected, lag offset cuối 0. Root đã tính lại độc lập thông lượng và độ lệch chuẩn mẫu từ từng result.json, đồng thời đối chiếu endOffset Spark với snapshot Kafka. Trước khi phát, mỗi broker đã trả lời metadata đúng origin, đủ partition/leader/ISR trong hai lượt kiểm tra.
+
+| Partition | 1 worker: trung bình ± SD (dòng/s) | 2 worker: trung bình ± SD (dòng/s) |
+|---:|---:|---:|
+| 1 | 4.576,15 ± 698,96 | 3.565,71 ± 406,79 |
+| 3 | 4.569,68 ± 160,64 | 4.337,63 ± 184,84 |
+| 6 | 3.750,01 ± 341,16 | 3.647,16 ± 180,48 |
+| 12 | 3.782,79 ± 105,91 | 3.656,34 ± 119,26 |
+
+![E2: thông lượng query hữu hạn, trung bình và độ lệch chuẩn mẫu](figures/e2-bronze-throughput.png)
+
+SD là độ lệch chuẩn mẫu của ba lần lặp, không phải khoảng tin cậy. Đồng hồ đo bắt đầu trước `writeStream.start` và kết thúc khi progress xác nhận đủ cohort; gồm khởi động query và commit Delta, không gồm khởi động JVM/session hay tạo bảng ban đầu. Cohort đã được nạp vào Kafka trước query; cột dòng/s là thông lượng query Delta hữu hạn, không phải throughput producer hoặc consumer-group lag.
+
+Mẫu này chưa cho thấy lợi ích ổn định khi tăng từ một lên hai worker. Hai nhóm worker được chạy theo thứ tự, các mức partition cũng theo thứ tự tăng dần; startup, overhead và dao động trên một host chưa được tách riêng. Không suy ra quy luật mở rộng tuyến tính hoặc lựa chọn tối ưu cho toàn tháng; giữ mặc định topic chung 6 partition. Probe chỉ xử lý C3 hợp lệ vào bảng benchmark C4 riêng, chưa kiểm chứng production quality/quarantine/dedup.
+
+`summary.json`, `summary.csv`, `trials.csv` và PNG/SVG là đầu ra trực tiếp. `full-evidence.tar.xz` giữ nguyên byte của 120 manifest/log/result; `raw-evidence-index.json` ghi SHA-256 và xác nhận giải nén đọc lại đủ file. Hai lượt thử thất bại trước đó được giữ ở thư mục failed/interrupted riêng, không đưa vào bảng. Ảnh trong `ui/` gắn đúng run/case và xác nhận một/hai worker cùng query RUNNING; ảnh query lúc startup có rate NaN chỉ dùng làm bằng chứng trạng thái. Chưa có ảnh Grafana của phép đo này; phần dashboard/metric do TV4 phụ trách vẫn cần phối hợp.
+
 ## E4a — dừng một broker dưới tải
 
-Nguồn: [BIG-30, PR23](https://github.com/CuongNguyen-0712/ClickFlow/pull/23), `benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/result.json` cùng driver log, snapshot ISR và manifest. Mẫu gồm 30.000 dòng, tốc độ phát đặt 200 sự kiện/giây, 6 partition, RF3/minimum ISR2, acks=all, LZ4, idempotence. Connect tạm dừng trong phép đo; Kafka UI vẫn chạy để ghi hình.
+Nguồn: [BIG-30, PR23](https://github.com/CuongNguyen-0712/ClickFlow/pull/23), `benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/result-summary.json` cùng gói full-evidence.json.gz chứa log, snapshot ISR và manifest. Mẫu gồm 30.000 dòng, tốc độ phát đặt 200 sự kiện/giây, 6 partition, RF3/minimum ISR2, acks=all, LZ4, idempotence. Connect tạm dừng trong phép đo; Kafka UI vẫn chạy để ghi hình.
 
 | Đại lượng | Kết quả |
 |---|---:|
 | Broker dừng | kafka-2 |
 | Dừng được ghi nhận (UTC) | 09:21:48,682 |
-| Yêu cầu khởi động lại (UTC) | 09:23:49,469 |
-| Cửa sổ dừng thực tế | 120,781 giây |
+| Lệnh Docker start đã trả về (UTC) | 09:23:49,469 |
+| Từ Docker stop hoàn tất đến Docker start trả về | 120,781 giây |
 | Sự kiện mới được gửi và ACK trong cửa sổ dừng | 24.383 |
 | Đã ACK / Kafka đọc lại / Delta đọc lại | 30.000 / 30.000 / 30.000 |
 | Missing / duplicate / unexpected ID | 0 / 0 / 0 ở cả Kafka và Delta |
 | Lag offset cuối | 0 |
 | Quan sát ISR đủ ba replica sau restart | 13,0 giây |
+
+![E4a: ISR tối thiểu quan sát được sau khi Docker start trả về](figures/e4a-isr-recovery.png)
+
+Biểu đồ dùng 14 snapshot metadata thật, lấy ISR nhỏ nhất trong sáu partition. Lần đầu quan sát đủ ba replica cách mốc lệnh Docker start trả về khoảng 13 giây; khoảng lấy mẫu xấp xỉ một giây. Trường log lịch sử có tên `restart_requested` nhưng được runner ghi sau khi lệnh start đã trả về, vì vậy đây là mốc gốc trên trục thời gian. Đường nối chỉ hỗ trợ đọc các điểm quan sát, không chứng minh thời điểm chuyển ISR chính xác giữa hai lần poll. JSON nguồn và SHA-256 nằm ở `figures/e4a-isr-recovery.source.json`; script `report/render_ingestion_figures.py` tái tạo PNG/SVG từ result-summary.json của PR23, với Matplotlib trong `benchmarks/e2-requirements.txt` của PR24.
+
+Khoảng 120,781 giây là cửa sổ lệnh Docker được runner ghi nhận; thời điểm tiến trình Kafka thực sự ngừng/sẵn sàng có thể khác. Không dùng giá trị này làm thời lượng mất khả dụng chính xác của broker.
 
 Hash multiset ID kỳ vọng, Kafka và Delta cùng là `361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a`. Việc đếm ACK trong outage yêu cầu cả thời điểm submit và callback đều thuộc pha broker đã dừng; không lấy ACK trễ của dữ liệu gửi trước đó làm bằng chứng chịu tải mới.
 
