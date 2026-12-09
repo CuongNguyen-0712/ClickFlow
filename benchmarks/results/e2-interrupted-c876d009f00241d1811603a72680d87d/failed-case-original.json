@@ -1,0 +1,12 @@
+{
+  "experiment": "E2",
+  "run_id": "c876d009f00241d1811603a72680d87d",
+  "case_id": "e62589282b5443b78431cb697001cef7",
+  "case": "p12-w1-r2",
+  "partitions": 12,
+  "workers": 1,
+  "repetition": 2,
+  "topic": "clickflow.bench.e2.c876d009f00241d1811603a72680d87d-w1.p12.r2",
+  "status": "failed",
+  "error": "KafkaException: KafkaError{code=_UNKNOWN_TOPIC,val=-188,str=\"Unable to produce message: Local: Unknown topic\"}"
+}

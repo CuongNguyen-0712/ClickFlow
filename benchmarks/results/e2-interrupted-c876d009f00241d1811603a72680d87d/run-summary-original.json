@@ -1,0 +1,229 @@
+{
+  "experiment": "E2",
+  "run_id": "c876d009f00241d1811603a72680d87d",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 100000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264"
+  },
+  "project": "clickflow-tv2-20261208",
+  "producer_config": {
+    "enable.idempotence": true,
+    "acks": "all",
+    "compression.type": "lz4",
+    "linger.ms": 20,
+    "batch.size": 262144,
+    "bootstrap.servers": "localhost:29092,localhost:29093,localhost:29094",
+    "message.timeout.ms": 60000,
+    "partitioner": "murmur2_random"
+  },
+  "measurement": "finite_valid_C3_query_including_stream_startup",
+  "status": "failed",
+  "error": "KafkaException: KafkaError{code=_UNKNOWN_TOPIC,val=-188,str=\"Unable to produce message: Local: Unknown topic\"}",
+  "cleanup_error": "RemoteDisconnected: Remote end closed connection without response",
+  "trials": [
+    {
+      "case": "p1-w1-r1",
+      "partitions": 1,
+      "workers": 1,
+      "repetition": 1,
+      "status": "passed",
+      "bronze_records_per_second": 4922.62494213476,
+      "bronze_elapsed_seconds": 20.314365034000275,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p1-w1-r2",
+      "partitions": 1,
+      "workers": 1,
+      "repetition": 2,
+      "status": "passed",
+      "bronze_records_per_second": 3667.1658503034164,
+      "bronze_elapsed_seconds": 27.26901484200016,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p1-w1-r3",
+      "partitions": 1,
+      "workers": 1,
+      "repetition": 3,
+      "status": "passed",
+      "bronze_records_per_second": 4662.760963354541,
+      "bronze_elapsed_seconds": 21.446520803000112,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p3-w1-r1",
+      "partitions": 3,
+      "workers": 1,
+      "repetition": 1,
+      "status": "passed",
+      "bronze_records_per_second": 4604.494988844636,
+      "bronze_elapsed_seconds": 21.717908313999942,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p3-w1-r2",
+      "partitions": 3,
+      "workers": 1,
+      "repetition": 2,
+      "status": "passed",
+      "bronze_records_per_second": 4617.46771860193,
+      "bronze_elapsed_seconds": 21.656892065999727,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p3-w1-r3",
+      "partitions": 3,
+      "workers": 1,
+      "repetition": 3,
+      "status": "passed",
+      "bronze_records_per_second": 4553.042704788072,
+      "bronze_elapsed_seconds": 21.96333451800001,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p6-w1-r1",
+      "partitions": 6,
+      "workers": 1,
+      "repetition": 1,
+      "status": "passed",
+      "bronze_records_per_second": 4066.565225050373,
+      "bronze_elapsed_seconds": 24.5907773429999,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p6-w1-r2",
+      "partitions": 6,
+      "workers": 1,
+      "repetition": 2,
+      "status": "passed",
+      "bronze_records_per_second": 4082.118781423613,
+      "bronze_elapsed_seconds": 24.497082361999674,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p6-w1-r3",
+      "partitions": 6,
+      "workers": 1,
+      "repetition": 3,
+      "status": "passed",
+      "bronze_records_per_second": 4041.075709802018,
+      "bronze_elapsed_seconds": 24.745886288999827,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    },
+    {
+      "case": "p12-w1-r1",
+      "partitions": 12,
+      "workers": 1,
+      "repetition": 1,
+      "status": "passed",
+      "bronze_records_per_second": 3351.3475641221235,
+      "bronze_elapsed_seconds": 29.83874339699969,
+      "final_offset_lag": 0,
+      "initial_offset_backlog": 100000
+    }
+  ],
+  "worker_snapshots": [
+    {
+      "at": "2026-12-08T09:25:38.114Z",
+      "requested_workers": 1,
+      "master": {
+        "url": "spark://172.20.0.8:7077",
+        "workers": [
+          {
+            "id": "worker-20261208090700-172.20.0.10-45933",
+            "host": "172.20.0.10",
+            "port": 45933,
+            "webuiaddress": "http://172.20.0.10:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "ALIVE",
+            "lastheartbeat": 1796721931685
+          },
+          {
+            "id": "worker-20261208090700-172.20.0.9-39935",
+            "host": "172.20.0.9",
+            "port": 39935,
+            "webuiaddress": "http://172.20.0.9:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "DEAD",
+            "lastheartbeat": 1796721931321
+          }
+        ],
+        "aliveworkers": 1,
+        "cores": 2,
+        "coresused": 0,
+        "memory": 2048,
+        "memoryused": 0,
+        "resources": [
+          {}
+        ],
+        "resourcesused": [
+          {}
+        ],
+        "activeapps": [],
+        "completedapps": [
+          {
+            "id": "app-20261208091804-0000",
+            "starttime": 1796721484355,
+            "name": "clickflow-benchmark-c5ea89be16d046cabf24ecd1247ff055",
+            "cores": 4,
+            "user": "spark",
+            "memoryperexecutor": 1500,
+            "memoryperslave": 1500,
+            "resourcesperexecutor": [],
+            "resourcesperslave": [],
+            "submitdate": "Tue Dec 08 09:18:04 UTC 2026",
+            "state": "FINISHED",
+            "duration": 72783
+          },
+          {
+            "id": "app-20261208092123-0001",
+            "starttime": 1796721683157,
+            "name": "clickflow-benchmark-94ec1edd1439492d85d4c1e54111461b",
+            "cores": 4,
+            "user": "spark",
+            "memoryperexecutor": 1500,
+            "memoryperslave": 1500,
+            "resourcesperexecutor": [],
+            "resourcesperslave": [],
+            "submitdate": "Tue Dec 08 09:21:23 UTC 2026",
+            "state": "FINISHED",
+            "duration": 179485
+          }
+        ],
+        "activedrivers": [],
+        "completeddrivers": [],
+        "status": "ALIVE"
+      }
+    }
+  ]
+}

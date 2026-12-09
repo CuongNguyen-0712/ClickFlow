@@ -1,0 +1,262 @@
+[
+  {
+    "path": "p1-w1-r1/result.json",
+    "bytes": 5578,
+    "sha256": "319bd9f501ec7fa35be8b7cfde3fe8e79d165878c31b2b65b113f4516414d824"
+  },
+  {
+    "path": "p1-w1-r1/spark/bronze.json",
+    "bytes": 4013,
+    "sha256": "ea55e4b15e0763f6fcf14999b5bcaab4aafe0799e3c377dff18386b0f239a5e8"
+  },
+  {
+    "path": "p1-w1-r1/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "52e108a088b1a273b21319b9ece9fdc98b716723999d9eb095882ee7a8cb4e60"
+  },
+  {
+    "path": "p1-w1-r1/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "3c15eeb355caacbae1fc7e96667799acb2ed0d73d9776c582611e9720b514b82"
+  },
+  {
+    "path": "p1-w1-r1/spark/spark-driver.log",
+    "bytes": 5526,
+    "sha256": "2fd29451a18e321018f16bfae44dc59a9a2a493827baab075cfc5c6c0a25e8b3"
+  },
+  {
+    "path": "p1-w1-r2/result.json",
+    "bytes": 5580,
+    "sha256": "9f65da7b64a8aa68a5f2a79162a2f8ee96015a09bad6dd21585e93e37a9fef40"
+  },
+  {
+    "path": "p1-w1-r2/spark/bronze.json",
+    "bytes": 4018,
+    "sha256": "a1e3d561600dea0ca2051ec9232c8bf365404db09702af1a9880b4a537a4ed8d"
+  },
+  {
+    "path": "p1-w1-r2/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "14d808a80ce92ceebe7533a7f49d3998ca6ae91357dfcdbe0c779814c33af6fc"
+  },
+  {
+    "path": "p1-w1-r2/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "c07e676061ec82396fd57e97b1563d190fb9629702b6d4499577301deb30795a"
+  },
+  {
+    "path": "p1-w1-r2/spark/spark-driver.log",
+    "bytes": 5526,
+    "sha256": "8f4db7456fd50fefbb1c83a7be8bfcdc1f2483e6d6d28131ddf7a8e5b67b838e"
+  },
+  {
+    "path": "p1-w1-r3/result.json",
+    "bytes": 5579,
+    "sha256": "49f370ff8345e01deac3c5028f3a899847a52a267dc41c5d1ef4ed7ec0ec057c"
+  },
+  {
+    "path": "p1-w1-r3/spark/bronze.json",
+    "bytes": 4014,
+    "sha256": "0eb01f18841adce22d7921bfd46512a2b9f95759f37a9c6ac6f204eb61e93814"
+  },
+  {
+    "path": "p1-w1-r3/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "5f4976b8ea91415ca685e59f21bda5c535c36af415f90b6e9965eaa3d045ed19"
+  },
+  {
+    "path": "p1-w1-r3/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "e39c80368aac3b82e8a76f0dc84d512e812b20b2d1d0553dce5fa3a0cb5d4ba4"
+  },
+  {
+    "path": "p1-w1-r3/spark/spark-driver.log",
+    "bytes": 5526,
+    "sha256": "69a5baa3221921e5ba4b6ad54befef0fcfd1e95bbc1cb2f16e8eb53aa5c8084d"
+  },
+  {
+    "path": "p12-w1-r1/result.json",
+    "bytes": 10297,
+    "sha256": "a621e2c7b6c9b7a9cae56e6348000ac67f088b8ba317a265e2254e62b002e4f6"
+  },
+  {
+    "path": "p12-w1-r1/spark/bronze.json",
+    "bytes": 7914,
+    "sha256": "25ca6a70cdd6b481fe09060e9bc99555fec1b21e2a775601cb64bca722e7b192"
+  },
+  {
+    "path": "p12-w1-r1/spark/manifest.json",
+    "bytes": 4100209,
+    "sha256": "486994985652fa475dfda9e7491234ee1748ee34415376d1cfd38eae4629de9f"
+  },
+  {
+    "path": "p12-w1-r1/spark/spark-command.json",
+    "bytes": 1124,
+    "sha256": "7cb1df27d7873d427564e03cae7c993d927cd86bdc559d7b9238334c9524f00e"
+  },
+  {
+    "path": "p12-w1-r1/spark/spark-driver.log",
+    "bytes": 5677,
+    "sha256": "f1ae11653fe7e368c08b69f88e1a54394df42c92d382a4506b2a6ff4d1ef889d"
+  },
+  {
+    "path": "p12-w1-r2/result.json",
+    "bytes": 437,
+    "sha256": "02b9ec17cb7f2eea121435ca667c5edfa5327a174356b027eb996ee85c5246e2"
+  },
+  {
+    "path": "p3-w1-r1/result.json",
+    "bytes": 5951,
+    "sha256": "1b8efa914975876d23d4f1db08e312d350050db6ee2917858b8a3b8222ba1aac"
+  },
+  {
+    "path": "p3-w1-r1/spark/bronze.json",
+    "bytes": 4282,
+    "sha256": "d3d03a6d3a6d0e9b60753d86a8c56dd384b1ec33d78c2d9e8c24f17147ca9583"
+  },
+  {
+    "path": "p3-w1-r1/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "50f205dc96924ff6f0bb22de3af1e29535ab4dc0e29738773120f0a205982195"
+  },
+  {
+    "path": "p3-w1-r1/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "a046d8257addfee9e5da5b58cc742e25986b6154d251d92142738e5b2320dd77"
+  },
+  {
+    "path": "p3-w1-r1/spark/spark-driver.log",
+    "bytes": 5526,
+    "sha256": "1bdb164900c403bd085cf1201568393ff4ef9114ad4627c53836e2670ed88fc1"
+  },
+  {
+    "path": "p3-w1-r2/result.json",
+    "bytes": 5949,
+    "sha256": "f99a710c74ec28234c0ebd1af1884ed967869c1da13f334914ddae6a1eb8241b"
+  },
+  {
+    "path": "p3-w1-r2/spark/bronze.json",
+    "bytes": 4280,
+    "sha256": "80fd89ccd7aff2d2002c591000d7528fcc4f16a07f206393e201a81569155d7c"
+  },
+  {
+    "path": "p3-w1-r2/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "7eb7fa8339a5ae4b69c1960ff71f1f02333e5a0333d3b39c4d5547bb3a980fbe"
+  },
+  {
+    "path": "p3-w1-r2/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "cc51e82a59e14e0e843f30b07e3a2294fb5a1ae466a6095c9ab12ba9eaa9a13b"
+  },
+  {
+    "path": "p3-w1-r2/spark/spark-driver.log",
+    "bytes": 5526,
+    "sha256": "660e2371dbfe35e835deb1e3048a713371547f74e5b5de252118d1e2345064cb"
+  },
+  {
+    "path": "p3-w1-r3/result.json",
+    "bytes": 5952,
+    "sha256": "11cd8568f562b575a3f9b4ed18c114b3a61fbdb25280e87d98e6aecbebf24257"
+  },
+  {
+    "path": "p3-w1-r3/spark/bronze.json",
+    "bytes": 4284,
+    "sha256": "d8c246291e03b2b472872c911a58edaa5813dde182049bcf4b6d07a004f9cff0"
+  },
+  {
+    "path": "p3-w1-r3/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "721ec77b7ba67d8b06e3f304c9169c14c9de7fb1917b945ac1c59da41d777f7e"
+  },
+  {
+    "path": "p3-w1-r3/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "1426c11e20b08cb9d6df5352aa8aeafe79a361552cb9ee0ca1559bfa1a1b66fc"
+  },
+  {
+    "path": "p3-w1-r3/spark/spark-driver.log",
+    "bytes": 5526,
+    "sha256": "69f49a773a102949ff8bcbd2e3cc7f907ddf9e07ca95cc008b1da03f066482fb"
+  },
+  {
+    "path": "p6-w1-r1/result.json",
+    "bytes": 8740,
+    "sha256": "9110b54bf0562f67df37b3fd0e11185c415d368dfeeeed30f8f81ce8f0c51c4e"
+  },
+  {
+    "path": "p6-w1-r1/spark/bronze.json",
+    "bytes": 6711,
+    "sha256": "7b243c27c2ecb7122d0992f216b45d4a5ed3df7f99156c9771e956ae552a7072"
+  },
+  {
+    "path": "p6-w1-r1/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "0890a7d1132d7ff415d38cec7687cc2be1d9a12d0c1ac714a523bfd547c4cd02"
+  },
+  {
+    "path": "p6-w1-r1/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "90ab4b34b5025e821bb875127f2786557c451e400ccfaf9270042495ccd13e51"
+  },
+  {
+    "path": "p6-w1-r1/spark/spark-driver.log",
+    "bytes": 5677,
+    "sha256": "061221c69c875d3a52942658dd2e68c2bb0a039ae88fd87930d7eb0eea09f400"
+  },
+  {
+    "path": "p6-w1-r2/result.json",
+    "bytes": 8740,
+    "sha256": "136d92a795e51e44369a1c8ace70df1ac87126923ba555b7481aec25e655cd5f"
+  },
+  {
+    "path": "p6-w1-r2/spark/bronze.json",
+    "bytes": 6711,
+    "sha256": "9abc03f9c38517c13aec3ea21541f7a81b4e7afd73f5f5fd64d48f7c609828e5"
+  },
+  {
+    "path": "p6-w1-r2/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "8a2a0ea0134ca13f82d15d6fe23903e7c0768c637b0b9aa5ba757e24c76fc550"
+  },
+  {
+    "path": "p6-w1-r2/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "8c5468ed8444295a3136ee5c5dea44e4a13ab59ff617a022a445dcd989f261e0"
+  },
+  {
+    "path": "p6-w1-r2/spark/spark-driver.log",
+    "bytes": 5677,
+    "sha256": "5499fcfc6479b4ed49df3776807fea4e8ccf258b3bcf52a5c0507770f74d8521"
+  },
+  {
+    "path": "p6-w1-r3/result.json",
+    "bytes": 8739,
+    "sha256": "61f65e9902428c078d824cb639e1249a7ad9667af8072a188e9b19604bde878c"
+  },
+  {
+    "path": "p6-w1-r3/spark/bronze.json",
+    "bytes": 6712,
+    "sha256": "fbca947a11ebfae1595037f5792d04d3b2883f46de113101e6a6029046160aec"
+  },
+  {
+    "path": "p6-w1-r3/spark/manifest.json",
+    "bytes": 4100207,
+    "sha256": "9068ba0cafd848d323ea4a88f436880d5ee46f141ec8f047faf6afb1a5c84f80"
+  },
+  {
+    "path": "p6-w1-r3/spark/spark-command.json",
+    "bytes": 1123,
+    "sha256": "12c28beaf4f63368a19e9e30b22c10d128e9566e297847b7dc6c8b7ebb36c496"
+  },
+  {
+    "path": "p6-w1-r3/spark/spark-driver.log",
+    "bytes": 5677,
+    "sha256": "1d5b0153e7a005ef341991b56f03c71ca105a8a640a51bc57d068e8762ca0722"
+  },
+  {
+    "path": "summary.json",
+    "bytes": 6998,
+    "sha256": "f094da00e9f342831aeaccbc5992f8d812f510b6253469a5843accc6b2134f13"
+  }
+]
