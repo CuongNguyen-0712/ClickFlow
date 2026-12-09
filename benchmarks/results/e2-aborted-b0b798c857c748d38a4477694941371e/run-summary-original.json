@@ -1,0 +1,166 @@
+{
+  "experiment": "E2",
+  "run_id": "b0b798c857c748d38a4477694941371e",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 100000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264"
+  },
+  "project": "clickflow-tv2-20261208",
+  "producer_config": {
+    "enable.idempotence": true,
+    "acks": "all",
+    "compression.type": "lz4",
+    "linger.ms": 20,
+    "batch.size": 262144,
+    "bootstrap.servers": "localhost:29092,localhost:29093,localhost:29094",
+    "message.timeout.ms": 60000,
+    "partitioner": "murmur2_random"
+  },
+  "measurement": "finite_valid_C3_query_including_stream_startup",
+  "status": "failed",
+  "error": "RuntimeError: Delivery incomplete: pending=0, errors=2319, acked=97681/100000; ['KafkaError{code=_UNKNOWN_PARTITION,val=-190,str=\"Local: Unknown partition\"}', 'KafkaError{code=_UNKNOWN_PARTITION,val=-190,str=\"Local: Unknown partition\"}', 'KafkaError{code=_UNKNOWN_PARTITION,val=-190,str=\"Local: Unknown partition\"}']",
+  "trials": [],
+  "worker_snapshots": [
+    {
+      "at": "2026-12-08T14:52:14.973Z",
+      "requested_workers": 1,
+      "master": {
+        "url": "spark://172.20.0.8:7077",
+        "workers": [
+          {
+            "id": "worker-20261208144322-172.20.0.10-44667",
+            "host": "172.20.0.10",
+            "port": 44667,
+            "webuiaddress": "http://172.20.0.10:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "ALIVE",
+            "lastheartbeat": 1796741528506
+          },
+          {
+            "id": "worker-20261208144322-172.20.0.9-34881",
+            "host": "172.20.0.9",
+            "port": 34881,
+            "webuiaddress": "http://172.20.0.9:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "DEAD",
+            "lastheartbeat": 1796741528334
+          }
+        ],
+        "aliveworkers": 1,
+        "cores": 2,
+        "coresused": 0,
+        "memory": 2048,
+        "memoryused": 0,
+        "resources": [
+          {}
+        ],
+        "resourcesused": [
+          {}
+        ],
+        "activeapps": [],
+        "completedapps": [],
+        "activedrivers": [],
+        "completeddrivers": [],
+        "status": "ALIVE"
+      }
+    },
+    {
+      "at": "2026-12-08T14:52:25.711Z",
+      "requested_workers": 2,
+      "master": {
+        "url": "spark://172.20.0.8:7077",
+        "workers": [
+          {
+            "id": "worker-20261208144322-172.20.0.10-44667",
+            "host": "172.20.0.10",
+            "port": 44667,
+            "webuiaddress": "http://172.20.0.10:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "ALIVE",
+            "lastheartbeat": 1796741543505
+          },
+          {
+            "id": "worker-20261208144322-172.20.0.9-34881",
+            "host": "172.20.0.9",
+            "port": 34881,
+            "webuiaddress": "http://172.20.0.9:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "DEAD",
+            "lastheartbeat": 1796741528334
+          },
+          {
+            "id": "worker-20261208145224-172.20.0.2-43235",
+            "host": "172.20.0.2",
+            "port": 43235,
+            "webuiaddress": "http://172.20.0.2:8081",
+            "cores": 2,
+            "coresused": 0,
+            "coresfree": 2,
+            "memory": 2048,
+            "memoryused": 0,
+            "memoryfree": 2048,
+            "resources": {},
+            "resourcesused": {},
+            "resourcesfree": {},
+            "state": "ALIVE",
+            "lastheartbeat": 1796741545323
+          }
+        ],
+        "aliveworkers": 2,
+        "cores": 4,
+        "coresused": 0,
+        "memory": 4096,
+        "memoryused": 0,
+        "resources": [
+          {},
+          {}
+        ],
+        "resourcesused": [
+          {},
+          {}
+        ],
+        "activeapps": [],
+        "completedapps": [],
+        "activedrivers": [],
+        "completeddrivers": [],
+        "status": "ALIVE"
+      }
+    }
+  ]
+}

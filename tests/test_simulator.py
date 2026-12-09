@@ -376,8 +376,8 @@ def test_event_producer_json_key_and_buffer_retry(monkeypatch):
             return 0
 
     monkeypatch.setattr(producer, "Producer", FakeKafka)
-    p = producer.EventProducer(overrides={"acks": "1"})
-    assert p._p.conf["enable.idempotence"] is True and p._p.conf["acks"] == "1"
+    p = producer.EventProducer(overrides={"acks": "1", "enable.idempotence": False})
+    assert p._p.conf["enable.idempotence"] is False and p._p.conf["acks"] == "1"
     p.send({"category_id": 2053013555631882655, "brand": "xiaomi"}, key=520088904)
     topic, value, key = calls[0]
     assert topic == "ecom.events.raw" and key == b"520088904"

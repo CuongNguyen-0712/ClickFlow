@@ -1,0 +1,397 @@
+{
+  "experiment": "E4a",
+  "run_id": "94ec1edd1439492d85d4c1e54111461b",
+  "topic": "clickflow.bench.e4a.94ec1edd1439492d85d4c1e54111461b.p6.r1",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 30000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a"
+  },
+  "project": "clickflow-tv2-20261208",
+  "broker": "kafka-2",
+  "config": {
+    "enable.idempotence": true,
+    "acks": "all",
+    "compression.type": "lz4",
+    "linger.ms": 20,
+    "batch.size": 262144,
+    "bootstrap.servers": "localhost:29092,localhost:29093,localhost:29094",
+    "message.timeout.ms": 60000,
+    "partitioner": "murmur2_random"
+  },
+  "rate_limit": 200,
+  "outage_seconds": 120,
+  "status": "passed",
+  "producer": {
+    "engine": "confluent-kafka-client",
+    "delivered": 30000,
+    "delivery_errors": 0,
+    "elapsed_seconds": 150.01360270000077,
+    "records_per_second": 199.98186471125825,
+    "mib_per_second": 0.07219783915625086,
+    "bytes": 11356768,
+    "latency_mean_ms": 29.757820506672726,
+    "latency_p95_ms": 51.24480000085896
+  },
+  "actual_outage_seconds": 120.78099999999904,
+  "kafka_reconciliation": {
+    "expected": 30000,
+    "observed": 30000,
+    "missing": 0,
+    "duplicates": 0,
+    "unexpected": 0,
+    "matched": true,
+    "expected_ids_sha256": "361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a",
+    "observed_ids_sha256": "361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a",
+    "end_offsets": {
+      "0": 4953,
+      "1": 4858,
+      "2": 4931,
+      "3": 5069,
+      "4": 5010,
+      "5": 5179
+    },
+    "read_offsets": {
+      "0": 4953,
+      "1": 4858,
+      "2": 4931,
+      "3": 5069,
+      "4": 5010,
+      "5": 5179
+    }
+  },
+  "bronze": {
+    "status": "passed",
+    "path": "s3a://lake/benchmarks/ingestion/94ec1edd1439492d85d4c1e54111461b/bronze",
+    "checkpoint": "s3a://lake/benchmarks/ingestion/94ec1edd1439492d85d4c1e54111461b/checkpoint",
+    "rows": 30000,
+    "elapsed_seconds": 157.7679622300002,
+    "bronze_records_per_second": 190.15267469998025,
+    "reconciliation": {
+      "expected": 30000,
+      "observed": 30000,
+      "missing": 0,
+      "duplicates": 0,
+      "unexpected": 0,
+      "matched": true,
+      "expected_ids_sha256": "361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a",
+      "observed_ids_sha256": "361c51619ca6ea08afae7cf6a39bea6abefa8dc00f5499beaa317ba3ba3a476a"
+    },
+    "measurement": "finite_valid_C3_query_including_stream_startup",
+    "master": "spark://spark-master:7077",
+    "progress_summary": {
+      "positive_batches": 38,
+      "total_input_rows": 30000,
+      "first_timestamp": "2026-12-08T09:22:01.477Z",
+      "last_timestamp": "2026-12-08T09:24:14.633Z",
+      "final_sources": [
+        {
+          "description": "KafkaV2[Subscribe[clickflow.bench.e4a.94ec1edd1439492d85d4c1e54111461b.p6.r1]]",
+          "startOffset": {
+            "clickflow.bench.e4a.94ec1edd1439492d85d4c1e54111461b.p6.r1": {
+              "2": 4926,
+              "5": 5167,
+              "4": 4998,
+              "1": 4853,
+              "3": 5058,
+              "0": 4946
+            }
+          },
+          "endOffset": {
+            "clickflow.bench.e4a.94ec1edd1439492d85d4c1e54111461b.p6.r1": {
+              "2": 4931,
+              "5": 5179,
+              "4": 5010,
+              "1": 4858,
+              "3": 5069,
+              "0": 4953
+            }
+          },
+          "latestOffset": {
+            "clickflow.bench.e4a.94ec1edd1439492d85d4c1e54111461b.p6.r1": {
+              "2": 4931,
+              "5": 5179,
+              "4": 5010,
+              "1": 4858,
+              "3": 5069,
+              "0": 4953
+            }
+          },
+          "numInputRows": 52,
+          "inputRowsPerSecond": 16.624040920716112,
+          "processedRowsPerSecond": 28.322440087145967,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ]
+    }
+  },
+  "final_offset_lag": 0,
+  "recovery_observed_seconds_after_restart": 13.0,
+  "acknowledgements_by_phase": {
+    "before": 996,
+    "outage": 24387,
+    "new_events_acknowledged_during_outage": 24383,
+    "after": 4617
+  },
+  "new_ack_examples_during_outage": [
+    {
+      "event_id": "64d76db7ff765f24a410225098bedb96",
+      "elapsed_seconds": 6.965237799999159
+    },
+    {
+      "event_id": "92b3239bd4723726665a948473b2954e",
+      "elapsed_seconds": 6.96526090000043
+    },
+    {
+      "event_id": "6a95a88a819e598c9896b66273eca9a4",
+      "elapsed_seconds": 6.965265899998485
+    },
+    {
+      "event_id": "7ae4377d360a8854f08a384f5be54bde",
+      "elapsed_seconds": 6.965271199998824
+    },
+    {
+      "event_id": "b275d982bb737b53c0888a67a350a81a",
+      "elapsed_seconds": 6.9652758999982325
+    },
+    {
+      "event_id": "7f1f87757a32fe63556bf0fc22f9f644",
+      "elapsed_seconds": 6.9652802999989945
+    },
+    {
+      "event_id": "31742008c3bb5a716e294907026490eb",
+      "elapsed_seconds": 6.965283999998064
+    },
+    {
+      "event_id": "c4ad0acf7138f2b56c65d800ab931beb",
+      "elapsed_seconds": 6.965287700000772
+    },
+    {
+      "event_id": "1617b583546082273fa5da14fb8b5ab1",
+      "elapsed_seconds": 6.965291599997727
+    },
+    {
+      "event_id": "c44d2c99190266cb075297ba6a7ef33b",
+      "elapsed_seconds": 6.965295499998319
+    },
+    {
+      "event_id": "de743706f35e6a5c93404eaa969b7699",
+      "elapsed_seconds": 6.965298799997981
+    },
+    {
+      "event_id": "c35419e918e5f764c22b2bdf9d741803",
+      "elapsed_seconds": 6.965302099997643
+    },
+    {
+      "event_id": "2bc6b4ec88b97d0cf725519d85535859",
+      "elapsed_seconds": 6.965305300000182
+    },
+    {
+      "event_id": "84f88699a689f907c6f2e5a628e692eb",
+      "elapsed_seconds": 6.965309100000013
+    },
+    {
+      "event_id": "a8557af4313ad5d9d062bb3f4610dfbf",
+      "elapsed_seconds": 6.965312799999083
+    },
+    {
+      "event_id": "bd8df82e682577b697a09b9d36dc0eb4",
+      "elapsed_seconds": 6.965316599998914
+    },
+    {
+      "event_id": "69be03d119d1614110a7c8256bfcf623",
+      "elapsed_seconds": 6.965319399998407
+    },
+    {
+      "event_id": "092e47952a22896c02a3ffccb2d861af",
+      "elapsed_seconds": 6.9653223999994225
+    },
+    {
+      "event_id": "c9fc454a72b9b31bf9ac4f1ceafc7734",
+      "elapsed_seconds": 6.965325199998915
+    },
+    {
+      "event_id": "a919276925c43ffe91da908d7c3e5915",
+      "elapsed_seconds": 6.965328300000692
+    }
+  ],
+  "fault_events": [
+    {
+      "event": "stop_requested",
+      "at": "2026-12-08T09:21:46.749Z",
+      "index": 1000
+    },
+    {
+      "event": "stopped",
+      "at": "2026-12-08T09:21:48.682Z"
+    },
+    {
+      "event": "restart_requested",
+      "at": "2026-12-08T09:23:49.469Z"
+    }
+  ],
+  "isr_observations": [
+    {
+      "at": "2026-12-08T09:23:49.472Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:50.466Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:51.466Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:52.474Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:53.468Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:54.470Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:55.468Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:56.467Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:57.472Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:58.466Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:23:59.466Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:24:00.479Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:24:01.470Z",
+      "isr_sizes": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      }
+    },
+    {
+      "at": "2026-12-08T09:24:02.467Z",
+      "isr_sizes": {
+        "0": 3,
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3
+      }
+    }
+  ],
+  "runner_ref": "aa74d75"
+}
