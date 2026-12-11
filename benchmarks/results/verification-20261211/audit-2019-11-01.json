@@ -1,0 +1,15 @@
+{
+  "source_path": "s3a://lake/raw/csv/2019-Nov.csv",
+  "bronze_path": "s3a://lake/verify-20261211/bronze/events",
+  "quarantine_path": "s3a://lake/verify-20261211/quarantine/events",
+  "days": [
+    {
+      "event_date": "2019-11-01",
+      "duplicates_dropped": 0,
+      "late_records_dropped": 0,
+      "durable_duplicates_ignored": 0
+    }
+  ],
+  "quarantine_dates": [],
+  "_evidence": "sum of stream_batch_committed/dedup_progress in data/verify/stream-20261211.log + drain-20261211.log (batches 1-12, one checkpoint)"
+}

@@ -1,0 +1,2 @@
+event_date,rows_source,rows_bronze,rows_quarantine,duplicates_dropped,match
+2019-11-01,1445360,1445360,0,0,true
