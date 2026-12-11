@@ -49,11 +49,13 @@ def run(args):
             summary.append({"case": label, "compression": compression, "acks": acks,
                 "idempotent": config["enable.idempotence"], **measured})
             print(json.dumps({"case": label, "status": "passed", **measured}), flush=True)
+            artifact = (output / f"{label}.json").resolve()
+            if artifact.is_relative_to(ROOT.resolve()):
+                artifact = artifact.relative_to(ROOT.resolve()).as_posix()  # repo-relative for the shared CSV
             record_run("E1", {"compression": compression, "acks": acks}, events=measured["delivered"],
                        throughput_eps=measured["records_per_second"],
                        latency_p95_ms=measured.get("latency_p95_ms"), run_id=run_id,
-                       artifact=(output / f"{label}.json").resolve().relative_to(ROOT.resolve()).as_posix()
-                       if (output / f"{label}.json").resolve().is_relative_to(ROOT.resolve()) else output / f"{label}.json", path=Path(args.output) / "ingestion_runs.csv")
+                       artifact=artifact, path=Path(args.output) / "ingestion_runs.csv")
     with (output / "summary.csv").open("w", encoding="utf-8", newline="") as target:
         writer = csv.DictWriter(target, fieldnames=list(summary[0]))
         writer.writeheader()
