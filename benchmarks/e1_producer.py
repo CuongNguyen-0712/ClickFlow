@@ -8,6 +8,7 @@ from pathlib import Path
 
 from benchmarks.ingestion_common import (consume_snapshot, create_topic, isolated_topic,
     load_sample, finite_timeout, producer_config, publish, publish_application, utc_now, write_json)
+from benchmarks.ingestion_runs import record_run
 from src.common.config import ROOT, load
 
 
@@ -48,6 +49,10 @@ def run(args):
             summary.append({"case": label, "compression": compression, "acks": acks,
                 "idempotent": config["enable.idempotence"], **measured})
             print(json.dumps({"case": label, "status": "passed", **measured}), flush=True)
+            record_run("E1", {"compression": compression, "acks": acks}, events=measured["delivered"],
+                       throughput_eps=measured["records_per_second"],
+                       latency_p95_ms=measured.get("latency_p95_ms"), run_id=run_id,
+                       artifact=output / f"{label}.json", path=Path(args.output) / "ingestion_runs.csv")
     with (output / "summary.csv").open("w", encoding="utf-8", newline="") as target:
         writer = csv.DictWriter(target, fieldnames=list(summary[0]))
         writer.writeheader()
