@@ -10,6 +10,8 @@ from uuid import uuid4
 
 from src.common.config import ROOT, load
 
+# Không ghi vào data/raw: `make upload` đẩy data/raw/*.csv lên lake làm dữ liệu nguồn.
+REPORT_DIR = ROOT / 'data' / 'verify'
 REPORT_COLUMNS = ('event_date', 'rows_source', 'rows_bronze', 'rows_quarantine',
                   'duplicates_dropped', 'match')
 
@@ -204,7 +206,7 @@ def main():
     # Validate external evidence before starting Spark or reading the large source file.
     audit_inputs(manifest, day=args.day, source_path=source_path, bronze_path=bronze_path,
                  quarantine_path=quarantine_path, sample=args.sample)
-    output = args.report or ROOT / 'data' / 'raw' / f'processing-verify-{args.day}-{uuid4().hex}.json'
+    output = args.report or REPORT_DIR / f'processing-verify-{args.day}-{uuid4().hex}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     csv_path = output.with_suffix('.csv')
     if output == csv_path:
