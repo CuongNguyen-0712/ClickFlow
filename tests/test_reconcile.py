@@ -130,3 +130,9 @@ def test_duplicate_query_names_are_rejected(tmp_path):
     path.write_text('-- name: same\nSELECT 1;\n-- name: same\nSELECT 2;\n')
     with pytest.raises(ValueError):
         reconcile.load_queries(path)
+
+
+def test_default_report_is_not_uploaded_as_source_csv():
+    # `make upload` copies data/raw/*.csv to the lake as C1 input.
+    assert reconcile.REPORT_DIR.name == 'verify'
+    assert 'raw' not in reconcile.REPORT_DIR.parts[-2:]

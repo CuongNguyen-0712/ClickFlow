@@ -781,8 +781,16 @@ Kết quả đã chạy ngày 01/11/2026:
   Suite cuối **332 passed, 0 skipped**, log `data/raw/processing-queries-unit-final.log`;
   Compose validation và diff whitespace đạt. Đây là kiểm chứng local, chưa push/PR.
 
-`make verify` mặc định chưa truyền manifest; dùng CLI có `--audit-manifest`
-khi đã có evidence đo được. Hạn chế báo cáo lỗi: nếu ghi CSV thất bại sau khi
+`make verify` nhận manifest qua biến `AUDIT_MANIFEST` (đường dẫn trong repo,
+được đổi sang `/opt/app/...` trong container Spark):
+
+```powershell
+$env:DAY="2019-11-01"; $env:AUDIT_MANIFEST="data/verify/audit-2019-11-01.json"; python run.py verify
+```
+
+Không có manifest thì drop counts là "unknown", `match=false` và exit **2**
+(cố ý: không tự coi drop = 0). Báo cáo mặc định ghi vào `data/verify/`
+(không phải `data/raw/`, vì `make upload` đẩy `data/raw/*.csv` lên lake làm nguồn). Hạn chế báo cáo lỗi: nếu ghi CSV thất bại sau khi
 JSON đã serialize, error object có thể được nối thêm làm JSON không parse
 được; process vẫn lỗi, cần xem stderr/log. Các report và fixture đều được giữ.
 
