@@ -82,6 +82,28 @@ def parse_log_dirs(output, topic):
                for p in directory["partitions"] if p["partition"].rsplit("-", 1)[0] == topic)
 
 
+def wait_high_watermarks(bootstrap, topic, partitions, expected, timeout=60):
+    """Wait until the topic's high watermarks sum to the acknowledged count before the read-back snapshot.
+
+    With acks=1 the leader acknowledges before followers replicate, so right after flush() the high watermark
+    can still lag. consume_snapshot saves the high watermarks as end offsets; a lagging snapshot then sees
+    records beyond it and reports them as concurrent writes although nothing else wrote to the topic.
+    """
+    from confluent_kafka import Consumer, TopicPartition
+
+    consumer = Consumer({"bootstrap.servers": bootstrap, "group.id": f"hw-{topic}", "enable.auto.commit": False})
+    deadline = time.monotonic() + timeout
+    try:
+        while True:
+            total = sum(consumer.get_watermark_offsets(TopicPartition(topic, p), timeout=10)[1]
+                        for p in range(partitions))
+            if total >= expected or time.monotonic() >= deadline:
+                return total
+            time.sleep(0.2)
+    finally:
+        consumer.close()
+
+
 def log_bytes(topic, container="kafka-1"):
     command = ["docker", "compose", "exec", "-T", container, "/opt/kafka/bin/kafka-log-dirs.sh",
                "--bootstrap-server", f"{container}:9092", "--describe", "--topic-list", topic]
@@ -265,6 +287,7 @@ def run(args):
                         measured = engine(events, topic, config, timeout=args.timeout)
                     ids = measured.pop("acknowledged_ids")
                     result["producer"] = measured
+                    result["high_watermark_total"] = wait_high_watermarks(bootstrap, topic, PARTITIONS, len(ids))
                     result["reconciliation"] = consume_snapshot(bootstrap, topic, PARTITIONS, ids,
                                                                 timeout=args.timeout)
                     if not result["reconciliation"]["matched"]:

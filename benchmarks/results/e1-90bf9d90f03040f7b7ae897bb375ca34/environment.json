@@ -1,0 +1,123 @@
+{
+  "experiment": "E1",
+  "run_id": "90bf9d90f03040f7b7ae897bb375ca34",
+  "started_at": "2026-12-11T16:19:18.056Z",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 100000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264"
+  },
+  "records": 100000,
+  "repeats": 3,
+  "groups": [
+    "api",
+    "batch",
+    "compression_acks",
+    "linger"
+  ],
+  "engine": "client",
+  "partitions": 6,
+  "replication_factor": 3,
+  "pipeline_producer": {
+    "enable.idempotence": true,
+    "acks": "all",
+    "compression.type": "lz4",
+    "linger.ms": 20,
+    "batch.size": 262144
+  },
+  "matrix": [
+    [
+      "compression_acks",
+      "none-acks1",
+      {
+        "compression.type": "none",
+        "acks": "1"
+      }
+    ],
+    [
+      "compression_acks",
+      "none-acksall",
+      {
+        "compression.type": "none",
+        "acks": "all"
+      }
+    ],
+    [
+      "compression_acks",
+      "lz4-acks1",
+      {
+        "compression.type": "lz4",
+        "acks": "1"
+      }
+    ],
+    [
+      "compression_acks",
+      "lz4-acksall",
+      {
+        "compression.type": "lz4",
+        "acks": "all"
+      }
+    ],
+    [
+      "compression_acks",
+      "zstd-acks1",
+      {
+        "compression.type": "zstd",
+        "acks": "1"
+      }
+    ],
+    [
+      "compression_acks",
+      "zstd-acksall",
+      {
+        "compression.type": "zstd",
+        "acks": "all"
+      }
+    ],
+    [
+      "linger",
+      "lz4-acksall-linger0",
+      {
+        "linger.ms": 0
+      }
+    ],
+    [
+      "linger",
+      "lz4-acksall-linger5",
+      {
+        "linger.ms": 5
+      }
+    ],
+    [
+      "linger",
+      "lz4-acksall-linger100",
+      {
+        "linger.ms": 100
+      }
+    ],
+    [
+      "batch",
+      "lz4-acksall-batch16k",
+      {
+        "batch.size": 16384
+      }
+    ],
+    [
+      "batch",
+      "lz4-acksall-batch64k",
+      {
+        "batch.size": 65536
+      }
+    ],
+    [
+      "batch",
+      "lz4-acksall-batch1024k",
+      {
+        "batch.size": 1048576
+      }
+    ]
+  ]
+}
