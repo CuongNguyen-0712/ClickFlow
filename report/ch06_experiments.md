@@ -4,7 +4,7 @@
 
 ## 6.1. Phương pháp chung
 
-- **Dữ liệu:** mẫu thật 100.000 dòng (`data/sample/events_sample_100k.csv`, ngày 01/11/2019) cho E1–E5; mức Demo (01–07/11) cho E6 chất lượng; mức Full (cả tháng 11/2019) cho E6 nạp Full.
+- **Dữ liệu:** cohort hữu hạn lấy từ dữ liệu thật, khác nhau theo thí nghiệm. E1, E2, E3: 100.000 dòng ngày 01/11/2019 (`data/sample/events_sample_100k.csv`). E4a: 30.000 sự kiện ngày 01/11. E4b: 20.000 dòng, dịch qua hai ngày 01–02/11. E5: 100.000 dòng, 50.000/ngày cho 01–02/11. E6: mức Demo (01–07/11) cho chất lượng, mức Full (cả tháng 11/2019) cho nạp Full. Mỗi mục E ghi rõ cohort, không gộp cohort khác nhau.
 - **Lặp:** mỗi cấu hình ≥ 3 lần. Báo cáo trung bình kèm số lần (`n`); giữ cả outlier và lần chạy hỏng (thư mục `*-aborted-*`, `*-interrupted-*`) để minh bạch.
 - **Ghi kết quả:** mỗi lần chạy ghi một dòng vào `benchmarks/results/ingestion_runs.csv` (`python -m benchmarks.ingestion_runs record` hoặc `record_run()`), sau đó `summarize --plot` tạo `ingestion_runs_summary.csv` và hình `ingestion_runs_<exp>.png`.
 - **Kiểm chứng đúng:** mỗi thí nghiệm đối soát ID/số dòng (Kafka và Delta) trước khi tính tốc độ. Lần chạy đối soát lệch không được tính vào trung bình.
@@ -43,11 +43,4 @@ Kịch bản: nạp cả tháng 11/2019 theo từng tuần (tránh đầy đĩa;
 
 ## 6.10. Đối chiếu với thang điểm
 
-| Yêu cầu của đề | Bằng chứng trong báo cáo |
-|---|---|
-| Thu nhận luồng thời gian thực, chịu lỗi | E1, E4a, E4b; ch.4 |
-| Lưu trữ phân tầng, định dạng/phân vùng phù hợp | E5, ch.4 Storage |
-| Độ trễ và khả năng mở rộng có số liệu | E2, E3 |
-| Chất lượng dữ liệu kiểm chứng được | E6, `make verify` |
-| Khối lượng thật (Volume) | E6 nạp Full |
-| Lặp ≥ 3 lần, có file gốc | `ingestion_runs.csv`, `benchmarks/results/` |
+*Chờ điền theo thang điểm trong đề bài (mục đánh giá); chưa đối chiếu.* Mỗi dòng: yêu cầu của đề → mục/bảng/hình chứng minh trong báo cáo.

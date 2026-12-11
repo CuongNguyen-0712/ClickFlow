@@ -40,7 +40,7 @@ Số dòng chính xác của cả tháng lấy từ notebook EDA (chương 3). C
 
 - Pipeline chạy hoàn toàn bằng Docker Compose trên một máy (`make up`), các phiên bản được ghim (chương 5).
 - Contract C1–C5 cho từng ranh giới dữ liệu (chương 4, phụ lục).
-- Sáu thí nghiệm E1–E6, mỗi cấu hình chạy ≥ 3 lần, kết quả gốc trong `benchmarks/results/` (chương 6).
+- Sáu thí nghiệm E1–E6 với mục tiêu ≥ 3 lần mỗi cấu hình, kết quả gốc trong `benchmarks/results/` (chương 6; trạng thái từng thí nghiệm ở bảng 6.2).
 - Đối soát theo ngày bằng `make verify` và dashboard Grafana "Ingestion health" cho demo (chương 7).
 
 Chương 2 trình bày cơ sở lý thuyết, chương 3 dữ liệu, chương 4 thiết kế, chương 5 cài đặt, chương 6–7 thực nghiệm và demo, chương 8–9 thảo luận và kết luận.
