@@ -1,0 +1,84 @@
+{
+ "source_path": "s3a://lake/raw/csv/2019-Nov.csv",
+ "bronze_path": "s3a://lake/bronze/events",
+ "quarantine_path": "s3a://lake/quarantine/events",
+ "days": [
+  {
+   "event_date": "2019-11-01",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  },
+  {
+   "event_date": "2019-11-02",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  },
+  {
+   "event_date": "2019-11-03",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  },
+  {
+   "event_date": "2019-11-04",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  },
+  {
+   "event_date": "2019-11-05",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  },
+  {
+   "event_date": "2019-11-06",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  },
+  {
+   "event_date": "2019-11-07",
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "durable_duplicates_ignored": 0
+  }
+ ],
+ "quarantine_dates": [],
+ "evidence": {
+  "scope": "Demo load, clean replay (no fault injection), days replayed sequentially in event_time order",
+  "messages_sent": 11570698,
+  "totals": {
+   "bronze_inserted": 11570698,
+   "quarantine_inserted": 0,
+   "duplicates_ignored": 0,
+   "conflicting_event_ids": 0,
+   "duplicates_dropped": 0,
+   "late_records_dropped": 0,
+   "batches": 49
+  },
+  "per_driver_log": {
+   "benchmarks/results/demo-week-20261211/stream-driver.log": {
+    "bronze_inserted": 8004563,
+    "quarantine_inserted": 0,
+    "duplicates_ignored": 0,
+    "conflicting_event_ids": 0,
+    "duplicates_dropped": 0,
+    "late_records_dropped": 0,
+    "batches": 17
+   },
+   "benchmarks/results/demo-week-20261211/stream-driver-2-drain.log": {
+    "bronze_inserted": 3566135,
+    "quarantine_inserted": 0,
+    "duplicates_ignored": 0,
+    "conflicting_event_ids": 0,
+    "duplicates_dropped": 0,
+    "late_records_dropped": 0,
+    "batches": 32
+   }
+  },
+  "attribution": "all drop/ignore counters are 0 over the whole load, so 0 per day"
+ }
+}
