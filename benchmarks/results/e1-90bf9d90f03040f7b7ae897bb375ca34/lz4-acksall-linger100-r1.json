@@ -1,0 +1,70 @@
+{
+  "experiment": "E1",
+  "run_id": "90bf9d90f03040f7b7ae897bb375ca34",
+  "group": "linger",
+  "case": "lz4-acksall-linger100",
+  "repetition": 1,
+  "recorded_at": "2026-12-11T16:23:28.758Z",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 100000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264"
+  },
+  "topic": "clickflow.bench.e1.90bf9d90f03040f7b7ae897bb375ca34-lz4-acksall-linger100.p6.r1",
+  "config": {
+    "enable.idempotence": true,
+    "acks": "all",
+    "compression.type": "lz4",
+    "linger.ms": 100,
+    "batch.size": 262144,
+    "bootstrap.servers": "localhost:29092,localhost:29093,localhost:29094",
+    "message.timeout.ms": 60000,
+    "partitioner": "murmur2_random"
+  },
+  "status": "passed",
+  "producer": {
+    "engine": "confluent-kafka-client",
+    "delivered": 100000,
+    "producer_metadata_queries": 1,
+    "enqueue_unknown_topic_retries": 0,
+    "delivery_errors": 0,
+    "elapsed_seconds": 2.4445362000005844,
+    "records_per_second": 40907.5553882066,
+    "mib_per_second": 14.7606537793881,
+    "bytes": 37835718,
+    "latency_mean_ms": 276.13364536500046,
+    "latency_p95_ms": 962.7953999997771
+  },
+  "high_watermark_total": 100000,
+  "reconciliation": {
+    "expected": 100000,
+    "observed": 100000,
+    "missing": 0,
+    "duplicates": 0,
+    "unexpected": 0,
+    "matched": true,
+    "expected_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+    "observed_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+    "end_offsets": {
+      "0": 17726,
+      "1": 16326,
+      "2": 15852,
+      "3": 16130,
+      "4": 16614,
+      "5": 17352
+    },
+    "read_offsets": {
+      "0": 17726,
+      "1": 16326,
+      "2": 15852,
+      "3": 16130,
+      "4": 16614,
+      "5": 17352
+    }
+  },
+  "log_bytes_per_replica": 13494311.0,
+  "compression_ratio": 2.8038273313843143
+}
