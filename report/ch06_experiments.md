@@ -14,7 +14,8 @@
 
 | # | Câu hỏi (ch.1) | Người viết | Thư mục kết quả hợp lệ | Phần viết | Trạng thái |
 |---|---|---|---|---|---|
-| E1 Producer | Q1 | TV2 / TV1 | `benchmarks/results/e1-39664f6c4c03428a9308be6a8338b612/` | [ch06_ingestion_experiments.md § E1](ch06_ingestion_experiments.md) | Có số liệu, **1 lượt/cấu hình**: cần lặp đủ 3 lần |
+| E1 Producer | Q1 | TV1 (bản chính thức), TV2 (sơ bộ) | `benchmarks/results/e1-90bf9d90f03040f7b7ae897bb375ca34/` (13 cấu hình × 3 lần, 39/39 đối soát đủ ID); `e1-39664f…` là lượt sơ bộ 1 lần/cấu hình | `e1-90bf…/summary.md`, [ch06_ingestion_experiments.md § E1](ch06_ingestion_experiments.md) | Có số liệu |
+| Nạp mức Demo 01–07/11 | Q2, Q4 | TV1 | `benchmarks/results/demo-week-20261211/` (11.570.698 sự kiện, `verify` 7/7 khớp) | `demo-week-20261211/README.md` | Có số liệu |
 | E2 Partition/worker | Q2 | TV2 | `benchmarks/results/e2-d388f52197a44fce85c75bba01f92448/` (24/24 trial PASS) | [ch06_ingestion_experiments.md § E2](ch06_ingestion_experiments.md) | Có số liệu |
 | E3 Độ trễ / file nhỏ | Q3 | TV3 | `benchmarks/results/e3-3eb2dde82e154bf09283424977d28cf6/` (18 trial) | [ch04_storage.md](ch04_storage.md), `e3-…/ANALYSIS.md` | Có số liệu |
 | E4a Tắt broker | Q4 | TV2 | `benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/` | [ch06_ingestion_experiments.md § E4a](ch06_ingestion_experiments.md) | Có số liệu |

@@ -16,3 +16,4 @@ derby.log
 .vscode/
 data/manifests/
 data/verify/
+report/build/
