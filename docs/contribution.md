@@ -11,14 +11,14 @@ Lịch sử đóng góp chi tiết: commit/PR trên GitHub mang key `BIG-*`, xem
 
 ## Pull request theo thành viên
 
-Sinh từ `gh pr list --state all` ngày 11/12/2026, gán theo tác giả PR trên GitHub. Mỗi thành viên kiểm tra phần của mình, bổ sung việc không qua PR (review, EDA, video, thuyết trình) ở mục cuối.
+Sinh từ `gh pr list --state all` và đối chiếu ngày 12/12/2026, gán theo tác giả PR trên GitHub. Bảng dưới ghi nhận công việc có bằng chứng qua GitHub.
 
 ### TV1 Thơ Trần (`@Therchannn`)
 
 | PR | Nội dung | Trạng thái |
 |---|---|---|
 | [#13](https://github.com/CuongNguyen-0712/ClickFlow/pull/13) | Feat/simulator v1 | merged |
-| [#32](https://github.com/CuongNguyen-0712/ClickFlow/pull/32) | Demo load 01–07/11 (verify 7/7) + E1 chính thức 13 cấu hình × 3 lần | merged (vào `main`, đồng bộ sang `develop` ở #33) |
+| [#32](https://github.com/CuongNguyen-0712/ClickFlow/pull/32) | Demo load 01–07/11 (verify 7/7) + E1 chính thức 13 cấu hình × 3 lần | merged (vào `main`, đề xuất đồng bộ qua #33) |
 
 ### TV2 Tiến An (`@quynhtien1977`)
 
@@ -58,18 +58,12 @@ Sinh từ `gh pr list --state all` ngày 11/12/2026, gán theo tác giả PR tr�
 | PR | Nội dung | Trạng thái |
 |---|---|---|
 | [#1](https://github.com/CuongNguyen-0712/ClickFlow/pull/1) | BIG-44: finalize contract C2 (Collector API) for review | merged |
-| [#26](https://github.com/CuongNguyen-0712/ClickFlow/pull/26) | BIG-46: forward audit manifest through make verify | chờ review |
-| [#27](https://github.com/CuongNguyen-0712/ClickFlow/pull/27) | BIG-47: add Grafana "Ingestion health" dashboard | chờ review |
-| [#28](https://github.com/CuongNguyen-0712/ClickFlow/pull/28) | BIG-48: shared ingestion_runs table, mean per config and charts | chờ review |
-| [#29](https://github.com/CuongNguyen-0712/ClickFlow/pull/29) | BIG-51: runbook troubleshooting and architecture diagram | chờ review |
-| [#30](https://github.com/CuongNguyen-0712/ClickFlow/pull/30) | BIG-65, BIG-55: report conventions, chapter files and TV4 drafts | chờ review |
-
-## Việc ngoài PR (mỗi người tự điền)
-
-| Thành viên | Việc | Bằng chứng |
-|---|---|---|
-| TV1 | EDA `notebooks/01_eda.ipynb`, video demo (BIG-57) | |
-| TV2 | | |
-| TV3 | | |
-| TV4 | Điều phối Jira, review/merge PR, ghép báo cáo | |
-
+| [#26](https://github.com/CuongNguyen-0712/ClickFlow/pull/26) | BIG-46: forward audit manifest through make verify | merged |
+| [#27](https://github.com/CuongNguyen-0712/ClickFlow/pull/27) | BIG-47: add Grafana "Ingestion health" dashboard | merged |
+| [#28](https://github.com/CuongNguyen-0712/ClickFlow/pull/28) | BIG-48: shared ingestion_runs table, mean per config and charts | merged |
+| [#29](https://github.com/CuongNguyen-0712/ClickFlow/pull/29) | BIG-51: runbook troubleshooting and architecture diagram | merged |
+| [#30](https://github.com/CuongNguyen-0712/ClickFlow/pull/30) | BIG-65, BIG-55: report conventions, chapter files and TV4 drafts | merged |
+| [#31](https://github.com/CuongNguyen-0712/ClickFlow/pull/31) | BIG-59 · Bảng đóng góp và khai báo AI | merged |
+| [#33](https://github.com/CuongNguyen-0712/ClickFlow/pull/33) | Đồng bộ kết quả Demo từ main | PR |
+| [#34](https://github.com/CuongNguyen-0712/ClickFlow/pull/34) | BIG-49 · Kiểm chứng E6 | PR |
+| [#35](https://github.com/CuongNguyen-0712/ClickFlow/pull/35) | BIG-55, BIG-56 · Thực nghiệm và thảo luận | PR |

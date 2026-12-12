@@ -1,12 +1,11 @@
 # Chương 5. Cài đặt
 
-> Người viết: TV4 Nguyễn Quốc Cường · Jira [BIG-55](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-55) · Nguồn: `docker-compose.yml`, `docker/*/Dockerfile`, `Makefile`, `run.py`, `README.md`, `docs/runbook.md`.
 
 ## 5.1. Môi trường triển khai
 
 Toàn bộ hệ thống chạy bằng **Docker Compose trên một máy**. Đây là hạn chế đã biết: ba broker Kafka và hai worker Spark chia chung CPU, RAM và đĩa (thảo luận ở chương 8). Yêu cầu tối thiểu: RAM ≥ 16 GB, đĩa trống ≥ 40 GB, Docker Compose v2, Python 3.11+ trên host để chạy simulator và `run.py`.
 
-Hình 5.1: `docs/architecture.png`, sơ đồ thành phần và luồng dữ liệu (vẽ lại bằng `python docs/render_architecture.py`).
+![Hình 5.1. Kiến trúc triển khai và các đường truyền sự kiện](../docs/architecture.png)
 
 ## 5.2. Thành phần và phiên bản ghim
 
@@ -46,7 +45,7 @@ Mọi lệnh gọi qua `run.py` nên chạy được cả trên Windows không c
 | Lake | `init-lake`, `maintenance` | tạo bảng Delta C4/C5; OPTIMIZE ZORDER + VACUUM |
 | Luồng | `topics`, `replay`, `stream`, `stream-drain`, `sink` | tạo topic; phát lại ngày `DAY` với `SPEED`; Spark → bronze; Connect S3 Sink |
 | Kiểm chứng | `verify`, `verify-sample`, `test`, `test-*` | đối soát theo ngày (exit 2 nếu lệch); unit/integration test |
-| Thí nghiệm | `bench`, `bench-e3`, `bench-e4b`, `bench-e5` | chạy E1–E5, ghi `benchmarks/results/ingestion_runs.csv`, tính trung bình và vẽ hình |
+| Thí nghiệm | `bench`, `bench-e3`, `bench-e4b`, `bench-e5` | chạy E1–E5, tổng hợp vào `benchmarks/results/consolidated/ingestion_runs.csv`, tính trung bình và vẽ hình |
 
 ## 5.5. Trình tự chạy
 
@@ -57,7 +56,9 @@ python run.py init-lake; python run.py topics; python run.py sink
 python run.py download; python run.py upload
 $env:DAY="2019-11-01"; $env:SPEED="100"; python run.py replay   # terminal 1
 python run.py stream                                              # terminal 2
-python run.py verify          # bảng đối soát ngày DAY
+# Khi dữ liệu đã ghi đủ, dùng manifest đo từ log của chính lượt này
+$env:AUDIT_MANIFEST="data/verify/audit.json"
+python run.py verify
 ```
 
 Chi tiết từng bước, kết quả kiểm chứng và xử lý lỗi: `README.md` (Chạy nhanh) và `docs/runbook.md`.
@@ -68,4 +69,4 @@ Prometheus scrape mỗi 5 s các endpoint `/metrics`: kafka-exporter (offset, la
 
 Dashboard Grafana **"Ingestion health"** (`src/monitoring/grafana/ingestion_health.json`, tự load khi `make up`, http://localhost:3000) gồm: sự kiện/s vào Kafka và vào bronze/quarantine; consumer lag theo partition; độ trễ ACK p50/p95; bản ghi quarantine theo luật; số broker đang sống; trạng thái scrape; thời gian micro-batch Spark. Ngoài ra: Kafka UI (8080), Spark UI (8090), MinIO Console (9003).
 
-Hình 5.2 (chờ chụp khi chạy demo): `report/figures/ch05_grafana_ingestion_health.png`.
+Hình 7.1 ghi nhận hoạt động của dashboard trong lượt phát trực tiếp. Panel độ trễ HTTP chỉ có dữ liệu khi gửi qua Collector. Lag theo consumer group phản ánh các nhóm có commit offset, còn Spark lưu tiến độ trong checkpoint.

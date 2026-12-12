@@ -1,0 +1,18 @@
+{
+  "lake/e6-20261212/bronze/events": [
+    "lake/e6-20261212/bronze/events/_clickflow_stream_identity.json",
+    "lake/e6-20261212/bronze/events/_delta_log",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-01",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-02",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-03",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-04",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-05",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-06",
+    "lake/e6-20261212/bronze/events/event_date=2019-11-07"
+  ],
+  "lake/e6-20261212/quarantine/events": [
+    "lake/e6-20261212/quarantine/events/_clickflow_stream_identity.json",
+    "lake/e6-20261212/quarantine/events/_delta_log",
+    "lake/e6-20261212/quarantine/events/ingest_date=2026-12-12"
+  ]
+}

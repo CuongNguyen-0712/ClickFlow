@@ -1,12 +1,6 @@
-# Chương 4 — Thiết kế tầng Storage (phần TV3)
+## 4.7. Thiết kế lưu trữ và kiểm soát chất lượng
 
-*Mục4.3 dành cho Storage khi ghép chương kiến trúc chung với TV2. Phạm vi
-mô tả là code/config và minh chứng có tại ngày 02/11/2026; C4/C5 phiên bản 1.0.0
-đang `review_ready`, phiếu duyệt nhóm vẫn `pending`.*
-
-## 4.3. Thiết kế lưu trữ và kiểm soát chất lượng
-
-### 4.3.1. Kiến trúc và các vùng dữ liệu
+### 4.7.1. Kiến trúc và các vùng dữ liệu
 
 Storage dùng MinIO bucket `lake`, Spark master và hai worker. Kafka topic
 `ecom.events.raw` cung cấp message C3 cho một query Structured Streaming.
@@ -36,7 +30,7 @@ riêng dưới `_checkpoints/e3/`, `_checkpoints/e4b/`, `_checkpoints/e5/` và t
 thử khi cần; kết quả trên chúng không được trình bày như số dòng production.
 Spark đọc trực tiếp Kafka, không cần đợi Connect ghi JSON gzip rồi mới nạp bronze.
 
-### 4.3.2. Contract và biểu diễn kiểu dữ liệu
+### 4.7.2. Contract và biểu diễn kiểu dữ liệu
 
 C1 có chín cột: `event_time`, `event_type`, `product_id`, `category_id`,
 `category_code`, `brand`, `price`, `user_id`, `user_session`. C3 bổ sung
@@ -61,7 +55,7 @@ và ID suy ra từ chín trường C1. Các ngoại lệ này không được tr
 chính. `ingested_at` do `current_timestamp()` trong query tạo ở đầu micro-batch;
 dòng đã commit đầu tiên được giữ nguyên khi MERGE gặp lại ID.
 
-### 4.3.3. Luật1–4 và định tuyến lỗi
+### 4.7.3. Luật 1–4 và định tuyến lỗi
 
 `quality_rules.py` kiểm tra chuỗi trước Spark coercion, rồi mới tạo JSON chuẩn
 hóa để parse theo schema. ID kiểu số thực hoặc boolean không được tự ép thành
@@ -85,7 +79,7 @@ serialize lại object để thay `payload`. Tombstone có thể có payload nul
 `ingest_date` lấy từ thời điểm nhận lỗi vì `event_time` có thể không sử dụng
 được. Nhánh lỗi không đi qua watermark/dedup của nhánh hợp lệ.
 
-### 4.3.4. Luật5: state và uniqueness bền
+### 4.7.4. Luật 5: state và uniqueness bền
 
 Nhánh hợp lệ thực hiện:
 
@@ -106,7 +100,7 @@ metadata không tham gia so sánh xung đột. Duplicate đã bị state loại 
 còn tới sink để kiểm tra xung đột nội dung. C5 MERGE theo cặp partition/offset
 trong **một topic đã bind**: hai offset khác nhau là hai message khác nhau.
 
-### 4.3.5. Micro-batch, checkpoint và phục hồi
+### 4.7.5. Micro-batch, checkpoint và phục hồi
 
 Cấu hình hiện tại: trigger10 giây, `maxOffsetsPerTrigger=500000`, watermark1 giờ,
 `startingOffsets=earliest` cho lần đầu, `failOnDataLoss=true`. Một driver ghi
@@ -127,7 +121,7 @@ routing và shuffle partitions. Writer từ chối checkpoint cũ không có bin
 hoặc layout không tương thích. Thay state plan cần kế hoạch migration hoặc
 checkpoint/đích phù hợp, không xóa checkpoint để ép bỏ qua kiểm tra.
 
-### 4.3.6. Partition và giao diện truy vấn
+### 4.7.6. Partition và giao diện truy vấn
 
 C4 chia theo `to_date(event_time)` UTC vì truy vấn Processing thường theo
 ngày sự kiện. C5 chia theo `to_date(ingested_at)` UTC để truy xuất lỗi theo
@@ -147,7 +141,7 @@ active; tổng kích thước các file được chọn không phải bytes IO t
 [SP3](references_storage.md#sp3) Không chia partition theo user/product vì sẽ
 tạo nhiều nhóm nhỏ; hai cột này được dùng cho ZORDER thay vì partition key.
 
-### 4.3.7. Bảo trì, metrics và đối soát
+### 4.7.7. Bảo trì, metrics và đối soát
 
 `maintenance.py` chỉ OPTIMIZE partition trước mốc đóng `closed_before`,
 ZORDER `(user_id, product_id)`, target128 MiB; log file/bytes trước và sau.
@@ -170,72 +164,3 @@ mapping Kafka offset→ngày nguồn từ bằng chứng, kể cả khi chuỗi 
 thiếu audit hoặc còn dòng không gán được ngày thì `match=false`, không giả
 định mọi counter bằng 0. Kết quả xuất sáu trường:
 `event_date,rows_source,rows_bronze,rows_quarantine,duplicates_dropped,match`.
-
-### 4.3.8. Minh chứng E3, E4b và E5
-
-**E3 — trigger và file nhỏ.** Mỗi trial dùng 100.000 dòng thật, ba trial/cấu hình,
-18 trial tổng 1,8 triệu dòng đo. Bảng 4.1 lấy trực tiếp từ
-[summary.csv](../benchmarks/results/e3-3eb2dde82e154bf09283424977d28cf6/summary.csv).
-
-| Trigger(s) | Target replay | p95(s), mean±SD | File nhỏ, mean±SD | Pace miss/3 |
-|---:|---:|---:|---:|---:|
-| 5 | 100x | 6,911±3,478 | 7,00±1,00 | 0 |
-| 10 | 100x | 56,138±50,855 | 3,00±1,00 | 2 |
-| 30 | 100x | 28,315±0,081 | 2,00±0,00 | 0 |
-| 5 | 1000x | 5,758±1,880 | 1,67±0,58 | 0 |
-| 10 | 1000x | 7,586±2,565 | 1,33±0,58 | 0 |
-| 30 | 1000x | 14,794±10,000 | 1,00±0,00 | 0 |
-
-E3 đo hiệu `ingested_at-produced_at` đến đầu micro-batch, **chưa gồm Delta
-commit**. Bảng là mean của percentile từng trial và sample SD, không phải
-percentile gộp/CI. Tại target 100x, hai cell đạt pace đầy đủ cho thấy trigger 5 s
-có nhiều file hơn và p95 thấp hơn 30 s. Cell 10 s/100x có hai pacing miss, nên không
-dùng để suy tác động riêng của trigger tại actual 100x. Cohort 1000x chỉ phát
-khoảng 3,452 giây; pha đầu vào ảnh hưởng mạnh. Cả 48 file sau warmup đều <16 MiB.
-[Phân tích E3](../benchmarks/results/e3-3eb2dde82e154bf09283424977d28cf6/ANALYSIS.md).
-
-**E4b — lỗi driver.** Khi Delta có 6.000 dòng nhưng checkpoint mới xác nhận
-1.000, controller gửi SIGKILL tới đúng driver đang nhận dữ liệu; producer vẫn
-chạy và đã ACK 7.123 message. Recovery giữ query ID/checkpoint binding, tạo run ID
-mới. Batch có 5.000 dòng đã ghi được replay với 0 insert, 5.000 lượt MERGE bỏ qua.
-
-| Event-date nguồn thử | Source | Bronze | Quarantine | match |
-|---|---:|---:|---:|---|
-| 2019-11-01 | 10027 | 10027 | 0 | true |
-| 2019-11-02 | 9973 | 9973 | 0 | true |
-
-Đối soát và so sánh giá trị xác nhận 20.000 ID duy nhất, 0 mất/thừa/sai trường;
-cả 15 trường của 6.000 dòng trước kill giữ nguyên. E4b dùng 20.000 dòng từ mẫu 100.000 dòng với
-timestamp **đã dịch qua hai ngày**, toàn bộ là dữ liệu hợp lệ. Nó không kiểm
-chứng lỗi broker, C5 hỗn hợp hay transaction chung nhiều bảng. Counter 5.000
-lượt replay không được trừ thêm vào 20.000 thông điệp nguồn.
-[Nguồn E4b](references_storage.md#e4b).
-
-**E5 — định dạng và layout.** Cohort khác E4b: 100.000 dòng timestamp gốc, 50.000 dòng/ngày
-01–02/11/2019. Tám cấu hình dùng cùng chín cột C1+event_date; ba truy vấn có
-ba lần/cell, tổng 72 trial, mọi kết quả và multiset đều khớp.
-
-| Cấu hình | Active MiB | Active files | Q1/Q2/Q3 median(ms) |
-|---|---:|---:|---|
-| CSV flat | 13,706 | 8 | 249,8 / 249,2 / 311,3 |
-| CSV partitioned | 12,657 | 16 | 239,3 / 162,5 / 211,6 |
-| JSON gzip flat | 3,610 | 8 | 290,6 / 279,2 / 297,8 |
-| JSON gzip partitioned | 3,539 | 16 | 306,1 / 150,3 / 217,5 |
-| Delta flat trước | 3,869 | 8 | 994,4 / 1044,0 / 1021,9 |
-| Delta flat sau | 2,349 | 1 | 385,3 / 314,9 / 407,7 |
-| Delta partitioned trước | 3,937 | 16 | 1067,6 / 1117,8 / 860,5 |
-| Delta partitioned sau | 2,354 | 2 | 403,2 / 312,8 / 341,8 |
-
-Q1: daily event types/users; Q2: top product activity/revenue; Q3: user/product
-lookup. Nguồn [comparison.csv](../benchmarks/results/e5-e385de717a4a4bfd8994c96ad3906ce6/comparison.csv),
-MiB=2^20bytes. Delta partitioned giảm 16→2 file; 36/36 trial partitioned chứng minh
-pruning (8/16 file trước, 1/2 file sau). OPTIMIZE và ZORDER được áp dụng đồng thời.
-Physical footprint Delta flat/partitioned vẫn 6,231/6,316 MiB do giữ lịch sử;
-hai version cùng bảng chia sẻ physical directory, không cộng trùng chúng.
-
-CSV/JSON nhanh hơn Delta trong cohort nhỏ này. Wall time gồm reader/view,
-planning, execute và collect; JVM/OS/MinIO cache warm, không cache kết quả Spark.
-Không suy rộng thành ưu thế định dạng trên toàn tháng hoặc multi-host. Các
-benchmark giải thích đánh đổi của thiết kế; không tự thay trigger mặc định 10 s
-hay chứng minh một cấu hình tối ưu toàn cục. Bảng/biểu đồ chi tiết dành chương 6–7
-nằm ở [bản publication E5](../benchmarks/results/e5-e385de717a4a4bfd8994c96ad3906ce6/publication/README.md).

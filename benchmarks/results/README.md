@@ -30,4 +30,11 @@ python -m benchmarks.ingestion_runs record --experiment E5 --config layout=zorde
   --events 100000 --throughput 5400 --p95-ms 820 --artifact "$result_dir"
 ```
 
-E1 đã ghi tự động (1 dòng/case). E2–E5 hiện ghi artifact riêng; TV phụ trách thêm một lệnh `record` ở cuối script.
+E1 ghi trực tiếp vào bảng hiện hành. Để tổng hợp lại các kết quả đã lưu của E1–E5, chạy:
+
+```bash
+python -m benchmarks.collect_runs
+python -m benchmarks.ingestion_runs --runs benchmarks/results/consolidated/ingestion_runs.csv summarize --plot
+```
+
+Lệnh đầu dựng lại bảng riêng từ artifact gốc, giữ nguyên bảng ghi trực tiếp và loại các lượt aborted/interrupted. Cặp artifact và run_id nhận diện từng lần đo. E1 đo ACK, E2 và E4a đo thông lượng truy vấn hữu hạn, E3 đo đến đầu micro-batch, E4b kiểm đếm sau phục hồi, E5 lưu thời gian truy vấn ở query_ms. Cột thời gian ghi để trống nếu nguồn chỉ lưu định danh. Các trường không đo để trống, kể cả max_lag khi chỉ biết lag cuối. E4a/E4b có một ca thực nghiệm mỗi loại nên được cảnh báo dưới ba lần lặp.

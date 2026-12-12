@@ -1,75 +1,123 @@
-"""Ghép các chương theo report/outline.md thành report/ClickFlow_report.pdf (BIG-59).
-
-    uv run --with markdown python report/build_pdf.py [--browser "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"]
-
-Markdown -> một file HTML (ảnh và liên kết tương đối tính từ report/), rồi in PDF bằng Edge/Chrome headless.
-"""
+"""Build the A4 report with uv run --with markdown --with pymupdf python report/build_pdf.py."""
 import argparse
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import markdown
+import pymupdf
 
 REPORT = Path(__file__).resolve().parent
-ROOT = REPORT.parent
-# Thứ tự ghép theo outline.md; phụ lục cuối.
-PARTS = ['ch01_introduction.md', 'ch02_kafka.md', 'ch02_data_lake_delta.md', 'ch03_data.md',
-         'ch04_ingestion.md', 'ch04_storage.md', 'ch05_setup.md', 'ch06_experiments.md',
-         'ch06_ingestion_experiments.md', 'ch07_demo.md', 'ch08_discussion.md', 'ch09_conclusion.md',
-         'appendix_kafka_contracts.md', 'references_storage.md', '../docs/contribution.md', '../docs/ai_usage.md']
+PARTS = [
+    'ch01_introduction.md', 'ch02_kafka.md', 'ch02_data_lake_delta.md',
+    'ch03_data.md', 'ch04_ingestion.md', 'ch04_storage.md', 'ch05_setup.md',
+    'ch06_experiments.md', 'ch07_demo.md', 'ch08_discussion.md', 'ch09_conclusion.md',
+    'appendix_kafka_contracts.md', 'references_storage.md', '../docs/contribution.md',
+    '../docs/ai_usage.md',
+]
 BROWSERS = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
             'C:/Program Files/Google/Chrome/Application/chrome.exe', 'google-chrome', 'chromium', 'msedge']
 CSS = """
-@page { size: A4; margin: 18mm 16mm; }
-body { font-family: 'Segoe UI', 'Noto Sans', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
-h1 { page-break-before: always; font-size: 18pt; border-bottom: 2px solid #333; padding-bottom: 4px; }
-h1.cover { page-break-before: avoid; font-size: 26pt; border: none; margin-top: 35%; }
-h2 { font-size: 13.5pt; margin-top: 1.2em; } h3 { font-size: 11.5pt; }
-table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 0.6em 0; page-break-inside: auto; }
-th, td { border: 1px solid #999; padding: 3px 5px; vertical-align: top; word-break: break-word; }
-th { background: #eee; } tr { page-break-inside: avoid; }
-code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f3f3f3; padding: 0 2px; word-break: break-all; }
-pre { background: #f3f3f3; padding: 6px; font-size: 8pt; white-space: pre-wrap; page-break-inside: avoid; }
-img { max-width: 100%; page-break-inside: avoid; } blockquote { color: #444; border-left: 3px solid #bbb; margin-left: 0; padding-left: 8px; }
-.draft { color: #a00; font-weight: bold; }
+@page {size:A4; margin:15mm 16mm 17mm;
+ @bottom-left {content:"CLICKFLOW     /     BIG DATA                                      2026";font:8pt Arial;color:#436277}
+ @bottom-right {content:counter(page);font:bold 9pt Arial;color:#125969}}
+@page:first {@bottom-left{content:none}@bottom-right{content:none}}
+body {margin:0; font:10.5pt/1.36 'Segoe UI',Arial,sans-serif;color:#172d3b}
+h1 {break-before:page; font-size:20pt; color:#10394b;border-bottom:2pt solid #117378;padding-bottom:9pt;margin:0 0 15pt}
+h2 {font-size:13pt;color:#096265;margin:11pt 0 5pt}
+h3 {font-size:12pt;margin:12pt 0 4pt}
+h1,h2,h3,thead{break-after:avoid}
+p,ul,ol {margin:5pt 0;orphans:2;widows:2}
+li{margin-bottom:4pt}
+ul,ol{padding-left:19pt}
+table {border-collapse:collapse;width:100%;font-size:8.8pt;margin:9pt 0;line-height:1.34}
+th,td {padding:3pt 4pt;vertical-align:top;overflow-wrap:anywhere;border-bottom:.5pt solid #bbd1d2}
+th:first-child{min-width:30pt}th{background:#125969;color:white;text-align:left}
+tr:nth-child(even){background:#eff6f6}
+tr,figure,pre{break-inside:avoid}
+code {font:9pt Consolas,monospace;overflow-wrap:anywhere;color:#204963}
+pre {background:#eef4f6;padding:8pt;white-space:pre-wrap}
+a{color:#08626a;text-decoration:none;overflow-wrap:anywhere}
+figure {margin:12pt 0;text-align:center}
+img{max-width:100%;max-height:80mm}
+figcaption{font-size:9pt;color:#36596b;font-style:italic}
+h1[id^=chuong-4],h1[id^=chuong-5],h1[id^=chuong-6],h1[id^=chuong-2],h1[id^=chuong-3],h1[id^=chuong-8],h1[id^=chuong-9],h1[id^=khai-bao],h1[id^=tai-lieu]{break-before:auto;margin-top:18pt;break-after:avoid}
+header{border-top:6pt solid #0c666a;padding-top:18pt}
+header strong{letter-spacing:2pt;color:#08626a}
+header h1{break-before:avoid;font-size:50pt;border:0;margin:36mm 0 0;padding:0}
+header h2{font-size:21pt;line-height:1.35;max-width:145mm;margin:0 0 28mm}
+header p{font-size:12pt}
+header footer{margin-top:23mm;border-top:1pt solid #abc4c7;padding-top:10pt}
+nav a{display:flex;justify-content:space-between;padding:5pt 0;border-bottom:1px solid #d4e4e6}
+*{-webkit-print-color-adjust:exact}
+"""
+COVER = """
+<header><strong>ĐỒ ÁN BIG DATA &nbsp; / &nbsp; THÁNG 12 NĂM 2026</strong>
+<h1>ClickFlow</h1>
+<h2>Thu nhận và lưu trữ luồng sự kiện thương mại điện tử</h2>
+<p>Thơ Trần &nbsp; · &nbsp; Nguồn dữ liệu và mô phỏng</p>
+<p>Tiến An &nbsp; · &nbsp; Kafka và tiếp nhận sự kiện</p>
+<p>Thanh Trúc &nbsp; · &nbsp; Spark và Delta Lake</p>
+<p>Nguyễn Quốc Cường &nbsp; · &nbsp; Hạ tầng và kiểm chứng</p>
+<footer>Hệ thống xử lý luồng trên Kafka, Spark Structured Streaming và MinIO<br>
+Dữ liệu hành vi tháng 11/2019 &nbsp; · &nbsp; Báo cáo ngày 12/12/2026</footer></header>
+<h1>Tóm tắt</h1>
+<p>ClickFlow tiếp nhận sự kiện qua Kafka, kiểm tra chúng bằng Spark và lưu các bản ghi hợp lệ vào Delta Lake. Nhóm đã khảo sát 67.501.979 dòng nguồn và đối soát trọn tuần đầu với 11.570.698 sự kiện. Sau khi Docker khởi động lại, Spark tiếp tục từ checkpoint và số dòng Bronze khớp nguồn cả bảy ngày.</p>
+<p>Khi chèn lỗi, cả 11.654 bản hỏng đều vào đúng nhóm cách ly và mỗi ID trong 11.543 trường hợp trùng chỉ còn một bản trong Bronze. Bộ đếm Spark cao hơn 405 lượt ở ba ngày cuối. Kết quả này cho thấy cần đối chiếu trực tiếp trên dữ liệu đã ghi trước khi kết luận từ số liệu giám sát.</p>
+<h2>Mục lục</h2>
 """
 
 
-def chapter_html(path):
-    text = path.read_text(encoding='utf-8')
-    # Mermaid/ASCII giữ nguyên trong <pre>; markdown 'tables' + 'fenced_code' đủ cho các chương hiện có.
-    return markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists'])
+def render_part(part):
+    text = (REPORT / part).read_text(encoding="utf8")
+    html = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
+    html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" /></p>',
+                  r'<figure><img src="\2"><figcaption>\1</figcaption></figure>', html)
+    return re.sub(r'href="(?!https?://|#)([^"]+)"',
+                  lambda m: 'href="https://github.com/CuongNguyen-0712/ClickFlow/blob/codex/bigdata-final-report/'
+                  + (REPORT / m[1]).resolve().relative_to(REPORT.parent).as_posix() + '"', html)
 
 
-def build(out, browser, draft_note):
-    body = [f'<h1 class="cover">ClickFlow — Báo cáo đồ án Big Data</h1>'
-            f'<p>Sources → Ingestion → Storage · Nhóm 4 thành viên (TV1–TV4)</p>'
-            + (f'<p class="draft">{draft_note}</p>' if draft_note else '')]
-    for part in PARTS:
-        body.append(chapter_html((REPORT / part).resolve()))
-    html = (f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><base href="{REPORT.as_uri()}/">'
-            f'<style>{CSS}</style><title>ClickFlow report</title></head><body>{"".join(body)}</body></html>')
-    html_path = REPORT / 'build' / 'report.html'
-    html_path.parent.mkdir(exist_ok=True)
-    html_path.write_text(html, encoding='utf-8')
+def build(out, browser):
     exe = browser or next((b for b in BROWSERS if Path(b).exists() or shutil.which(b)), None)
     if not exe:
-        raise SystemExit('Không tìm thấy Edge/Chrome để in PDF; mở report/build/report.html và in bằng tay')
-    subprocess.run([exe, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
-                    f'--print-to-pdf={out}', html_path.as_uri()], check=True, timeout=180)
-    return html_path
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=REPORT / 'ClickFlow_report.pdf')
-    parser.add_argument('--browser')
-    parser.add_argument('--draft-note', default='', help='dòng cảnh báo bản nháp trên trang bìa')
-    args = parser.parse_args()
-    print(build(args.out.resolve(), args.browser, args.draft_note), '->', args.out)
+        raise SystemExit('Cần cài Edge hoặc Chrome để in PDF')
+    body = ''.join(render_part(part) for part in PARTS)
+    body = body.replace('src="', f'src="{REPORT.as_uri()}/')
+    headings = re.findall(r'<h1 id="([^"]+)">([^<]+)</h1>', body)
+    folder = REPORT / 'build'
+    folder.mkdir(exist_ok=True)
+    source = folder / 'report.html'
+    pages = [''] * len(headings)
+    with tempfile.TemporaryDirectory() as profile:
+        for attempt in range(2):
+            links = ''.join(f'<a href="#{anchor}">{title}<b>{number}</b></a>'
+                            for (anchor, title), number in zip(headings, pages))
+            source.write_text(f'<!DOCTYPE html><html lang="vi"><meta charset="utf-8">'
+                              f'<title>ClickFlow</title>'
+                              f'<style>{CSS}</style><body>{COVER}<nav>{links}</nav>{body}</body></html>',
+                              encoding='utf8')
+            pdf = folder / f'print-{attempt}.pdf'
+            subprocess.run([exe, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+                            f'--user-data-dir={profile}', f'--print-to-pdf={pdf}', source.as_uri()],
+                           check=True, timeout=150)
+            with pymupdf.open(pdf) as doc:
+                titles = [title for _, title in headings]
+                starts = [' '.join(page.get_text().split()) for page in doc]
+                pages = [next(i for i, text in enumerate(starts, 1) if title[:22] in text and i > 2)
+                         for title in titles]
+                if attempt:
+                    doc.set_toc([[1, title, page] for title, page in zip(titles, pages)])
+                    doc.save(out, garbage=4, deflate=True)
+                    print(out, len(doc), pages)
+    return source
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=REPORT / 'ClickFlow_report.pdf')
+    parser.add_argument('--browser')
+    args = parser.parse_args()
+    build(args.out.resolve(), args.browser)

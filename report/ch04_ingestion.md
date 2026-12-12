@@ -1,22 +1,8 @@
-# Chương 4 — Thiết kế tầng ingestion
-
-Phần TV2, [BIG-53](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-53). Phần này đi cùng [cơ sở Kafka](ch02_kafka.md), `contracts/` và phần thiết kế Storage của TV3.
+# Chương 4. Thiết kế hệ thống
 
 ## 4.1. Ranh giới và luồng dữ liệu
 
-```mermaid
-flowchart LR
-  CSV[CSV theo C1] --> SIM[Simulator: ID ổn định, thời gian UTC]
-  SIM --> PROD[EventProducer: confluent-kafka]
-  SIM --> API[Collector: POST /events theo C2]
-  PROD --> KAFKA[ecom.events.raw: JSON C3]
-  API --> KAFKA
-  KAFKA --> CONNECT[Kafka Connect S3 Sink]
-  CONNECT --> RAW[MinIO raw/ecom.events.raw/]
-  KAFKA --> SPARK[Spark: kiểm tra chất lượng và khử trùng]
-  SPARK --> BRONZE[Delta bronze/events: C4]
-  SPARK --> QUARANTINE[Delta quarantine/events: C5]
-```
+Hệ thống nhận sự kiện qua producer trực tiếp hoặc Collector HTTP. Từ cùng topic, Spark và Kafka Connect đọc độc lập. Hình 5.1 trình bày kiến trúc triển khai.
 
 Nguồn CSV gốc nằm ở `lake/raw/csv/`. Connector chỉ ghi nhánh `raw/ecom.events.raw/`, vì vậy đăng ký sink không ghi đè file CSV đầu vào. Spark đọc Kafka trực tiếp; raw JSON là nhánh lưu song song, không phải bước bắt buộc nằm giữa Kafka và bronze.
 

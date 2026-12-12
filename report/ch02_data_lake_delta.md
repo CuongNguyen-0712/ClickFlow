@@ -1,9 +1,4 @@
-# Chương 2 — Data Lake, Delta Lake và Spark Structured Streaming
-
-*Phần TV3. Các mục 2.2–2.4 được soạn để ghép sau phần Kafka của TV2; nội dung
-thiết kế cụ thể được trình bày tại [mục 4.3](ch04_storage.md).*
-
-## 2.2. Data Lake và tổ chức dữ liệu theo vùng
+## 2.6. Data Lake và tổ chức dữ liệu theo vùng
 
 Data Lake là kho tập trung có thể giữ dữ liệu ở nhiều dạng, bao gồm bản gốc
 chưa chuẩn hóa. Cách tiếp cận này cho phép đọc lại nguồn khi quy tắc xử lý hoặc
@@ -27,9 +22,9 @@ bronze trong dự án có kiểm tra chất lượng, không mặc định mọi
 đều dùng cùng ý nghĩa cho tên vùng này. Schema-on-read phù hợp với việc giữ
 raw, còn bronze cần schema và invariant được xác định trước khi ghi.
 
-## 2.3. Delta Lake
+## 2.7. Delta Lake
 
-### 2.3.1. Bảng dữ liệu và giao dịch ACID
+### 2.7.1. Bảng dữ liệu và giao dịch ACID
 
 Delta bổ sung transaction log cho các file dữ liệu của bảng. Reader sử dụng
 một snapshot đã commit; writer kiểm tra xung đột trước khi công bố version mới.
@@ -47,7 +42,7 @@ Phạm vi áp dụng trong ClickFlow là **từng bảng**. Hai lần MERGE vào
 và quarantine không tạo thành một transaction chung. Hệ thống cần thêm cơ chế
 ghi lặp an toàn để hội tụ sau lỗi giữa các bước; chương 4 trình bày cơ chế này.
 
-### 2.3.2. Schema enforcement và data contract
+### 2.7.2. Schema enforcement và data contract
 
 Schema enforcement kiểm tra schema đầu ghi tương thích với bảng; schema
 evolution là thay đổi schema có chủ đích. Hai khái niệm này cần phân biệt với
@@ -59,7 +54,7 @@ thuộc tập cho phép là trách nhiệm của `quality_rules.py`; khai báo `
 trong YAML cũng không tự tạo ràng buộc UNIQUE của Delta. Vì vậy, bảo đảm dữ liệu
 phải được mô tả bằng cả contract lẫn cơ chế writer, không chỉ bằng tên định dạng.
 
-### 2.3.3. Time travel và retention
+### 2.7.3. Time travel và retention
 
 Time travel cho phép truy vấn version cũ, thuận tiện để tái lập kết quả và
 kiểm tra trước/sau thay đổi. Khả năng đọc lịch sử cần giữ cả transaction log
@@ -71,7 +66,7 @@ cũ đã được đọc lại và so sánh với nguồn, nhưng đây chưa ph
 liên tục 30 ngày. Yêu cầu time travel 30 ngày là chính sách retention của dự án,
 được kiểm tra trong cấu hình và metadata bảng thử.
 
-### 2.3.4. Partition pruning, compaction và ZORDER
+### 2.7.4. Partition pruning, compaction và ZORDER
 
 Ba cơ chế phục vụ các mục tiêu khác nhau:
 
@@ -91,9 +86,9 @@ giảm active file count của snapshot. [DL5](references_storage.md#dl5) Trong 
 active files giảm nhưng physical footprint vẫn chứa version cũ; báo cáo cần
 ghi rõ đang dùng đại lượng nào khi so sánh dung lượng.
 
-## 2.4. Spark Structured Streaming
+## 2.8. Spark Structured Streaming
 
-### 2.4.1. Micro-batch và checkpoint
+### 2.8.1. Micro-batch và checkpoint
 
 Structured Streaming biểu diễn xử lý luồng qua phép toán DataFrame/SQL.
 Chế độ micro-batch xử lý các phần dữ liệu kế tiếp và lưu tiến độ/state vào
@@ -107,7 +102,7 @@ của từng bảng. Nếu Delta đã commit nhưng callback chưa được chec
 nhận, batch có thể chạy lại. Vì vậy checkpoint và Delta ACID là hai thành phần
 bổ sung cho nhau, không tự thay thế yêu cầu idempotent của writer.
 
-### 2.4.2. Event-time và watermark
+### 2.8.2. Event-time và watermark
 
 `event_time` là thời điểm sự kiện; `ingested_at` trong triển khai là timestamp
 đầu micro-batch. Watermark đặt trên event-time để quản lý dữ liệu đến trễ và
@@ -120,10 +115,10 @@ trùng, dòng trễ. Nhánh lỗi đi vòng qua stateful operator để timestam
 vẫn được giữ ở quarantine. MERGE theo khóa bền tiếp tục ngăn chèn lại ID đã
 có sau khi state hết hạn; watermark riêng lẻ không bảo đảm uniqueness toàn bảng.
 
-### 2.4.3. Liên hệ với kiểm chứng của dự án
+### 2.8.3. Liên hệ với kiểm chứng của dự án
 
 E3 kiểm tra đánh đổi trigger và file nhỏ; E4b kiểm tra replay sau khi driver
 bị SIGKILL; E5 kiểm tra định dạng và layout. Các kết quả được tổng hợp ở
-[mục 4.3.8](ch04_storage.md#438-minh-chứng-e3-e4b-và-e5) và nguồn tương ứng trong
+[chương 6](ch06_experiments.md) và nguồn tương ứng trong
 [danh mục minh chứng](references_storage.md). Chúng phục vụ việc đánh giá
 thiết kế đã chọn, không phải bảo đảm hiệu năng phổ quát của Spark hoặc Delta.

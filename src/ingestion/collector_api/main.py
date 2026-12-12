@@ -24,6 +24,19 @@ def _reject_nonfinite(value):
     raise ValueError(f"Nonfinite JSON number: {value}")
 
 
+def _excessive_nesting(item):
+    """Keep batch-level parse errors consistent across Python recursion limits."""
+    pending = [(item, 2)]
+    while pending:
+        value, depth = pending.pop()
+        if isinstance(value, (list, dict)):
+            if depth > 1000:
+                return True
+            children = value.values() if isinstance(value, dict) else value
+            pending.extend((child, depth + 1) for child in children if isinstance(child, (list, dict)))
+    return False
+
+
 def create_app(config=None, *, producer_factory=None):
     config = load() if config is None else config
     collector = config["collector"]
@@ -106,6 +119,8 @@ def create_app(config=None, *, producer_factory=None):
             try:
                 validated.append(Event.model_validate(item))
             except ValidationError as exc:
+                if _excessive_nesting(item):
+                    return invalid([{"index": -1, "message": "JSON nesting exceeds 1000 levels"}])
                 errors.extend({"index": index, "field": ".".join(map(str, error["loc"])),
                                "message": error["msg"]} for error in exc.errors())
         if errors:

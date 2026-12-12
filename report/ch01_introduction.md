@@ -1,6 +1,5 @@
 # Chương 1. Giới thiệu
 
-> Người viết: TV4 Nguyễn Quốc Cường · Jira [BIG-55](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-55) · Nguồn số liệu: `README.md`, `docs/runbook.md`, `notebooks/01_eda.ipynb`.
 
 ## 1.1. Bài toán
 
@@ -16,7 +15,6 @@ Phân tích (silver/gold, dashboard nghiệp vụ, ML) nằm ngoài phạm vi. P
 
 ## 1.2. Bốn câu hỏi kỹ thuật
 
-> Đề xuất của TV4, cần nhóm chốt khi duyệt dàn ý ([BIG-65](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-65)). Mỗi câu hỏi gắn với thí nghiệm cung cấp số liệu; chương 8 trả lời bằng số liệu đó.
 
 | # | Câu hỏi | Thí nghiệm |
 |---|---|---|
@@ -29,12 +27,14 @@ Phân tích (silver/gold, dashboard nghiệp vụ, ML) nằm ngoài phạm vi. P
 
 | Đặc trưng | Biểu hiện trong bài toán | Bằng chứng |
 |---|---|---|
-| **Volume** | `2019-Nov.csv` khoảng 9,0 GB, ~67 triệu dòng một tháng. Riêng ngày 01/11/2019 có **1.445.360** dòng. Kafka log tối đa ~18 GB (6 partition × 1 GB × RF 3). | `README.md` (Dữ liệu nguồn), `docs/runbook.md` (kiểm chứng CSV tháng thật), `configs/kafka_topics.yaml` |
-| **Velocity** | Phát lại ×100 (demo) đến ×1000 (benchmark): một ngày dữ liệu đổ vào trong khoảng 14 phút đến 1,5 phút, cần xử lý liên tục thay vì theo lô. | `configs/pipeline.yaml`, E3 |
+| **Volume** | `2019-Nov.csv` khoảng 9,0 GB, 67.501.979 dòng một tháng. Riêng ngày 01/11/2019 có **1.445.360** dòng. Kafka log tối đa ~18 GB (6 partition × 1 GB × RF 3). | `README.md` (Dữ liệu nguồn), `docs/runbook.md` (kiểm chứng CSV tháng thật), `configs/kafka_topics.yaml` |
+| **Velocity** | Phát lại ×100 (mặc định) đến ×1000 (Demo): một ngày dữ liệu đổ vào trong khoảng 14 phút đến 1,5 phút, cần xử lý liên tục thay vì theo lô. | `configs/pipeline.yaml`, E3 |
 | **Veracity** | Dữ liệu thật có `brand`, `category_code` null. Simulator chèn thêm bản ghi hỏng và bản trùng có kiểm soát (`fault_injector`). Pipeline phải tách bản hỏng vào quarantine và loại bản trùng, và chứng minh bằng đối soát theo ngày. | `src/sources/fault_injector.py`, `queries/verify.sql`, E6 |
-| **Phân tán / chịu lỗi** | Một tiến trình đơn không giữ được bảo đảm khi máy chết. Kafka RF 3 cùng checkpoint Spark cho phép tắt một broker hoặc kill job mà không mất và không trùng dữ liệu. | E4a, E4b |
+| **Phân tán / chịu lỗi** | Các container chia sẻ cùng một máy chủ. Kafka RF 3 cùng checkpoint Spark cho phép tắt một broker hoặc kill job mà không mất và không trùng dữ liệu. | E4a, E4b |
 
-Số dòng chính xác của cả tháng lấy từ notebook EDA (chương 3). Chương này chỉ dùng các giá trị đã có file gốc.
+Kết quả quét CSV tháng 11 cho thấy 67.501.979 sự kiện. Chương 3 trình bày phân bố theo ngày và giờ UTC.
+
+**Vì sao cần Kafka khi Spark có thể đọc CSV?** Đọc trực tiếp phù hợp để thống kê dữ liệu lịch sử như ở chương 3. Với luồng liên tục, Kafka giữ sự kiện trong thời gian Spark gián đoạn và cho phép hai nhánh lưu raw và ghi Bronze tiến hành độc lập. Chi phí bổ sung là vận hành broker, sao chép và kiểm soát dung lượng log. E4a và E4b kiểm tra lợi ích phục hồi này ở hai điểm lỗi khác nhau.
 
 ## 1.4. Đóng góp và cấu trúc báo cáo
 

@@ -1,4 +1,4 @@
-# Phụ lục TV2 — Cấu hình Kafka và giao diện C1–C5
+# Phụ lục — Cấu hình Kafka và giao diện C1–C5
 
 [BIG-58](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-58), đối chiếu bộ thay đổi TV2 ngày 08/12/2026. Nguồn chuẩn là các file trong `configs/`, `contracts/` và `src/common/schemas.py`; phụ lục giải thích giao diện để review chéo, không thay thế schema máy đọc.
 

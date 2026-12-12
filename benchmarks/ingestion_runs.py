@@ -76,7 +76,8 @@ def summarize(path=RUNS_CSV):
     for (experiment, config), rows in sorted(groups.items()):
         item = {'experiment': experiment, 'config': config, 'runs': len(rows),
                 'enough_runs': len(rows) >= MIN_RUNS}
-        for metric in METRICS:
+        metrics = (*METRICS, 'query_ms') if 'query_ms' in rows[0] else METRICS
+        for metric in metrics:
             values = [float(row[metric]) for row in rows if row[metric] != '']
             item[f'{metric}_mean'] = round(mean(values), 3) if values else ''
         summary.append(item)
@@ -85,8 +86,9 @@ def summarize(path=RUNS_CSV):
 
 def write_summary(summary, path):
     with Path(path).open('w', encoding='utf-8', newline='') as target:
+        metrics = (*METRICS, 'query_ms') if summary and 'query_ms_mean' in summary[0] else METRICS
         writer = csv.DictWriter(target, fieldnames=['experiment', 'config', 'runs', 'enough_runs',
-                                                    *(f'{m}_mean' for m in METRICS)])
+                                                    *(f'{m}_mean' for m in metrics)])
         writer.writeheader()
         writer.writerows(summary)
 
@@ -101,12 +103,21 @@ def plot(summary, directory):
     for experiment in sorted({row['experiment'] for row in summary}):
         rows = [row for row in summary if row['experiment'] == experiment]
         labels = [f"{row['config']}\n(n={row['runs']})" for row in rows]
-        figure, axes = plt.subplots(1, 2, figsize=(max(8, 1.6 * len(rows)), 4.5))
-        for axis, metric, title in ((axes[0], 'throughput_eps_mean', 'Throughput TB (sự kiện/s)'),
-                                    (axes[1], 'latency_p95_ms_mean', 'Độ trễ p95 TB (ms)')):
-            axis.bar(range(len(rows)), [row[metric] or 0 for row in rows], color='#4C72B0')
-            axis.set_xticks(range(len(rows)), labels, rotation=30, ha='right', fontsize=8)
-            axis.set_title(title)
+        metrics = {'throughput_eps_mean': 'Thông lượng (sự kiện/s)',
+                   'latency_p95_ms_mean': 'Độ trễ p95 (ms)',
+                   'query_ms_mean': 'Thời gian truy vấn (ms)'}
+        available = [key for key in metrics if any(row.get(key) not in ('', None) for row in rows)]
+        if not available:
+            continue
+        figure, axes = plt.subplots(1, len(available), squeeze=False,
+                                    figsize=(9 * len(available), max(4, 0.55 * len(rows))))
+        for axis, metric in zip(axes[0], available):
+            measured = [(label, row[metric]) for label, row in zip(labels, rows)
+                        if row.get(metric) not in ('', None)]
+            axis.barh([label for label, _ in measured], [value for _, value in measured], color='#126878')
+            axis.set_title(metrics[metric])
+            axis.tick_params(axis='y', labelsize=8)
+            axis.invert_yaxis()
         figure.suptitle(f'{experiment}: trung bình theo cấu hình (nguồn ingestion_runs.csv)')
         figure.tight_layout()
         target = Path(directory) / f'ingestion_runs_{experiment.lower()}.png'

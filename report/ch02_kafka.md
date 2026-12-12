@@ -1,6 +1,4 @@
-# Chương 2 — Cơ sở Kafka và tầng tiếp nhận sự kiện
-
-Phần TV2, [BIG-53](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-53). Phiên bản triển khai của ClickFlow là Apache Kafka 3.8.1; cấu hình thực tế nằm trong `docker-compose.yml`, `configs/kafka_topics.yaml` và `configs/pipeline.yaml`.
+# Chương 2. Cơ sở lý thuyết
 
 ## 2.1. Topic, partition và offset
 

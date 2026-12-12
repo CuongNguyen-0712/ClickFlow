@@ -1,12 +1,12 @@
 # Báo cáo ClickFlow — dàn ý (theo mục 6.1 của đề, ~30 trang)
 
-Mỗi chương một file `report/chNN_*.md`, hình vào `report/figures/`, số liệu lấy từ `benchmarks/results/`. TV4 ghép và xuất PDF ở tuần 6.
+Mỗi chương một file `report/chNN_*.md`, hình vào `report/figures/`, số liệu lấy từ `benchmarks/results/`. Bản PDF có mục lục và dấu trang được dựng bằng [build_pdf.py](build_pdf.py).
 
 | Chương | Nội dung | Người viết | Nguồn số liệu | Jira | File |
 |---|---|---|---|---|---|
 | 1. Giới thiệu | Bài toán, 4 câu hỏi kỹ thuật, phạm vi Sources → Ingestion → Storage, vì sao cần Big Data (Volume/Velocity/Veracity/phân tán) | TV4 Nguyễn Quốc Cường | README, EDA | BIG-55 | `ch01_introduction.md` |
 | 2. Cơ sở lý thuyết | Kafka (KRaft, partition, RF, ISR, idempotence); Data Lake, Delta Lake (ACID, time travel, OPTIMIZE/ZORDER); Spark Structured Streaming (checkpoint, watermark) | TV2 Tiến An (Kafka), TV3 Thanh Trúc (Delta/Spark) | — | BIG-53, BIG-54 | `ch02_kafka.md`, `ch02_data_lake_delta.md` |
-| 3. Dữ liệu và yêu cầu | Nguồn Kaggle, schema C1, kết quả EDA 2019-Nov, các mức Dev/Demo/Full, cách tạo Velocity/Veracity | TV1 Thơ Trần | `notebooks/01_eda.ipynb` | BIG-52 | `ch03_data.md` |
+| 3. Dữ liệu và yêu cầu | Nguồn Kaggle, schema C1, kết quả EDA 2019-Nov, các mức Dev/Demo/Full, cách tạo Velocity/Veracity | TV1 Thơ Trần | `benchmarks/results/eda-2019-Nov.json` | BIG-52 | `ch03_data.md` |
 | 4. Thiết kế | Kiến trúc, data contract C1–C5, thiết kế topic/producer (ingestion), vùng lake/phân vùng/luật kiểm tra (storage), cấu trúc repo | TV2 (ingestion), TV3 (storage) | README, `contracts/` | BIG-53, BIG-54 | `ch04_ingestion.md`, `ch04_storage.md` |
 | 5. Cài đặt | Docker Compose, phiên bản ghim, Makefile, cách chạy, giám sát | TV4 | `docker-compose.yml`, README | BIG-55 | `ch05_setup.md` |
 | 6. Thực nghiệm | E1–E6: biến, cách đo, bảng/biểu đồ, ≥ 3 lần/cấu hình | TV4 tổng hợp; mỗi người viết E của mình | `benchmarks/results/` | BIG-55 | `ch06_experiments.md` (tổng hợp), `ch06_ingestion_experiments.md` |
@@ -25,7 +25,7 @@ và [hướng dẫn ghép](README.md). Các mục này ghép với phần Kafka/
 - **Đầu mỗi file:** một dòng trích dẫn `> Người viết · Jira · Nguồn số liệu`.
 - **Hình:** `report/figures/chNN_<tên>.png` (PNG ≥ 1600 px chiều ngang; kèm file nguồn `.svg`/`.mmd`/script nếu vẽ bằng code). Trong bài: `![Hình N.M. Mô tả](figures/chNN_<tên>.png)`, dòng dưới ghi *Nguồn: `benchmarks/results/<run>/<file>`*.
 - **Bảng:** đánh số `Bảng N.M`, tiêu đề phía trên, nguồn phía dưới. Số thập phân dùng dấu phẩy, phân cách nghìn bằng dấu chấm (1.445.360; 42.206,31).
-- **Số liệu:** mọi con số phải có file gốc trong `benchmarks/results/` (hoặc output notebook) và ghi rõ run id. Thí nghiệm lặp ≥ 3 lần/cấu hình; bảng tổng hợp lấy từ `benchmarks/results/ingestion_runs_summary.csv`, ghi kèm `n`. Không ước lượng; chưa có số thì ghi *chờ số liệu* và link Jira.
+- **Số liệu:** mọi con số phải có file gốc trong `benchmarks/results/` (hoặc output notebook) và ghi rõ run id. Thí nghiệm lặp ≥ 3 lần/cấu hình; bảng tổng hợp lấy từ `benchmarks/results/consolidated/ingestion_runs_summary.csv`, ghi kèm `n`. Không ước lượng; chưa có số thì ghi *chờ số liệu* và link Jira.
 - **Thuật ngữ thống nhất:** sự kiện (event), bronze, quarantine, partition, broker, consumer lag, micro-batch, checkpoint; tên contract C1–C5; giữ nguyên tên kỹ thuật tiếng Anh trong `code`.
 - **Lịch:** viết song song với thực nghiệm từ tuần 5; tuần 6 chỉ ghép, review chéo, xuất PDF.
 
