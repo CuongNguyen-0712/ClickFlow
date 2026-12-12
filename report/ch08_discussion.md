@@ -32,7 +32,7 @@
 - E4a (`benchmarks/results/e4a-94ec1edd1439492d85d4c1e54111461b/`): dừng broker `kafka-2` 120 s khi đang phát 200 sự kiện/s. Kết quả 0 mất, 0 trùng, 0 lạ; 6/6 partition về lại ISR 3 sau 13 s kể từ khi broker khởi động. Đúng thiết kế RF 3, minISR 2: mất một broker vẫn ghi được.
 - E4b (`benchmarks/results/e4b-1016f257a6024eb085ee425572dbdaea/`): SIGKILL driver Spark ngay sau Delta commit và trước checkpoint commit (khe nguy hiểm nhất). Job phục hồi từ checkpoint và đối soát khớp 2/2 ngày (10.027 và 9.973 dòng), không có bản ghi nào bị ghi hai lần.
 - Nạp mức Demo: driver chết vì hết RAM giữa chừng, chạy lại cùng checkpoint; 7/7 ngày khớp, 11.570.698 dòng. Lần kiểm chứng 01/11 của TV4 (`benchmarks/results/verification-20261211/`) cũng sống sót qua một lần hết RAM và vẫn khớp 1.445.360/1.445.360.
-- E6 (chất lượng): *điền khi có kết quả `benchmarks/results/e6-*/`*.
+- E6 (`benchmarks/results/e6-20261212/`): chèn 11.654 bản hỏng và 11.543 bản trùng vào 11.570.698 sự kiện của 01–07/11. Tất cả bản hỏng vào quarantine đúng luật, mỗi id trùng còn đúng một bản ở bronze, bronze = nguồn cả 7 ngày. Điểm yếu nằm ở quan sát chứ không ở dữ liệu: `numDroppedDuplicateRows` đếm lặp khi Spark chạy lại task sau mất executor (+84 đến +211 mỗi ngày ở 05–07/11). Vì `make verify` dùng bộ đếm này trong phương trình đối soát, nó có thể báo `match=false` dù dữ liệu đúng. Hướng sửa là đối soát bằng số đếm trên bảng (bronze, quarantine) và offset Kafka thay vì cộng metric.
 
 ## 8.2. Đánh đổi độ trễ – file nhỏ
 
