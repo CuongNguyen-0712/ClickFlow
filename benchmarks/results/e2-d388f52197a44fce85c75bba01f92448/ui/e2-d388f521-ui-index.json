@@ -1,0 +1,258 @@
+{
+  "kind": "actual_Spark_UI_E2_observations",
+  "matrix_run_id": "d388f52197a44fce85c75bba01f92448",
+  "scope": "Read-only screenshots from owned headless browser contexts; no container or monitoring changes.",
+  "sources": [
+    "http://localhost:8090/",
+    "http://localhost:4040/StreamingQuery/"
+  ],
+  "worker_state_proofs": [
+    {
+      "expected_workers": 1,
+      "case": "p1-w1-r1",
+      "case_id": "650335e2e54e41fba3509eb33a98cc54",
+      "topic": "clickflow.bench.e2.d388f52197a44fce85c75bba01f92448-w1.p1.r1",
+      "cohort_rows": 100000,
+      "manifest_repo_path": "benchmarks/results/e2-d388f52197a44fce85c75bba01f92448/p1-w1-r1/spark/manifest.json",
+      "manifest_sha256": "4b25ce25ecd48f85ecfbbe35d5759576570a790949844fbd238d3c93466d4217",
+      "master_before": {
+        "url": "spark://172.20.0.8:7077",
+        "alive_workers": 1,
+        "workers": [
+          {
+            "id": "worker-20261208144322-172.20.0.10-44667",
+            "host": "172.20.0.10",
+            "port": 44667,
+            "state": "ALIVE",
+            "cores": 2,
+            "coresused": 2,
+            "memory": 2048,
+            "memoryused": 1500
+          },
+          {
+            "id": "worker-20261208144322-172.20.0.9-34881",
+            "host": "172.20.0.9",
+            "port": 34881,
+            "state": "DEAD",
+            "cores": 2,
+            "coresused": 0,
+            "memory": 2048,
+            "memoryused": 0
+          },
+          {
+            "id": "worker-20261208145224-172.20.0.2-43235",
+            "host": "172.20.0.2",
+            "port": 43235,
+            "state": "DEAD",
+            "cores": 2,
+            "coresused": 0,
+            "memory": 2048,
+            "memoryused": 0
+          }
+        ],
+        "active_apps": [
+          {
+            "id": "app-20261208150315-0001",
+            "name": "clickflow-benchmark-650335e2e54e41fba3509eb33a98cc54",
+            "state": "RUNNING",
+            "cores": 2,
+            "coresgranted": null,
+            "duration": 3385
+          }
+        ]
+      },
+      "master_after": {
+        "url": "spark://172.20.0.8:7077",
+        "alive_workers": 1,
+        "workers": [
+          {
+            "id": "worker-20261208144322-172.20.0.10-44667",
+            "host": "172.20.0.10",
+            "port": 44667,
+            "state": "ALIVE",
+            "cores": 2,
+            "coresused": 2,
+            "memory": 2048,
+            "memoryused": 1500
+          },
+          {
+            "id": "worker-20261208144322-172.20.0.9-34881",
+            "host": "172.20.0.9",
+            "port": 34881,
+            "state": "DEAD",
+            "cores": 2,
+            "coresused": 0,
+            "memory": 2048,
+            "memoryused": 0
+          },
+          {
+            "id": "worker-20261208145224-172.20.0.2-43235",
+            "host": "172.20.0.2",
+            "port": 43235,
+            "state": "DEAD",
+            "cores": 2,
+            "coresused": 0,
+            "memory": 2048,
+            "memoryused": 0
+          }
+        ],
+        "active_apps": [
+          {
+            "id": "app-20261208150315-0001",
+            "name": "clickflow-benchmark-650335e2e54e41fba3509eb33a98cc54",
+            "state": "RUNNING",
+            "cores": 2,
+            "coresgranted": null,
+            "duration": 8034
+          }
+        ]
+      },
+      "screenshot": {
+        "file": "e2-d388f521-1-worker-master.png",
+        "captured_at_utc": "2026-12-08T15:03:22.695+00:00",
+        "url": "http://localhost:8090/",
+        "sha256": "b2616241722f17a945b938b4a89ffcab9a9e27d38d466e86f7609297408f5638",
+        "body_text": " 3.5.3 Spark Master at spark://172.20.0.8:7077\nURL: spark://172.20.0.8:7077\nAlive Workers: 1\nCores in use: 2 Total, 2 Used\nMemory in use: 2.0 GiB Total, 1500.0 MiB Used\nResources in use:\nApplications: 1 Running, 1 Completed\nDrivers: 0 Running, 0 Completed\nStatus: ALIVE\n Workers (3)\nWorker Id\tAddress\tState\tCores\tMemory\tResources\nworker-20261208144322-172.20.0.10-44667\t172.20.0.10:44667\tALIVE\t2 (2 Used)\t2.0 GiB (1500.0 MiB Used)\t\nworker-20261208144322-172.20.0.9-34881\t172.20.0.9:34881\tDEAD\t2 (0 Used)\t2.0 GiB (0.0 B Used)\t\nworker-20261208145224-172.20.0.2-43235\t172.20.0.2:43235\tDEAD\t2 (0 Used)\t2.0 GiB (0.0 B Used)\t\n Running Applications (1)\nApplication ID\tName\tCores\tMemory per Executor\tResources Per Executor\tSubmitted Time\tUser\tState\tDuration\napp-20261208150315-0001\n(kill)\n\tclickflow-benchmark-650335e2e54e41fba3509eb33a98cc54\t2\t1500.0 MiB\t\t2026/12/08 15:03:15\tspark\tRUNNING\t6 s\n Completed Applications (1)\nApplication ID\tName\tCores\tMemory per Executor\tResources Per Executor\tSubmitted Time\tUser\tState\tDuration\napp-20261208150146-0000\tclickflow-benchmark-8d4355c501854451aab68b64bb160683\t4\t1500.0 MiB\t\t2026/12/08 15:01:46\tspark\tFINISHED\t39 s",
+        "original_capture_file": "e2-d388f521-1-worker-p1-w1-r1-master.png"
+      }
+    },
+    {
+      "expected_workers": 2,
+      "case": "p1-w2-r1",
+      "case_id": "8e16dd95c62845c6af2c65b90da93c55",
+      "topic": "clickflow.bench.e2.d388f52197a44fce85c75bba01f92448-w2.p1.r1",
+      "cohort_rows": 100000,
+      "manifest_repo_path": "benchmarks/results/e2-d388f52197a44fce85c75bba01f92448/p1-w2-r1/spark/manifest.json",
+      "manifest_sha256": "013d9281e0382d6150257a16625ec5d75015120182e2613e841e8b0a2ecd88ea",
+      "master_before": {
+        "url": "spark://172.20.0.8:7077",
+        "alive_workers": 2,
+        "workers": [
+          {
+            "id": "worker-20261208144322-172.20.0.10-44667",
+            "host": "172.20.0.10",
+            "port": 44667,
+            "state": "ALIVE",
+            "cores": 2,
+            "coresused": 2,
+            "memory": 2048,
+            "memoryused": 1500
+          },
+          {
+            "id": "worker-20261208145224-172.20.0.2-43235",
+            "host": "172.20.0.2",
+            "port": 43235,
+            "state": "DEAD",
+            "cores": 2,
+            "coresused": 0,
+            "memory": 2048,
+            "memoryused": 0
+          },
+          {
+            "id": "worker-20261208151402-172.20.0.2-32967",
+            "host": "172.20.0.2",
+            "port": 32967,
+            "state": "ALIVE",
+            "cores": 2,
+            "coresused": 2,
+            "memory": 2048,
+            "memoryused": 1500
+          }
+        ],
+        "active_apps": [
+          {
+            "id": "app-20261208151413-0013",
+            "name": "clickflow-benchmark-8e16dd95c62845c6af2c65b90da93c55",
+            "state": "RUNNING",
+            "cores": 4,
+            "coresgranted": null,
+            "duration": 5074
+          }
+        ]
+      },
+      "master_after": {
+        "url": "spark://172.20.0.8:7077",
+        "alive_workers": 2,
+        "workers": [
+          {
+            "id": "worker-20261208144322-172.20.0.10-44667",
+            "host": "172.20.0.10",
+            "port": 44667,
+            "state": "ALIVE",
+            "cores": 2,
+            "coresused": 2,
+            "memory": 2048,
+            "memoryused": 1500
+          },
+          {
+            "id": "worker-20261208145224-172.20.0.2-43235",
+            "host": "172.20.0.2",
+            "port": 43235,
+            "state": "DEAD",
+            "cores": 2,
+            "coresused": 0,
+            "memory": 2048,
+            "memoryused": 0
+          },
+          {
+            "id": "worker-20261208151402-172.20.0.2-32967",
+            "host": "172.20.0.2",
+            "port": 32967,
+            "state": "ALIVE",
+            "cores": 2,
+            "coresused": 2,
+            "memory": 2048,
+            "memoryused": 1500
+          }
+        ],
+        "active_apps": [
+          {
+            "id": "app-20261208151413-0013",
+            "name": "clickflow-benchmark-8e16dd95c62845c6af2c65b90da93c55",
+            "state": "RUNNING",
+            "cores": 4,
+            "coresgranted": null,
+            "duration": 8147
+          }
+        ]
+      },
+      "screenshot": {
+        "file": "e2-d388f521-2-worker-master.png",
+        "captured_at_utc": "2026-12-08T15:14:20.291+00:00",
+        "url": "http://localhost:8090/",
+        "sha256": "dc29c46804e66e722a203522efda296fa51688d2654f4437974fcf6a2a811cb9",
+        "body_text": " 3.5.3 Spark Master at spark://172.20.0.8:7077\nURL: spark://172.20.0.8:7077\nAlive Workers: 2\nCores in use: 4 Total, 4 Used\nMemory in use: 4.0 GiB Total, 2.9 GiB Used\nResources in use:\nApplications: 1 Running, 13 Completed\nDrivers: 0 Running, 0 Completed\nStatus: ALIVE\n Workers (3)\nWorker Id\tAddress\tState\tCores\tMemory\tResources\nworker-20261208144322-172.20.0.10-44667\t172.20.0.10:44667\tALIVE\t2 (2 Used)\t2.0 GiB (1500.0 MiB Used)\t\nworker-20261208145224-172.20.0.2-43235\t172.20.0.2:43235\tDEAD\t2 (0 Used)\t2.0 GiB (0.0 B Used)\t\nworker-20261208151402-172.20.0.2-32967\t172.20.0.2:32967\tALIVE\t2 (2 Used)\t2.0 GiB (1500.0 MiB Used)\t\n Running Applications (1)\nApplication ID\tName\tCores\tMemory per Executor\tResources Per Executor\tSubmitted Time\tUser\tState\tDuration\napp-20261208151413-0013\n(kill)\n\tclickflow-benchmark-8e16dd95c62845c6af2c65b90da93c55\t4\t1500.0 MiB\t\t2026/12/08 15:14:13\tspark\tRUNNING\t6 s\n Completed Applications (13)\nApplication ID\tName\tCores\tMemory per Executor\tResources Per Executor\tSubmitted Time\tUser\tState\tDuration\napp-20261208151315-0012\tclickflow-benchmark-37f18cd32850482a9ed59dd196975c8a\t2\t1500.0 MiB\t\t2026/12/08 15:13:15\tspark\tFINISHED\t43 s\napp-20261208151216-0011\tclickflow-benchmark-b0c6976ec19f429ba8abc8b244a9b6f7\t2\t1500.0 MiB\t\t2026/12/08 15:12:16\tspark\tFINISHED\t45 s\napp-20261208151119-0010\tclickflow-benchmark-56fb315a44a345c6add24c379474141d\t2\t1500.0 MiB\t\t2026/12/08 15:11:19\tspark\tFINISHED\t43 s\napp-20261208151026-0009\tclickflow-benchmark-48e34d67086540fda88360c559323bdb\t2\t1500.0 MiB\t\t2026/12/08 15:10:26\tspark\tFINISHED\t42 s\napp-20261208150929-0008\tclickflow-benchmark-1a4f988bd5734724a68789ec906327e0\t2\t1500.0 MiB\t\t2026/12/08 15:09:29\tspark\tFINISHED\t46 s\napp-20261208150831-0007\tclickflow-benchmark-71c61978fe9c47429689fad33ac25e7e\t2\t1500.0 MiB\t\t2026/12/08 15:08:31\tspark\tFINISHED\t47 s\napp-20261208150741-0006\tclickflow-benchmark-9c846eef64ce475eb560cfa20dfa5dfc\t2\t1500.0 MiB\t\t2026/12/08 15:07:41\tspark\tFINISHED\t39 s\napp-20261208150645-0005\tclickflow-benchmark-2af30e6ca202474b804240f9da02d011\t2\t1500.0 MiB\t\t2026/12/08 15:06:45\tspark\tFINISHED\t45 s\napp-20261208150544-0004\tclickflow-benchmark-98b26eb10b584caebc148e478e5e00d2\t2\t1500.0 MiB\t\t2026/12/08 15:05:44\tspark\tFINISHED\t40 s\napp-20261208150450-0003\tclickflow-benchmark-852632fcee324ec48f64297e1cb233ab\t2\t1500.0 MiB\t\t2026/12/08 15:04:50\tspark\tFINISHED\t43 s\napp-20261208150404-0002\tclickflow-benchmark-30f88758494142baaa05d0577fd94184\t2\t1500.0 MiB\t\t2026/12/08 15:04:04\tspark\tFINISHED\t36 s\napp-20261208150315-0001\tclickflow-benchmark-650335e2e54e41fba3509eb33a98cc54\t2\t1500.0 MiB\t\t2026/12/08 15:03:15\tspark\tFINISHED\t39 s\napp-20261208150146-0000\tclickflow-benchmark-8d4355c501854451aab68b64bb160683\t4\t1500.0 MiB\t\t2026/12/08 15:01:46\tspark\tFINISHED\t39 s",
+        "original_capture_file": "e2-d388f521-2-worker-p1-w2-r1-master.png"
+      }
+    }
+  ],
+  "active_streaming_query": {
+    "kind": "actual_active_Spark_streaming_query_UI",
+    "matrix_run_id": "d388f52197a44fce85c75bba01f92448",
+    "case": "p3-w1-r3",
+    "case_id": "9c846eef64ce475eb560cfa20dfa5dfc",
+    "topic": "clickflow.bench.e2.d388f52197a44fce85c75bba01f92448-w1.p3.r3",
+    "expected_workers": 1,
+    "master_alive_workers_before": 1,
+    "master_alive_workers_after": 1,
+    "file": "e2-d388f521-active-query-1-worker.png",
+    "capture_started_at_utc": "2026-12-08T15:07:58.093+00:00",
+    "captured_at_utc": "2026-12-08T15:07:58.192+00:00",
+    "url": "http://localhost:4040/StreamingQuery/",
+    "page_title": "clickflow-benchmark-9c846eef64ce475eb560cfa20dfa5dfc - Streaming Query",
+    "active_query_count_before": 1,
+    "sha256": "ba9264405c9279282995d82be3b1b870745796fb045b35803bc1324ba954bc65",
+    "body_text_before": " 3.5.3\nJobs\nStages\nStorage\nEnvironment\nExecutors\nSQL / DataFrame\nStructured Streaming\nclickflow-benchmark-9c846eef64ce... application UI\nStreaming Query\n Active Streaming Queries (1)\n1 Pages. Jump to\n. Show\nitems in a page.\nGo\nPage:\n1\nName\n\t\nStatus\n\t\nID\n\t\nRun ID\n\t\nStart Time ▾\n\t\nDuration\n\t\nAvg Input /sec\n\t\nAvg Process /sec\n\t\nLatest Batch\n\n<no name>\tRUNNING\t94fbafd3-5835-4323-9b18-6f8c838f1d9a\t2b8dd235-6dbe-4606-b6ba-30596cf05147\t2026/12/08 15:07:55\t1 second 343 ms\tNaN\tNaN\tNaN\n1 Pages. Jump to\n. Show\nitems in a page.\nGo\nPage:\n1",
+    "body_text_after": " 3.5.3\nJobs\nStages\nStorage\nEnvironment\nExecutors\nSQL / DataFrame\nStructured Streaming\nclickflow-benchmark-9c846eef64ce... application UI\nStreaming Query\n Active Streaming Queries (1)\n1 Pages. Jump to\n. Show\nitems in a page.\nGo\nPage:\n1\nName\n\t\nStatus\n\t\nID\n\t\nRun ID\n\t\nStart Time ▾\n\t\nDuration\n\t\nAvg Input /sec\n\t\nAvg Process /sec\n\t\nLatest Batch\n\n<no name>\tRUNNING\t94fbafd3-5835-4323-9b18-6f8c838f1d9a\t2b8dd235-6dbe-4606-b6ba-30596cf05147\t2026/12/08 15:07:55\t1 second 343 ms\tNaN\tNaN\tNaN\n1 Pages. Jump to\n. Show\nitems in a page.\nGo\nPage:\n1",
+    "original_capture_file": "e2-d388f521-1-worker-p3-w1-r3-active-query.png",
+    "manifest_repo_path": "benchmarks/results/e2-d388f52197a44fce85c75bba01f92448/p3-w1-r3/spark/manifest.json",
+    "interpretation": "RUNNING startup-state evidence. UI rate cells precede the first progress batch and are not benchmark throughput; use verified Delta result files for rates."
+  },
+  "notes": [
+    "Worker count is the Alive Workers count, not the number of cached worker rows; DEAD rows remain visible.",
+    "Full app identity is preserved in page title because Spark truncates the rendered application name.",
+    "Both worker-state screenshots belong to the same matrix run."
+  ],
+  "capture_complete": true,
+  "owned_browser_contexts_and_watcher_closed": true
+}

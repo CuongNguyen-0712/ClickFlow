@@ -1,0 +1,45 @@
+{
+  "kind": "synthetic_C3_raw_sink_smoke",
+  "checked_at_utc": "2026-12-08T09:05:03.520450+00:00",
+  "topic": "ecom.events.raw",
+  "prefix": "lake/raw/ecom.events.raw/",
+  "acknowledged": 300,
+  "offsets_before": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "offsets_after": {
+    "0": 62,
+    "1": 47,
+    "2": 41,
+    "3": 58,
+    "4": 47,
+    "5": 45
+  },
+  "offset_delta": 300,
+  "raw_matching_rows": 300,
+  "unique_event_ids": 300,
+  "duplicate_rows": 0,
+  "objects": [
+    "lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/ecom.events.raw+0+0000000000.json.gz",
+    "lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/ecom.events.raw+1+0000000000.json.gz",
+    "lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/ecom.events.raw+2+0000000000.json.gz",
+    "lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/ecom.events.raw+3+0000000000.json.gz",
+    "lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/ecom.events.raw+4+0000000000.json.gz",
+    "lake/raw/ecom.events.raw/dt=2026-12-08/hour=09/ecom.events.raw+5+0000000000.json.gz"
+  ],
+  "format": "gzip JSON lines",
+  "source": "generated fixtures, not Kaggle data",
+  "connector_state": "RUNNING",
+  "task_states": [
+    "RUNNING",
+    "RUNNING"
+  ],
+  "connect_image": "confluentinc/cp-kafka-connect:7.7.1",
+  "s3_connector_version": "10.5.13",
+  "compose_project": "clickflow-tv2-20261208"
+}

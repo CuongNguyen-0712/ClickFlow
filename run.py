@@ -1,6 +1,6 @@
 """Chạy các lệnh dự án không cần GNU Make: `python run.py <lệnh>` (Windows PowerShell/cmd đều được).
 
-Makefile gọi vào đây nên hai cách dùng cho cùng kết quả. DAY, SPEED lấy từ biến môi trường.
+Makefile gọi vào đây nên hai cách dùng cho cùng kết quả. DAY, SPEED (và WORKERS, MODE nếu có) lấy từ biến môi trường.
 """
 import glob
 import os
@@ -8,9 +8,11 @@ import subprocess
 import sys
 
 COMPOSE = ["docker", "compose"]
-SPARK_SUBMIT = COMPOSE + ["exec", "spark-master", "/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077"]
+# -T: không cấp TTY, chạy được cả trong CI/pipe
+SPARK_SUBMIT = COMPOSE + ["exec", "-T", "spark-master", "/opt/spark/bin/spark-submit", "--master", "spark://spark-master:7077"]
 DAY = os.environ.get("DAY", "2019-11-01")
 SPEED = os.environ.get("SPEED", "100")
+REPLAY_OPTS = [x for k in ("WORKERS", "MODE") if os.environ.get(k) for x in (f"--{k.lower()}", os.environ[k])]
 
 # shortcut: alias `local` tạo lại mỗi lần vì container minio không giữ config mc qua recreate
 UPLOAD_SH = ("mc alias set -q local http://127.0.0.1:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD"
@@ -19,16 +21,33 @@ UPLOAD_SH = ("mc alias set -q local http://127.0.0.1:9000 $MINIO_ROOT_USER $MINI
 TARGETS = {
     "up":       [COMPOSE + ["--profile", "monitoring", "up", "-d", "--build"]],
     "up-core":  [COMPOSE + ["up", "-d", "--build"]],
+    "up-storage": [COMPOSE + ["up", "-d", "--build", "--wait",
+                              "minio", "minio-init", "spark-master", "spark-worker-1", "spark-worker-2"]],
+    "up-stream": [COMPOSE + ["up", "-d", "--build", "--wait", "kafka-1", "kafka-2", "kafka-3", "minio", "minio-init", "spark-master", "spark-worker-1", "spark-worker-2"]],
+    "stream-drain": [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py", "--source", "kafka", "--available-now"]],
+    "test-checkpoint-binding": [SPARK_SUBMIT + ["/opt/app/tests/integration/checkpoint_binding_checks.py"]],
+    "maintenance": [SPARK_SUBMIT + ["/opt/app/src/storage/maintenance.py", "--day", DAY, "--closed-before", os.environ.get("CLOSED_BEFORE", "")]],
+    "test-maintenance": [SPARK_SUBMIT + ["/opt/app/tests/integration/maintenance_checks.py"]],
+    "verify-sample": [SPARK_SUBMIT + ["/opt/app/src/monitoring/reconcile.py", "--sample", "--day", DAY]],
+    "test-processing-queries": [SPARK_SUBMIT + ["/opt/app/tests/integration/processing_query_checks.py"]],
+    "bench-e3": [["bash", "benchmarks/e3_latency.sh"]],
+    "bench-e4b": [["bash", "benchmarks/e4_failover.sh"]],
+    "bench-e5": [["bash", "benchmarks/e5_storage.sh"]],
     "down":     [COMPOSE + ["--profile", "monitoring", "down"]],
+    "init-lake":          [SPARK_SUBMIT + ["/opt/app/src/storage/init_lake.py"]],
+    "smoke-storage":      [SPARK_SUBMIT + ["/opt/app/src/storage/smoke_lake.py", "--sample"]],
+    "smoke-storage-real": [SPARK_SUBMIT + ["/opt/app/src/storage/smoke_lake.py"]],
+    "test-storage":       [SPARK_SUBMIT + ["/opt/app/tests/integration/storage_checks.py"]],
     "topics":   [[sys.executable, "-m", "src.ingestion.create_topics"]],
     "download": [[sys.executable, "-m", "src.sources.download"]],
-    "upload":   [COMPOSE + ["exec", "minio", "sh", "-c", UPLOAD_SH]],
-    "sample":   [[sys.executable, "-m", "src.sources.make_sample"]],
-    "replay":   [[sys.executable, "-m", "src.sources.simulator", "--day", DAY, "--speed", SPEED]],
-    "stream":   [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py"]],
-    "sink":     [["curl", "-s", "-X", "POST", "-H", "Content-Type: application/json",
-                  "--data", "@configs/connect/s3-sink.json", "http://localhost:8083/connectors"]],
-    "verify":   [SPARK_SUBMIT + ["/opt/app/src/monitoring/reconcile.py"]],
+    "upload":   [COMPOSE + ["exec", "-T", "minio", "sh", "-c", UPLOAD_SH]],
+    "sample":   [SPARK_SUBMIT + ["/opt/app/src/sources/make_sample.py"]],
+    "replay":   [[sys.executable, "-m", "src.sources.simulator", "--day", DAY, "--speed", SPEED, *REPLAY_OPTS]],
+    "stream":   [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py", *(["--config", os.environ["STREAM_CONFIG"]] if os.environ.get("STREAM_CONFIG") else [])]],
+    "stream-sample":      [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py", "--source", "sample"]],
+    "test-sample-bronze": [SPARK_SUBMIT + ["/opt/app/tests/integration/sample_bronze_checks.py"]],
+    "sink":     [[sys.executable, "-m", "src.ingestion.register_sink"]],
+    "verify":   [SPARK_SUBMIT + ["/opt/app/src/monitoring/reconcile.py", "--day", DAY]],
     "bench":    [["bash", f] for f in sorted(glob.glob("benchmarks/e*.sh"))],
     "test":     [[sys.executable, "-m", "pytest", "-q"]],
 }

@@ -1,0 +1,219 @@
+{
+  "at": "2026-12-08T14:55:13.459Z",
+  "source": {
+    "scope": "finite_sample",
+    "source": "events_sample_100k.csv",
+    "day": "2019-11-01",
+    "rows": 100000,
+    "sha256": "69c353e85ddf091515a223cac0f172653700b7e2dce28c97b7cd8407fccdff8c",
+    "event_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264"
+  },
+  "cases": [
+    {
+      "topic": "clickflow.bench.propagation.8c553939e6d94d32b633e5b7c065f5ea",
+      "partitions": 1,
+      "barrier": [
+        {
+          "broker": 1,
+          "origin": 1,
+          "round": 0,
+          "ready": true,
+          "at": "2026-12-08T14:55:13.550Z"
+        },
+        {
+          "broker": 2,
+          "origin": 2,
+          "round": 0,
+          "ready": false,
+          "at": "2026-12-08T14:55:13.557Z"
+        },
+        {
+          "broker": 3,
+          "origin": 3,
+          "round": 0,
+          "ready": false,
+          "at": "2026-12-08T14:55:13.561Z"
+        },
+        {
+          "broker": 2,
+          "origin": 2,
+          "round": 0,
+          "ready": false,
+          "at": "2026-12-08T14:55:13.763Z"
+        },
+        {
+          "broker": 3,
+          "origin": 3,
+          "round": 0,
+          "ready": false,
+          "at": "2026-12-08T14:55:13.767Z"
+        },
+        {
+          "broker": 2,
+          "origin": 2,
+          "round": 0,
+          "ready": true,
+          "at": "2026-12-08T14:55:13.969Z"
+        },
+        {
+          "broker": 3,
+          "origin": 3,
+          "round": 0,
+          "ready": true,
+          "at": "2026-12-08T14:55:13.972Z"
+        },
+        {
+          "broker": 1,
+          "origin": 1,
+          "round": 1,
+          "ready": true,
+          "at": "2026-12-08T14:55:14.175Z"
+        },
+        {
+          "broker": 2,
+          "origin": 2,
+          "round": 1,
+          "ready": true,
+          "at": "2026-12-08T14:55:14.177Z"
+        },
+        {
+          "broker": 3,
+          "origin": 3,
+          "round": 1,
+          "ready": true,
+          "at": "2026-12-08T14:55:14.179Z"
+        }
+      ],
+      "status": "passed",
+      "producer": {
+        "engine": "confluent-kafka-client",
+        "delivered": 100000,
+        "producer_metadata_queries": 1,
+        "enqueue_unknown_topic_retries": 0,
+        "delivery_errors": 0,
+        "elapsed_seconds": 1.815172500000017,
+        "records_per_second": 55091.182793921274,
+        "mib_per_second": 19.878525318882538,
+        "bytes": 37835718,
+        "latency_mean_ms": 13.758888777000049,
+        "latency_p95_ms": 21.997699999928955
+      },
+      "audit": {
+        "expected": 100000,
+        "observed": 100000,
+        "missing": 0,
+        "duplicates": 0,
+        "unexpected": 0,
+        "matched": true,
+        "expected_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+        "observed_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+        "end_offsets": {
+          "0": 100000
+        },
+        "read_offsets": {
+          "0": 100000
+        }
+      }
+    },
+    {
+      "topic": "clickflow.bench.propagation.81d6c5f293f3427ebf7798d7af15c440",
+      "partitions": 12,
+      "barrier": [
+        {
+          "broker": 1,
+          "origin": 1,
+          "round": 0,
+          "ready": true,
+          "at": "2026-12-08T14:55:18.237Z"
+        },
+        {
+          "broker": 2,
+          "origin": 2,
+          "round": 0,
+          "ready": true,
+          "at": "2026-12-08T14:55:18.239Z"
+        },
+        {
+          "broker": 3,
+          "origin": 3,
+          "round": 0,
+          "ready": true,
+          "at": "2026-12-08T14:55:18.242Z"
+        },
+        {
+          "broker": 1,
+          "origin": 1,
+          "round": 1,
+          "ready": true,
+          "at": "2026-12-08T14:55:18.445Z"
+        },
+        {
+          "broker": 2,
+          "origin": 2,
+          "round": 1,
+          "ready": true,
+          "at": "2026-12-08T14:55:18.447Z"
+        },
+        {
+          "broker": 3,
+          "origin": 3,
+          "round": 1,
+          "ready": true,
+          "at": "2026-12-08T14:55:18.448Z"
+        }
+      ],
+      "status": "passed",
+      "producer": {
+        "engine": "confluent-kafka-client",
+        "delivered": 100000,
+        "producer_metadata_queries": 1,
+        "enqueue_unknown_topic_retries": 0,
+        "delivery_errors": 0,
+        "elapsed_seconds": 6.159992200000033,
+        "records_per_second": 16233.786789535132,
+        "mib_per_second": 5.857629576120154,
+        "bytes": 37835718,
+        "latency_mean_ms": 79.30835801000008,
+        "latency_p95_ms": 195.33449999994446
+      },
+      "audit": {
+        "expected": 100000,
+        "observed": 100000,
+        "missing": 0,
+        "duplicates": 0,
+        "unexpected": 0,
+        "matched": true,
+        "expected_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+        "observed_ids_sha256": "052d7a18db95fbf05cd3e5426874f053b0bf7da3fc27056062e277d3b0fc8264",
+        "end_offsets": {
+          "0": 8714,
+          "1": 8340,
+          "2": 8046,
+          "3": 8093,
+          "4": 8206,
+          "5": 8589,
+          "6": 9012,
+          "7": 7986,
+          "8": 7806,
+          "9": 8037,
+          "10": 8408,
+          "11": 8763
+        },
+        "read_offsets": {
+          "0": 8714,
+          "1": 8340,
+          "2": 8046,
+          "3": 8093,
+          "4": 8206,
+          "5": 8589,
+          "6": 9012,
+          "7": 7986,
+          "8": 7806,
+          "9": 8037,
+          "10": 8408,
+          "11": 8763
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "experiment": "E2",
+  "run_id": "b0b798c857c748d38a4477694941371e",
+  "case_id": "c940e2fb2c1140b7a6efedde7b70c4c3",
+  "case": "p1-w1-r1",
+  "partitions": 1,
+  "workers": 1,
+  "repetition": 1,
+  "topic": "clickflow.bench.e2.b0b798c857c748d38a4477694941371e-w1.p1.r1",
+  "status": "failed",
+  "error": "RuntimeError: Delivery incomplete: pending=0, errors=2319, acked=97681/100000; ['KafkaError{code=_UNKNOWN_PARTITION,val=-190,str=\"Local: Unknown partition\"}', 'KafkaError{code=_UNKNOWN_PARTITION,val=-190,str=\"Local: Unknown partition\"}', 'KafkaError{code=_UNKNOWN_PARTITION,val=-190,str=\"Local: Unknown partition\"}']"
+}

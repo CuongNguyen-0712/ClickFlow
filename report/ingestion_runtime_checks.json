@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "kind": "live_direct_http_wire_boundary",
+  "run_id": "adc6ed7e73074f628ffb4831a3a9926f",
+  "recorded_at_utc": "2026-12-09T02:45:15.504837+00:00",
+  "topic": "ecom.events.raw",
+  "api_url": "http://127.0.0.1:8000",
+  "source": "six generated C3 fixtures, not Kaggle",
+  "direct_acknowledged": 3,
+  "http_accepted": 3,
+  "invalid_batch_status": 400,
+  "empty_batch_status": 400,
+  "nested_json_status": 400,
+  "nested_json_bytes": 2200,
+  "negative_underflow_status": 400,
+  "lone_surrogate_status": 400,
+  "invalid_batches_offset_delta": 0,
+  "collector_delivered_delta": 3,
+  "category_id": 2053013553056579841,
+  "start_offsets": {
+    "0": 62,
+    "1": 47,
+    "2": 45,
+    "3": 62,
+    "4": 51,
+    "5": 45
+  },
+  "end_offsets": {
+    "0": 62,
+    "1": 47,
+    "2": 47,
+    "3": 64,
+    "4": 53,
+    "5": 45
+  },
+  "records": [
+    {
+      "event_id": "adc6ed7e73074f628ffb4831a3a9926f-direct-0",
+      "user_id": 42,
+      "partition": 4,
+      "offset": 51
+    },
+    {
+      "event_id": "adc6ed7e73074f628ffb4831a3a9926f-http-0",
+      "user_id": 42,
+      "partition": 4,
+      "offset": 52
+    },
+    {
+      "event_id": "adc6ed7e73074f628ffb4831a3a9926f-direct-2",
+      "user_id": 7,
+      "partition": 3,
+      "offset": 62
+    },
+    {
+      "event_id": "adc6ed7e73074f628ffb4831a3a9926f-http-2",
+      "user_id": 7,
+      "partition": 3,
+      "offset": 63
+    },
+    {
+      "event_id": "adc6ed7e73074f628ffb4831a3a9926f-direct-1",
+      "user_id": 1234567890123456789,
+      "partition": 2,
+      "offset": 45
+    },
+    {
+      "event_id": "adc6ed7e73074f628ffb4831a3a9926f-http-1",
+      "user_id": 1234567890123456789,
+      "partition": 2,
+      "offset": 46
+    }
+  ],
+  "missing": 0,
+  "duplicates": 0,
+  "unexpected": 0,
+  "same_partition_per_user_across_routes": true,
+  "ids_sha256": "1c9ca3a6abd2d9fc6455ced2e01cb8476e6a9feecc1ea09252ee632edc8bfc3c",
+  "verification_context": {
+    "integration_commit": "d7b5ee1d57f2c133d384806840946a47bfa83b1b",
+    "integration_tests_passed": 181,
+    "harness_commit": "4e3df1c7a5ef24dfdfe887a52e54c132e4a04641",
+    "producer_commit": "faf301c880e8571b6cabe2e9351bbeb80bafb859",
+    "collector_commit": "52e9ae5163127740112bf1086cd0afe0a6bb7a71",
+    "collector_dockerfile_commit": "3b06e7a0d1bd56fd35175767876b63bb5888802a",
+    "collector_image_id": "sha256:c571741f507c098417346b4f50be0338640ecd0776d3e0b9d9e1d5d10421bf61",
+    "collector_image_size": 269735756,
+    "image_files_verified": 32,
+    "image_source_digest_sha256": "827e3492c3f4be63dc083e86227fa99e8cb4c57b0bb92b41dc08a433f887aec8",
+    "image_content_matches_reviewed_source": true
+  }
+}
