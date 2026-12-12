@@ -77,6 +77,19 @@ Log trả `artifacts_retained: true` và `delta_path` chứa kết quả đượ
 - Dừng riêng storage (giữ volume):
   `docker compose stop spark-worker-1 spark-worker-2 spark-master minio`.
 
+### Lỗi thường gặp khi chạy trên máy mới
+
+Sơ đồ kiến trúc: [architecture.png](architecture.png) (vẽ lại bằng `python docs/render_architecture.py`).
+
+| Triệu chứng | Nguyên nhân | Cách xử lý |
+|---|---|---|
+| `Bind for 0.0.0.0:9002 failed: port is already allocated` (hoặc 3000, 8080, 8090, 9090) | Cổng host đã bị chương trình/stack khác chiếm. MinIO đã cố ý dùng 9002/9003 thay cho 9000/9001 vì hai cổng này hay bị chiếm. | Tìm tiến trình: PowerShell `netstat -ano \| findstr :9002`, Linux/macOS `lsof -i :9002`. Dừng stack kia, hoặc đổi **cổng bên trái** trong `ports:` của `docker-compose.yml` (vd. `"9012:9000"`). Không đổi cổng bên phải: các service khác gọi nhau qua `minio:9000`, `kafka-1:9092`. |
+| `fatal: detected dubious ownership in repository` (Windows, ổ ngoài/WSL, clone bằng user khác) | Git từ chối repo mà owner thư mục khác user hiện tại. | `git config --global --add safe.directory D:/duong/dan/BigData` (dấu `/`, đúng đường dẫn repo). Không dùng `safe.directory '*'` trên máy dùng chung. |
+| Broker `Exited (137)` trong `docker compose ps -a`, log có `java.lang.OutOfMemoryError: Java heap space` | Docker Desktop thiếu RAM hoặc heap broker quá nhỏ khi nạp nhanh. | Docker Desktop → Resources → Memory ≥ 8 GB (khuyến nghị 10–12 GB cho `make up`). Máy yếu: `make up-core` (bỏ monitoring), giảm `WORKERS`/`SPEED`. Có thể tăng `KAFKA_HEAP_OPTS` trong `x-kafka-env` (mặc định `-Xmx512m`) nếu còn RAM. Sau đó `docker compose up -d kafka-1 kafka-2 kafka-3`. |
+| `java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found` | Chạy `spark-submit` ngoài container, hoặc image Spark cũ chưa có `hadoop-aws`. | Luôn chạy qua `make <target>` / `python run.py <target>` (spark-submit trong `spark-master`). Build lại image: `docker compose build spark-master spark-worker-1 spark-worker-2`. Kiểm tra: `docker compose exec spark-master ls /opt/spark/jars \| grep -i -e hadoop-aws -e aws-java-sdk` phải thấy `hadoop-aws-3.3.4` và `aws-java-sdk-bundle-1.12.262` (khớp Hadoop 3.3.4 của Spark 3.5.3, xem `docker/spark/Dockerfile`). |
+| `bash: $'\r': command not found` khi chạy `benchmarks/*.sh` | Git trên Windows checkout script với CRLF. | `git config --global core.autocrlf input` rồi checkout lại file, hoặc chạy qua Git Bash/WSL. |
+| `make: command not found` trên Windows | Windows không có GNU Make. | Dùng `python run.py <target>` (cùng target với Makefile). |
+
 Tài liệu tham chiếu:
 [Delta compatibility](https://docs.delta.io/releases/),
 [Spark CSV options](https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html).

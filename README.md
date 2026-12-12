@@ -19,6 +19,10 @@ Kaggle ──(make download, make upload)──► lake/raw/csv/2019-Nov.csv
 Prometheus + Grafana thu metric từ mọi thành phần.
 ```
 
+![Kiến trúc ClickFlow](docs/architecture.png)
+
+Gặp lỗi khi cài trên máy mới (cổng bị chiếm, dubious ownership, OOM broker, ClassNotFound S3A): xem [runbook](docs/runbook.md#lỗi-thường-gặp-khi-chạy-trên-máy-mới).
+
 ## Dữ liệu nguồn
 
 Dataset Kaggle [eCommerce behavior data from multi category store](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store)
