@@ -48,3 +48,15 @@ acks=all không làm giảm thông lượng đo được ở E1 mà chỉ tăng 
 - **Mẫu hữu hạn:** E1–E5 dùng cohort 20.000–100.000 dòng. Mức Full (cả tháng, 67.501.979 sự kiện, [BIG-50](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-50)) chưa có kết quả đối soát đủ 30 ngày.
 - **Số lần lặp:** 3 lần/cấu hình đủ để thấy SD lớn ở E1/E3 nhưng không đủ để kiểm định thống kê; chương này chỉ kết luận khi chênh lệch vượt SD.
 - **Độ trễ khi backlog:** p50 `produced_at → ingested_at` ở mức Demo lên tới hàng nghìn giây do Spark chậm hơn tốc độ phát. Đây không phải độ trễ ở tải bình thường; độ trễ đó lấy từ E3.
+
+## 8.5. Khi dữ liệu đến nhanh hơn tốc độ ghi
+
+![Hình 8.1. Độ trễ theo ngày sự kiện trong lượt Demo tăng tốc](figures/ch08_demo_latency.png)
+
+Nguồn là trường `ingestion_latency` trong bảy tệp `verify-2019-11-DD.json` của [lượt Demo](../benchmarks/results/demo-week-20261211/README.md). Mỗi điểm dùng toàn bộ bản ghi có thời điểm phát trong ngày. Đồ thị đổi giây sang phút và làm tròn đến một chữ số thập phân.
+
+Ngày đầu có p95 khoảng 6,5 phút. Đến ngày 05/11, p95 đạt 26,7 phút. Hai ngày cuối tăng mạnh lên 85,2 và 109,1 phút. Trục ngang thể hiện ngày lịch sử được mô phỏng, còn độ trễ tính theo đồng hồ của lần chạy thực tế. Kết quả bao gồm thời gian chờ khi hệ thống gián đoạn và xử lý phần tồn đọng.
+
+Mục tiêu truy vấn được trong vài chục giây ở chương 1 **chưa đạt trong lượt Demo tăng tốc**. Riêng thời gian chờ đến đầu batch đã vượt ngưỡng này, dù dữ liệu cuối cùng khớp cả bảy ngày. Khi đánh giá hệ thống cần báo cáo đồng thời tính đầy đủ và độ trễ. Chỉ theo dõi số ACK có thể bỏ sót tình trạng hàng đợi tăng nhanh.
+
+Để xác định tốc độ vận hành bền vững, lần thử kế tiếp cần giữ nguyên số partition, worker và trigger, sau đó tăng dần tốc độ phát. Ở mỗi mức, đo số bản ghi đang chờ và p95 qua nhiều batch liên tiếp, đồng thời ghi thời điểm Delta commit để đánh giá khi nào dữ liệu thực sự truy vấn được. Nếu hàng đợi tiếp tục tăng, giảm tốc độ phát trước khi cân nhắc bổ sung tài nguyên.

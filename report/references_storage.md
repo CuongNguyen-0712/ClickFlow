@@ -1,4 +1,12 @@
-# Tài liệu tham khảo và nguồn minh chứng phần Storage
+# Tài liệu tham khảo và nguồn minh chứng
+
+## Nguồn dữ liệu và công nghệ tiếp nhận
+
+- Michael Kechinov và REES46. [eCommerce behavior data from multi category store](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store). Tệp tháng 11/2019 là nguồn của chương 3.
+- Apache Kafka 3.8. [Topic configuration](https://kafka.apache.org/38/configuration/topic-level-configs/) và [Producer configuration](https://kafka.apache.org/38/generated/producer_config.html). Các tham số xác nhận, sao chép và gom lô dùng trong chương 2 và 4.
+- Đề đồ án học phần *Nhập môn Dữ liệu lớn*, mục 4–8, trang 3–6. Phạm vi, yêu cầu đầu ra, tiêu chí chấm điểm và quy định sử dụng AI.
+
+## Lưu trữ và xử lý luồng
 
 Đối chiếu ngày **02/11/2026**. Dự án dùng **Spark 3.5.3, Delta Lake 3.2.1,
 Hadoop S3A 3.3.4**; các trang Delta hiện hành là nguồn giải thích khái niệm,

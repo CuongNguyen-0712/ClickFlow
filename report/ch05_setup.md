@@ -47,21 +47,38 @@ Mọi lệnh gọi qua `run.py` nên chạy được cả trên Windows không c
 | Kiểm chứng | `verify`, `verify-sample`, `test`, `test-*` | đối soát theo ngày (exit 2 nếu lệch); unit/integration test |
 | Thí nghiệm | `bench`, `bench-e3`, `bench-e4b`, `bench-e5` | chạy E1–E5, tổng hợp vào `benchmarks/results/consolidated/ingestion_runs.csv`, tính trung bình và vẽ hình |
 
-## 5.5. Trình tự chạy
+## 5.5. Trình tự chạy luồng Kafka
+
+Chạy từ thư mục gốc trên môi trường riêng. Với máy mới, tạo `.env` và thiết lập thông tin MinIO như phụ lục H. Trước khi đo một ngày, kiểm tra topic, bảng đích và checkpoint cùng thuộc một lượt chạy. Dữ liệu cũ trong cùng phạm vi có thể làm sai phép đếm.
 
 ```powershell
-copy .env.example .env; pip install -r requirements.txt
-python run.py up              # core + monitoring, đợi healthy
-python run.py init-lake; python run.py topics; python run.py sink
-python run.py download; python run.py upload
-$env:DAY="2019-11-01"; $env:SPEED="100"; python run.py replay   # terminal 1
-python run.py stream                                              # terminal 2
-# Khi dữ liệu đã ghi đủ, dùng manifest đo từ log của chính lượt này
-$env:AUDIT_MANIFEST="data/verify/audit.json"
+python run.py up
+python run.py init-lake
+python run.py topics
+python run.py sink
+python run.py download
+python run.py upload
+```
+
+Để tái lập một ngày theo cách hữu hạn, phát xong rồi dùng `stream-drain` để xử lý đến offset cuối đã có. Cách này giúp xác định ranh giới lần chạy. Khi cần đo độ trễ lúc đang phát, phải khởi động `python run.py stream` trước và dùng terminal khác để phát dữ liệu.
+
+```powershell
+$env:DAY = "2019-11-01"
+$env:SPEED = "100"
+New-Item -ItemType Directory -Force data/verify
+python run.py replay
+python run.py stream-drain 2>&1 | Tee-Object -FilePath data/verify/driver.log
+```
+
+Đọc số `delivered` từ dòng `done` trong log simulator. Với lượt sạch ngày 01/11 đã ghi nhận, con số này là 1.445.360. Khi chạy lại, chỉ dùng giá trị đo được của lượt hiện tại. Lệnh dưới minh họa với số liệu ngày đầu, sử dụng PowerShell 7 để lưu log UTF-8.
+
+```powershell
+python -m benchmarks.demo_audit --days 2019-11-01 --sent 1445360 --log data/verify/driver.log --out data/verify/audit.json
+$env:AUDIT_MANIFEST = "data/verify/audit.json"
 python run.py verify
 ```
 
-Chi tiết từng bước, kết quả kiểm chứng và xử lý lỗi: `README.md` (Chạy nhanh) và `docs/runbook.md`.
+Nếu chương trình tạo manifest báo lỗi, kiểm tra lại số ACK, dữ liệu đến muộn và log của tất cả các lần phục hồi trước khi chạy verify. Phép đo có chèn lỗi dùng bộ kiểm tra E6 riêng vì các bản ghi chèn thêm nằm ngoài CSV nguồn.
 
 ## 5.6. Giám sát
 
@@ -70,3 +87,14 @@ Prometheus scrape mỗi 5 s các endpoint `/metrics`: kafka-exporter (offset, la
 Dashboard Grafana **"Ingestion health"** (`src/monitoring/grafana/ingestion_health.json`, tự load khi `make up`, http://localhost:3000) gồm: sự kiện/s vào Kafka và vào bronze/quarantine; consumer lag theo partition; độ trễ ACK p50/p95; bản ghi quarantine theo luật; số broker đang sống; trạng thái scrape; thời gian micro-batch Spark. Ngoài ra: Kafka UI (8080), Spark UI (8090), MinIO Console (9003).
 
 Hình 7.1 ghi nhận hoạt động của dashboard trong lượt phát trực tiếp. Panel độ trễ HTTP chỉ có dữ liệu khi gửi qua Collector. Lag theo consumer group phản ánh các nhóm có commit offset, còn Spark lưu tiến độ trong checkpoint.
+
+## 5.7. Chẩn đoán khi triển khai
+
+| Dấu hiệu | Điểm kiểm tra | Cách xử lý và xác nhận |
+|---|---|---|
+| MinIO không khởi động được | Xem cổng host 9002 và 9003 có đang được dùng | Đổi ánh xạ phía host cùng endpoint của simulator. Kiểm tra dịch vụ healthy và đọc lại danh sách bucket. |
+| Broker thoát với mã 137 | Kiểm tra mức sử dụng RAM và log Docker | Giải phóng tài nguyên của ứng dụng đang cạnh tranh, chạy cấu hình gọn và đợi đủ ba broker trước khi phát tiếp. |
+| Spark dừng giữa lượt nạp | Xem batch cuối đã commit, checkpoint và offset Kafka | Giữ nguyên đường dẫn bảng và checkpoint. Giảm số offset mỗi batch nếu thiếu RAM. Xác nhận ID truy vấn, số dòng và ID duy nhất sau phục hồi. |
+| Verify trả mã 2 | Kiểm tra ngày, phiên bản Delta, manifest và bản ghi chưa gán ngày | Xác minh log đúng phạm vi trước khi kết luận mất dữ liệu. Xem đối chiếu E6 ở mục 6.8. |
+
+Hướng dẫn chi tiết nằm trong [runbook của ClickFlow](../docs/runbook.md).

@@ -56,3 +56,37 @@ Simulator rút ngắn khoảng cách giữa hai sự kiện theo hệ số tốc
 Một dòng phát lại giữ cùng `event_id` nhờ hàm BLAKE2b-128 trên tên tệp, số dòng và nội dung gốc. Trường `event_time` phục vụ phân vùng, còn `produced_at` ghi thời điểm phát. Chênh lệch với `ingested_at` cho biết độ trễ đến đầu micro-batch. Dùng thời gian lịch sử để tính độ trễ sẽ cộng cả khoảng cách nhiều năm giữa thu thập và thực nghiệm.
 
 Trong E6, bộ chèn lỗi dùng seed 42, thêm bản hỏng và bản trùng với xác suất khoảng 0,1% cho mỗi nhóm. Manifest lưu ID và lý do lỗi dự kiến. Đối chiếu theo ID giúp phát hiện cả trường hợp một bản ghi bị mất trong khi một bản khác bị nhân đôi khiến tổng số dòng vẫn khớp.
+
+## 3.5. Theo dấu một sự kiện từ CSV đến bảng Delta
+
+Dòng vật lý thứ ba trong `2019-Nov.csv`, tính cả tiêu đề, ghi một lượt xem máy may. Đoạn dưới giữ nguyên thứ tự chín trường C1.
+
+```csv
+2019-11-01 00:00:00 UTC,view,5000088,2053013566100866035,appliances.sewing_machine,janome,293.65,530496790,8e5f4f83-366c-4f70-860e-ca7417414283
+```
+
+Khi phát lại, simulator tạo ID từ tên tệp, vị trí và nội dung dòng. Tính lại bằng hàm `event_id` trong `src/sources/simulator.py` cho kết quả `01d82fb8340162719a0070b45ff2f23b`. ID này cũng xuất hiện trong kết quả truy vấn `events_for_day` của lượt Demo. Bảng 3.3 liệt kê các trường được truy vấn từ phiên bản 49 của Bronze.
+
+| Thuộc tính | Giá trị đọc lại | Cách kiểm tra |
+|---|---|---|
+| Ngày và giờ sự kiện | 2019-11-01 00:00:00 UTC | Thuộc phân vùng event_date=2019-11-01 |
+| Hành động và sản phẩm | view, 5000088 | Khớp hai trường gốc |
+| Mã danh mục | 2053013566100866035 | Giữ đủ 19 chữ số |
+| Người dùng và giá | 530496790, 293.65 | Khớp giá trị nguồn |
+| produced_at | 2026-12-11 13:46:47.224 UTC | Thời điểm phát lại |
+| ingested_at | 2026-12-11 13:46:50.238 UTC | Thời điểm bắt đầu batch |
+
+Với sự kiện này, chênh lệch giữa hai mốc đo là 3,014 giây. Đây là một quan sát đơn lẻ. Trên toàn bộ ngày 01/11, trung vị đạt 248,648 giây và p95 đạt 391,110 giây trong lượt phát tăng tốc. Độ trễ tích lũy khi Spark ghi chậm hơn tốc độ phát giải thích vì sao cần quan sát cả phân bố.
+
+Nguồn đối chiếu là [báo cáo xác minh ngày 01/11](../benchmarks/results/demo-week-20261211/verify-2019-11-01.json) và [truy vấn Spark SQL](../queries/sample_queries.sql).
+
+## 3.6. Giao diện bàn giao cho giai đoạn sau
+
+| Đầu ra | Định dạng và khóa truy xuất | Người sử dụng |
+|---|---|---|
+| `raw/ecom.events.raw/` | JSON gzip theo giờ tiếp nhận UTC | Vận hành kiểm tra thông điệp đã đến Kafka |
+| `bronze/events/` | Delta, phân vùng event_date, định danh event_id | Processing đọc theo ngày sự kiện |
+| `quarantine/events/` | Delta, phân vùng ingest_date, giữ payload và lý do | Nhóm chất lượng truy vết bằng partition và offset |
+| Báo cáo verify | CSV sáu cột và JSON chẩn đoán | Người nhận kiểm tra ngày, số dòng và kết quả đối soát |
+
+Người nhận cần lưu đường dẫn, ngày sự kiện và phiên bản Delta cùng kết quả tính toán. Nếu truy vấn lại đúng phiên bản, kết quả của lần kiểm tra có thể được so sánh ngay cả khi luồng đã ghi thêm dữ liệu.

@@ -134,6 +134,16 @@ WHERE event_date = DATE '2019-11-01'
 GROUP BY event_type;
 ```
 
+Bảng 4.1. Truy vấn trên phiên bản 49 của Bronze trả về ba nhóm hành động cho ngày 01/11/2019. Nguồn là mục `event_type_totals` trong [kết quả Spark SQL](../benchmarks/results/demo-week-20261211/verify-2019-11-01.json).
+
+| Hành động | Sự kiện | Người dùng phân biệt trong nhóm |
+|---|---:|---:|
+| Xem sản phẩm | 1.403.991 | 223.092 |
+| Thêm vào giỏ | 18.911 | 10.540 |
+| Mua hàng | 22.458 | 16.372 |
+
+Tổng ba nhóm bằng 1.445.360 dòng trong bảng đối soát ngày. Một người có thể xuất hiện ở nhiều nhóm, nên cộng ba cột đếm người dùng sẽ đếm lặp. Lượt mua cũng có thể đến từ giỏ tạo trước ngày quan sát. Để tính tỷ lệ chuyển đổi, nhóm tiếp nhận cần xác định rõ phiên và thời gian theo dõi.
+
 Bộ lọc trực tiếp trên partition là giao diện được khuyến nghị trong
 [sample_queries.sql](../queries/sample_queries.sql). Bằng chứng pruning cần
 cả `PartitionFilters` trong plan và số file runtime được chọn thấp hơn tổng

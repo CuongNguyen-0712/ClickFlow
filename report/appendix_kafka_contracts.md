@@ -102,4 +102,40 @@ Sự kiện hợp lệ bị trùng `event_id` được bỏ qua và đếm, khô
 | TV2 ↔ TV3 | JSON/type64bit/null, metadata Kafka, source_file/time, khử trùng replay | `review_ingestion_boundaries.md` |
 | TV3 ↔ TV4 | Metric, offset/ID audit, đường lake, bằng chứng thay vì chỉ đếm dòng | `review_ingestion_boundaries.md` |
 
-Các hợp đồng C4/C5 còn trường approval pending trong nguồn; phụ lục không tự điền tên hoặc thay chữ ký duyệt của thành viên nhóm.
+Trạng thái phê duyệt C4 và C5 được theo dõi trong biên bản bàn giao của nhóm.
+
+## H. Hướng dẫn kiểm tra từ gói nộp
+
+Giải nén gói ClickFlow và mở PowerShell 7 tại thư mục chứa `run.py`. Mã nguồn dự án được quản lý tại [GitHub ClickFlow](https://github.com/CuongNguyen-0712/ClickFlow). Bản mã đi kèm PDF nằm trong tệp ZIP. Xem yêu cầu môi trường ở mục 5.1.
+
+### H.1. Kiểm tra trên tập mẫu
+
+Tệp `data/sample/events_sample_100k.csv` đã có sẵn. Trên máy mới, cài Docker Compose v2 và Python 3.11 trở lên. Sau khi tạo tệp cấu hình, đặt thông tin truy cập trong `.env` trước khi khởi động dịch vụ.
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+python -m pip install -r requirements.txt
+python run.py up-storage
+python run.py init-lake
+python run.py stream-sample
+$env:DAY = "2019-11-01"
+python run.py verify-sample
+```
+
+Kiểm tra bảng `bronze/sample_events/` có 100.000 dòng và 15 cột, phân vùng theo ngày. Xem trường `match` trong báo cáo. Nhánh mẫu tạo ID từ nội dung bản ghi, đặt partition và offset bằng −1 và để trống thời điểm phát. Vì vậy nó kiểm tra bước đọc, ghi và truy vấn Delta. Muốn kiểm tra Kafka và độ trễ, dùng quy trình ở mục 5.5.
+
+### H.2. Đối chiếu số liệu đã lưu
+
+Trong thư mục `benchmarks/results/`, mở `demo-week-20261211/reconcile.csv` để kiểm tra bảy ngày dữ liệu sạch. Với dữ liệu có lỗi, so sánh `e6-20261212/e6.csv` và `e6-20261212/accounting.csv`. Hai cột data_match và strict_match phân biệt phép đối soát đầu ra với kiểm tra bổ sung theo bộ đếm Spark.
+
+```powershell
+python -m benchmarks.e6_audit benchmarks/results/e6-20261212
+python -m benchmarks.collect_runs
+python -m benchmarks.ingestion_runs --runs benchmarks/results/consolidated/ingestion_runs.csv summarize
+```
+
+Kết quả mong đợi của kiểm tra E6 là 7/7 ngày khớp dữ liệu và 4/7 ngày khớp đồng thời bộ đếm. Bảng tổng hợp có 155 lượt đo. Hai cảnh báo về E4a và E4b phản ánh mỗi kịch bản phục hồi có một lượt đủ bằng chứng.
+
+### H.3. Tệp minh chứng
+
+Video `report/ClickFlow_demo.mp4` dài 5 phút 27 giây. Đoạn Kafka UI bắt đầu ở 02:24, phần phục hồi Spark ở 03:33. Các bảng dữ liệu đính kèm PDF có thể mở từ mục Attachments của trình đọc PDF hoặc từ thư mục kết quả trong ZIP.

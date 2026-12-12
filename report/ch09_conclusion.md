@@ -9,7 +9,11 @@
 - **Số liệu cho từng quyết định thiết kế:** acks=all + idempotence + lz4 (E1), trigger 10 s + OPTIMIZE hằng ngày (E3, E5), partition theo `event_date` cho pruning (E5). Mỗi số đều có file gốc trong `benchmarks/results/` và lặp ≥ 3 lần ở các thí nghiệm chính.
 - **Vận hành:** dashboard Grafana "Ingestion health" tự provision, `make verify` đối soát theo ngày với manifest drop count đo được, runbook xử lý lỗi thường gặp.
 
-## 9.2. Hướng mở rộng
+## 9.2. Điều kiện bàn giao cho Processing
+
+Nhóm nhận có thể bắt đầu bằng truy vấn tổng hợp theo loại hành động ở mục 4.7.6. Với mỗi ngày, cần lưu phiên bản Bronze và kết quả đối soát tương ứng. Khi cần điều tra sai lệch, nhóm vận hành truy ngược theo event_id hoặc cặp partition và offset. Với bản ghi hỏng không xác định được thời điểm sự kiện, ngày tiếp nhận chỉ dùng để tìm tệp Quarantine.
+
+## 9.3. Hướng mở rộng
 
 - **Đối soát không phụ thuộc metric:** thay `duplicates_dropped` trong phương trình `verify` bằng số offset Kafka trừ bronze và quarantine; sửa `process_batch` để mỗi batch chỉ được tính một lần (lỗi counter âm ở E6).
 - **Mức Full và thêm tháng:** nạp cả tháng 11/2019 (67.501.979 sự kiện) rồi thêm `2019-Oct.csv` (~42 triệu). Cần máy RAM lớn hơn, hoặc giữ `max_offsets_per_trigger` ≤ 100.000 và nạp theo tuần.

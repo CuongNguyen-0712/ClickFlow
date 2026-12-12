@@ -43,20 +43,21 @@ a{color:#08626a;text-decoration:none;overflow-wrap:anywhere}
 figure {margin:12pt 0;text-align:center}
 img{max-width:100%;max-height:80mm}
 figcaption{font-size:9pt;color:#36596b;font-style:italic}
-h1[id^=chuong-4],h1[id^=chuong-5],h1[id^=chuong-6],h1[id^=chuong-2],h1[id^=chuong-3],h1[id^=chuong-8],h1[id^=chuong-9],h1[id^=khai-bao],h1[id^=tai-lieu]{break-before:auto;margin-top:18pt;break-after:avoid}
+h1[id^=chuong-4],h1[id^=chuong-5],h1[id^=chuong-6],h1[id^=chuong-2],h1[id^=chuong-3],h1[id^=chuong-8],h1[id^=khai-bao],h1[id^=tai-lieu]{break-before:auto;margin-top:18pt;break-after:avoid}
 header{border-top:6pt solid #0c666a;padding-top:18pt}
 header strong{letter-spacing:2pt;color:#08626a}
 header h1{break-before:avoid;font-size:50pt;border:0;margin:36mm 0 0;padding:0}
-header h2{font-size:21pt;line-height:1.35;max-width:145mm;margin:0 0 28mm}
-header p{font-size:12pt}
+header h2{font-size:21pt;line-height:1.35;max-width:145mm;margin:0 0 21mm}
+header p{font-size:12pt}header p:first-of-type{margin-bottom:16pt}
 header footer{margin-top:23mm;border-top:1pt solid #abc4c7;padding-top:10pt}
-nav a{display:flex;justify-content:space-between;padding:5pt 0;border-bottom:1px solid #d4e4e6}
+nav a{display:flex;font-size:10pt;justify-content:space-between;padding:3pt 0;border-bottom:1px solid #d4e4e6}
 *{-webkit-print-color-adjust:exact}
 """
 COVER = """
-<header><strong>ĐỒ ÁN BIG DATA &nbsp; / &nbsp; THÁNG 12 NĂM 2026</strong>
+<header><strong>BÁO CÁO GIỮA KỲ &nbsp; / &nbsp; NHẬP MÔN DỮ LIỆU LỚN</strong>
 <h1>ClickFlow</h1>
 <h2>Thu nhận và lưu trữ luồng sự kiện thương mại điện tử</h2>
+<p>Lớp học phần</p>
 <p>Thơ Trần &nbsp; · &nbsp; Nguồn dữ liệu và mô phỏng</p>
 <p>Tiến An &nbsp; · &nbsp; Kafka và tiếp nhận sự kiện</p>
 <p>Thanh Trúc &nbsp; · &nbsp; Spark và Delta Lake</p>
@@ -64,8 +65,8 @@ COVER = """
 <footer>Hệ thống xử lý luồng trên Kafka, Spark Structured Streaming và MinIO<br>
 Dữ liệu hành vi tháng 11/2019 &nbsp; · &nbsp; Báo cáo ngày 12/12/2026</footer></header>
 <h1>Tóm tắt</h1>
-<p>ClickFlow tiếp nhận sự kiện qua Kafka, kiểm tra chúng bằng Spark và lưu các bản ghi hợp lệ vào Delta Lake. Nhóm đã khảo sát 67.501.979 dòng nguồn và đối soát trọn tuần đầu với 11.570.698 sự kiện. Sau khi Docker khởi động lại, Spark tiếp tục từ checkpoint và số dòng Bronze khớp nguồn cả bảy ngày.</p>
-<p>Khi chèn lỗi, cả 11.654 bản hỏng đều vào đúng nhóm cách ly và mỗi ID trong 11.543 trường hợp trùng chỉ còn một bản trong Bronze. Bộ đếm Spark cao hơn 405 lượt ở ba ngày cuối. Kết quả này cho thấy cần đối chiếu trực tiếp trên dữ liệu đã ghi trước khi kết luận từ số liệu giám sát.</p>
+<p>Trong thương mại điện tử, một sự kiện bị mất hoặc ghi hai lần có thể làm sai kết quả phân tích hành vi. ClickFlow giải quyết bài toán đưa luồng sự kiện từ Kafka vào kho dữ liệu có thể truy vấn và đối soát theo ngày. Nhóm dùng bộ mô phỏng để phát lại các lượt xem, thêm vào giỏ và mua hàng qua producer hoặc API. Spark Structured Streaming kiểm tra dữ liệu, loại bản trùng và ghi hai bảng Delta trên MinIO. Kafka Connect lưu thêm bản sao JSON nén để truy vết.</p>
+<p>Nhóm đã khảo sát 67.501.979 dòng nguồn của tháng 11/2019. Trong tuần đầu, cả 11.570.698 sự kiện đều khớp sau khi khôi phục từ checkpoint. Khi chèn lỗi, hệ thống cách ly đúng 11.654 bản hỏng và giữ một bản cho mỗi ID trong 11.543 trường hợp trùng. Bộ đếm Spark ghi thừa 405 lượt trong ba ngày. Đối chiếu log giao nhận với dữ liệu đã ghi giúp phân biệt sai lệch giám sát với mất dữ liệu. Các phép đo trên một máy cũng cho thấy tăng số worker chưa cải thiện ổn định thông lượng ghi.</p>
 <h2>Mục lục</h2>
 """
 
@@ -101,6 +102,19 @@ def render_part(part):
     return re.sub(r'<a href="(?!https?://|#)([^"]+)">(.+?)</a>', source_link, html, flags=re.S)
 
 
+def add_class_field(page):
+    label = page.search_for("Lớp học phần")[0]
+    field = pymupdf.Widget()
+    field.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+    field.field_name = "lop_hoc_phan"
+    field.field_label = "Lớp học phần"
+    field.rect = pymupdf.Rect(label.x1 + 12, label.y0 - 2, 430, label.y1 + 1)
+    field.text_fontsize = 12
+    field.text_color = (0.09, 0.18, 0.23)
+    field.fill_color = (0.94, 0.97, 0.97)
+    page.add_widget(field)
+
+
 def build(out, browser):
     exe = browser or next((b for b in BROWSERS if Path(b).exists() or shutil.which(b)), None)
     if not exe:
@@ -130,6 +144,7 @@ def build(out, browser):
                 pages = [next(i for i, text in enumerate(starts, 1) if title[:22] in text and i > 2)
                          for title in titles]
                 if attempt:
+                    add_class_field(doc[0])
                     doc.set_toc([[1, title, page] for title, page in zip(titles, pages)])
                     for name in EVIDENCE:
                         path = REPORT.parent / name

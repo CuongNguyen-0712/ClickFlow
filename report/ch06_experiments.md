@@ -195,12 +195,18 @@ Kết luận: luật chất lượng tách đúng 100% bản ghi hỏng và trù
 
 Quét toàn bộ CSV thu được 67.501.979 dòng trong 30 ngày. Lượt Demo đã đối soát 11.570.698 dòng. Để đánh giá sức tải tháng, quy trình chia tháng thành từng đợt tối đa bảy ngày, ghi vào bảng và checkpoint riêng, rồi đối chiếu theo từng ngày. Chỉ khi có đủ 30 báo cáo khớp mới có thể kết luận về tính toàn vẹn của cả tháng. Thời gian quét CSV không đại diện cho thời gian nạp qua Kafka và Delta.
 
-## 6.10. Đối chiếu mục tiêu với bằng chứng
+## 6.10. Đối chiếu với thang điểm giữa kỳ
 
-| Mục tiêu | Bằng chứng | Giới hạn |
-|---|---|---|
-| Khối lượng và tốc độ | Hình 3.1, E1, E2 | Tải thử trên một máy |
-| Độ trễ | E3, dashboard ở chương 7 | Mốc đo trước commit Delta |
-| Chịu lỗi | E4a, E4b và lần khôi phục Demo | Một broker hoặc một driver |
-| Tổ chức dữ liệu | E5, sơ đồ vùng lưu trữ | 100.000 dòng thử nghiệm |
-| Chất lượng | E6 và đối soát theo ngày | Bộ đếm chênh lệch trong ba ngày |
+Bảng 6.8 dẫn tới bằng chứng cho từng tiêu chí ở mục 6.2, trang 5 của đề học phần Nhập môn Dữ liệu lớn. Cột điểm ghi trọng số tối đa do giảng viên quy định.
+
+| Tiêu chí | Điểm tối đa | Minh chứng trong báo cáo |
+|---|---:|---|
+| Hoàn thành hệ thống theo phạm vi | 2,5 | Mục 1.1 và 3.5–3.6 xác định giao diện Kafka → MinIO. Bảng 7.1 đối soát đủ bảy ngày, mục 7.4 xác nhận phân vùng. |
+| Thiết kế và triển khai kỹ thuật | 2,0 | Hình 4.1 và 5.1, hợp đồng C1–C5, cấu hình Kafka, checkpoint và cơ chế MERGE ở chương 4. |
+| Thực nghiệm và bằng chứng hoạt động | 2,0 | Bảng 6.1–6.7, ảnh Grafana, Kafka UI, log E4 và phép kiểm độc lập E6. |
+| Đặc trưng Big Data và khả năng mở rộng | 1,5 | Mục 1.3, hình 3.1 và E2. Ma trận 24 lượt đo kiểm tra từ 1 đến 12 partition và 1–2 worker trên cùng máy. |
+| Phân tích kết quả và thảo luận | 1,0 | Chương 8 phân tích độ trễ, file nhỏ, đánh đổi độ bền và sai lệch bộ đếm. Chương 9 nêu giới hạn khi mở rộng. |
+| Chất lượng báo cáo và khả năng tái lập | 1,0 | Chương 5 và phụ lục H hướng dẫn chạy từ mẫu 100.000 dòng. Có mã nguồn, cấu hình, nguồn số liệu, phân công và khai báo AI. |
+| **Tổng** | **10,0** | **Sáu tiêu chí theo đề** |
+
+Kết quả kiểm chứng xuyên suốt áp dụng cho tuần 01–07/11. Số liệu toàn tháng ở chương 3 mô tả đầu vào. Các lần chạy E4 và E6 có phạm vi riêng, nên kết luận về phục hồi và chất lượng chỉ áp dụng cho kịch bản đã thử.
