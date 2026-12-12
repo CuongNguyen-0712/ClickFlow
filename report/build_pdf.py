@@ -70,14 +70,35 @@ Dữ liệu hành vi tháng 11/2019 &nbsp; · &nbsp; Báo cáo ngày 12/12/2026<
 """
 
 
+EVIDENCE = [
+    "benchmarks/results/eda-2019-Nov.json",
+    "benchmarks/results/e6-20261212/accounting.csv",
+    "benchmarks/results/e6-20261212/minio-listing.json",
+    "benchmarks/results/consolidated/ingestion_runs_summary.csv",
+]
+SOURCE_REVISION = "df8303192a487de95daeb0d276f911b693411d9f"
+
+
+def source_link(match):
+    target, label = match.groups()
+    file, _, anchor = target.partition("#")
+    path = (REPORT / file).resolve().relative_to(REPORT.parent).as_posix()
+    if path in EVIDENCE:
+        return f"{label} (tệp đính kèm <code>{Path(path).name}</code>)"
+    if file == "references_storage.md" and anchor:
+        return f'<a href="#{anchor}">{label}</a>'
+    if file == "ch06_experiments.md":
+        return f'<a href="#chuong-6-thuc-nghiem-va-ket-qua">{label}</a>'
+    url = f"https://github.com/CuongNguyen-0712/ClickFlow/blob/{SOURCE_REVISION}/{path}"
+    return f'<a href="{url}">{label}</a>'
+
+
 def render_part(part):
     text = (REPORT / part).read_text(encoding="utf8")
     html = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
     html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" /></p>',
                   r'<figure><img src="\2"><figcaption>\1</figcaption></figure>', html)
-    return re.sub(r'href="(?!https?://|#)([^"]+)"',
-                  lambda m: 'href="https://github.com/CuongNguyen-0712/ClickFlow/blob/codex/bigdata-final-report/'
-                  + (REPORT / m[1]).resolve().relative_to(REPORT.parent).as_posix() + '"', html)
+    return re.sub(r'<a href="(?!https?://|#)([^"]+)">(.+?)</a>', source_link, html, flags=re.S)
 
 
 def build(out, browser):
@@ -110,6 +131,9 @@ def build(out, browser):
                          for title in titles]
                 if attempt:
                     doc.set_toc([[1, title, page] for title, page in zip(titles, pages)])
+                    for name in EVIDENCE:
+                        path = REPORT.parent / name
+                        doc.embfile_add(path.name, path.read_bytes(), filename=path.name)
                     doc.save(out, garbage=4, deflate=True)
                     print(out, len(doc), pages)
     return source
