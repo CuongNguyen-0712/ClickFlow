@@ -1,0 +1,720 @@
+{
+  "event": "processing_verification",
+  "parameters": {
+    "day": "2019-11-03",
+    "bronze_path": "s3a://lake/bronze/events",
+    "bronze_version": 49
+  },
+  "source_path": "s3a://lake/raw/csv/2019-Nov.csv",
+  "quarantine_path": "s3a://lake/quarantine/events",
+  "quarantine_version": 0,
+  "sample": false,
+  "ingest_from": null,
+  "ingest_to": null,
+  "audit_evidence": "manifest",
+  "results": {
+    "reconciliation": [
+      {
+        "event_date": "2019-11-03",
+        "rows_source": 1567774,
+        "rows_bronze": 1567774,
+        "rows_quarantine": 0,
+        "duplicates_dropped": 0,
+        "match": true
+      }
+    ],
+    "accounting_diagnostics": [
+      {
+        "event_date": "2019-11-03",
+        "evidence_complete": true,
+        "duplicates_dropped": 0,
+        "late_records_dropped": 0,
+        "durable_duplicates_ignored": 0,
+        "rows_source_unassigned": 0,
+        "rows_quarantine_unassigned": 0
+      }
+    ],
+    "null_rates": [
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "brand",
+        "rows_total": 1567774,
+        "null_count": 222602,
+        "null_ratio": 0.1419860260471216
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "category_code",
+        "rows_total": 1567774,
+        "null_count": 495762,
+        "null_ratio": 0.3162203225720034
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "category_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "event_date",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "event_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "event_time",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "event_type",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "ingested_at",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "kafka_offset",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "kafka_partition",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "price",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "produced_at",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "product_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "user_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "bronze",
+        "column_name": "user_session",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "quarantine",
+        "column_name": "error_reason",
+        "rows_total": 0,
+        "null_count": 0,
+        "null_ratio": null
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "quarantine",
+        "column_name": "ingest_date",
+        "rows_total": 0,
+        "null_count": 0,
+        "null_ratio": null
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "quarantine",
+        "column_name": "ingested_at",
+        "rows_total": 0,
+        "null_count": 0,
+        "null_ratio": null
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "quarantine",
+        "column_name": "kafka_offset",
+        "rows_total": 0,
+        "null_count": 0,
+        "null_ratio": null
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "quarantine",
+        "column_name": "kafka_partition",
+        "rows_total": 0,
+        "null_count": 0,
+        "null_ratio": null
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "quarantine",
+        "column_name": "payload",
+        "rows_total": 0,
+        "null_count": 0,
+        "null_ratio": null
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "brand",
+        "rows_total": 1567774,
+        "null_count": 222602,
+        "null_ratio": 0.1419860260471216
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "category_code",
+        "rows_total": 1567774,
+        "null_count": 495762,
+        "null_ratio": 0.3162203225720034
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "category_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "event_time",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "event_type",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "price",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "product_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "user_id",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      },
+      {
+        "event_date": "2019-11-03",
+        "dataset": "source",
+        "column_name": "user_session",
+        "rows_total": 1567774,
+        "null_count": 0,
+        "null_ratio": 0.0
+      }
+    ],
+    "duplicate_event_ids": [],
+    "events_for_day": [
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:00",
+        "event_type": "view",
+        "product_id": 52900078,
+        "category_id": 2139150089359196199,
+        "price": 78.74,
+        "user_id": 561433996,
+        "event_id": "365b964b4cc718cccb980fef9e2062eb",
+        "produced_at": "2026-12-11 13:49:45.299000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:00",
+        "event_type": "view",
+        "product_id": 26403651,
+        "category_id": 2053013563651392361,
+        "price": 346.57,
+        "user_id": 531809964,
+        "event_id": "80bfdf50ba544d0062a39e90059c18f7",
+        "produced_at": "2026-12-11 13:49:45.299000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:00",
+        "event_type": "view",
+        "product_id": 1004159,
+        "category_id": 2053013555631882655,
+        "price": 1253.07,
+        "user_id": 556146100,
+        "event_id": "8664ec890510ab87d1ce4e14d6002da3",
+        "produced_at": "2026-12-11 13:49:45.299000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:02",
+        "event_type": "view",
+        "product_id": 15200489,
+        "category_id": 2053013553484398879,
+        "price": 62.81,
+        "user_id": 552200763,
+        "event_id": "38881057e8b7272854b8f98974725be5",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:02",
+        "event_type": "view",
+        "product_id": 1005160,
+        "category_id": 2053013555631882655,
+        "price": 210.69,
+        "user_id": 517448940,
+        "event_id": "47edeed5c580aa7aaef613f06247c5be",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:02",
+        "event_type": "view",
+        "product_id": 22700076,
+        "category_id": 2053013556168753601,
+        "price": 37.32,
+        "user_id": 512988414,
+        "event_id": "c5edff1ccca8a207ca2080edb4c877a8",
+        "produced_at": "2026-12-11 13:49:45.319000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:03",
+        "event_type": "view",
+        "product_id": 28401481,
+        "category_id": 2053013566209917945,
+        "price": 59.2,
+        "user_id": 512705879,
+        "event_id": "1a266b97cb7e6ef90d2ae335a82b1b69",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:03",
+        "event_type": "view",
+        "product_id": 26403945,
+        "category_id": 2053013563651392361,
+        "price": 24.45,
+        "user_id": 512603428,
+        "event_id": "a14a9064e2d3c1754fd5a6b3795fe98a",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:03",
+        "event_type": "view",
+        "product_id": 13200723,
+        "category_id": 2053013557192163841,
+        "price": 134.11,
+        "user_id": 527734846,
+        "event_id": "b3a6b35ecebd2feb705c4a40c88ebc93",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:04",
+        "event_type": "view",
+        "product_id": 1005105,
+        "category_id": 2053013555631882655,
+        "price": 1347.85,
+        "user_id": 515005385,
+        "event_id": "f6bfaec22951d182fbba9c6c56d83c43",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:05",
+        "event_type": "view",
+        "product_id": 6800659,
+        "category_id": 2053013554222596431,
+        "price": 64.4,
+        "user_id": 552679893,
+        "event_id": "05985c8521b9aa9ce144659a99084359",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:05",
+        "event_type": "view",
+        "product_id": 27800079,
+        "category_id": 2079713978300236035,
+        "price": 61.78,
+        "user_id": 538474324,
+        "event_id": "d8ecaf961c02c0c8abb24386073b04ea",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:06",
+        "event_type": "view",
+        "product_id": 12703415,
+        "category_id": 2053013553559896355,
+        "price": 48.91,
+        "user_id": 530200352,
+        "event_id": "962be2aaaccd56d33acf6e1c62c771e6",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:07",
+        "event_type": "view",
+        "product_id": 1002544,
+        "category_id": 2053013555631882655,
+        "price": 458.16,
+        "user_id": 517363568,
+        "event_id": "1b06b98762f04fa756f583eea97a5298",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:07",
+        "event_type": "view",
+        "product_id": 17100025,
+        "category_id": 2053013558349791811,
+        "price": 48.14,
+        "user_id": 543090427,
+        "event_id": "2150dc2eebb017707dee4c9e41c439d6",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:07",
+        "event_type": "view",
+        "product_id": 10700055,
+        "category_id": 2053013561277416167,
+        "price": 35.52,
+        "user_id": 545567037,
+        "event_id": "8030f37501c132514932313f446e56a2",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:07",
+        "event_type": "view",
+        "product_id": 17800416,
+        "category_id": 2053013559868129947,
+        "price": 1101.68,
+        "user_id": 512391657,
+        "event_id": "cedcfa96a4395573d4a55170cd25574a",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:08",
+        "event_type": "view",
+        "product_id": 9800441,
+        "category_id": 2053013554071601477,
+        "price": 26.39,
+        "user_id": 516648632,
+        "event_id": "42b674617ab16f46e72f2be728d01503",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:09",
+        "event_type": "view",
+        "product_id": 15200489,
+        "category_id": 2053013553484398879,
+        "price": 62.81,
+        "user_id": 552200763,
+        "event_id": "f32b819d6189dc1ca2bcbbab3597de5b",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:01:47.681000"
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_time": "2019-11-03 00:00:10",
+        "event_type": "view",
+        "product_id": 1480400,
+        "category_id": 2053013561092866779,
+        "price": 1187.91,
+        "user_id": 549274028,
+        "event_id": "5884c0c4001248b638ed9277c7e3dafd",
+        "produced_at": "2026-12-11 13:49:45.320000",
+        "ingested_at": "2026-12-11 14:03:19.890000"
+      }
+    ],
+    "event_type_totals": [
+      {
+        "event_date": "2019-11-03",
+        "event_type": "cart",
+        "rows": 20211,
+        "users": 10881
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_type": "purchase",
+        "rows": 22145,
+        "users": 16550
+      },
+      {
+        "event_date": "2019-11-03",
+        "event_type": "view",
+        "rows": 1525418,
+        "users": 240170
+      }
+    ],
+    "product_activity": [
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004856,
+        "views": 14501,
+        "carts": 1075,
+        "purchases": 919,
+        "revenue": 117548.35
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004767,
+        "views": 13283,
+        "carts": 1069,
+        "purchases": 734,
+        "revenue": 177547.46
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1005115,
+        "views": 13621,
+        "carts": 662,
+        "purchases": 491,
+        "revenue": 456729.25
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004833,
+        "views": 6584,
+        "carts": 540,
+        "purchases": 391,
+        "revenue": 66500.26
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 4804056,
+        "views": 6641,
+        "carts": 535,
+        "purchases": 340,
+        "revenue": 54496.94
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004870,
+        "views": 7186,
+        "carts": 483,
+        "purchases": 325,
+        "revenue": 88215.63
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1002544,
+        "views": 7056,
+        "carts": 509,
+        "purchases": 311,
+        "revenue": 142480.1
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004249,
+        "views": 7537,
+        "carts": 349,
+        "purchases": 262,
+        "revenue": 189782.8
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1005105,
+        "views": 7430,
+        "carts": 276,
+        "purchases": 242,
+        "revenue": 325869.23
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004836,
+        "views": 5109,
+        "carts": 380,
+        "purchases": 235,
+        "revenue": 52679.95
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1005100,
+        "views": 4918,
+        "carts": 326,
+        "purchases": 225,
+        "revenue": 31262.17
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 5100816,
+        "views": 5266,
+        "carts": 369,
+        "purchases": 211,
+        "revenue": 6237.06
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1002524,
+        "views": 3829,
+        "carts": 255,
+        "purchases": 193,
+        "revenue": 102583.36
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004873,
+        "views": 5192,
+        "carts": 254,
+        "purchases": 171,
+        "revenue": 61798.81
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1002633,
+        "views": 3394,
+        "carts": 150,
+        "purchases": 139,
+        "revenue": 49805.09
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1003306,
+        "views": 4016,
+        "carts": 175,
+        "purchases": 129,
+        "revenue": 74193.15
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004750,
+        "views": 3282,
+        "carts": 200,
+        "purchases": 119,
+        "revenue": 23206.11
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004838,
+        "views": 3555,
+        "carts": 201,
+        "purchases": 116,
+        "revenue": 20748.92
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1004858,
+        "views": 2225,
+        "carts": 121,
+        "purchases": 116,
+        "revenue": 14839.75
+      },
+      {
+        "event_date": "2019-11-03",
+        "product_id": 1005135,
+        "views": 3399,
+        "carts": 128,
+        "purchases": 112,
+        "revenue": 185575.1
+      }
+    ],
+    "ingestion_latency": [
+      {
+        "event_date": "2019-11-03",
+        "rows_with_produced_at": 1567774,
+        "latency_seconds_p50_p95": [
+          "873.314000",
+          "962.581000"
+        ]
+      }
+    ],
+    "partition_pruning": [
+      {
+        "plan": "== Physical Plan ==\n* Project (3)\n+- * ColumnarToRow (2)\n   +- Scan parquet  (1)\n\n\n(1) Scan parquet \nOutput [4]: [product_id#4090L, user_id#4095L, event_id#4097, event_date#4102]\nBatched: true\nLocation: PreparedDeltaFileIndex [s3a://lake/bronze/events]\nPartitionFilters: [isnotnull(event_date#4102), (event_date#4102 = 2019-11-03)]\nReadSchema: struct<product_id:bigint,user_id:bigint,event_id:string>\n\n(2) ColumnarToRow [codegen id : 1]\nInput [4]: [product_id#4090L, user_id#4095L, event_id#4097, event_date#4102]\n\n(3) Project [codegen id : 1]\nOutput [3]: [event_id#4097, user_id#4095L, product_id#4090L]\nInput [4]: [product_id#4090L, user_id#4095L, event_id#4097, event_date#4102]\n\n"
+      }
+    ]
+  }
+}

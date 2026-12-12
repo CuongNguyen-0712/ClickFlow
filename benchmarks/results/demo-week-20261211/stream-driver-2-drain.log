@@ -1,0 +1,116 @@
+26/12/11 15:08:00 INFO SparkContext: Running Spark version 3.5.3
+26/12/11 15:08:00 INFO SparkContext: OS info Linux, 6.18.40.1-microsoft-standard-WSL2, amd64
+26/12/11 15:08:00 INFO SparkContext: Java version 17.0.12
+26/12/11 15:08:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 15:08:00 INFO ResourceUtils: ==============================================================
+26/12/11 15:08:00 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 15:08:00 INFO ResourceUtils: ==============================================================
+26/12/11 15:08:00 INFO SparkContext: Submitted application: stream-to-bronze-kafka
+26/12/11 15:08:00 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 15:08:00 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/11 15:08:00 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 15:08:00 INFO SecurityManager: Changing view acls to: spark
+26/12/11 15:08:00 INFO SecurityManager: Changing modify acls to: spark
+26/12/11 15:08:00 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 15:08:00 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 15:08:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/11 15:08:01 INFO Utils: Successfully started service 'sparkDriver' on port 33883.
+26/12/11 15:08:01 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 15:08:01 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 15:08:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 15:08:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 15:08:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 15:08:01 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cc006d6d-dda4-48ae-b485-01dd5c4b71a2
+26/12/11 15:08:01 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/11 15:08:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 15:08:01 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 15:08:01 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 15:08:01 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/11 15:08:01 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.6:7077 after 24 ms (0 ms spent in bootstraps)
+26/12/11 15:08:01 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261211150801-0000
+26/12/11 15:08:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37409.
+26/12/11 15:08:01 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:37409
+26/12/11 15:08:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 15:08:02 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 37409, None)
+26/12/11 15:08:02 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:37409 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 37409, None)
+26/12/11 15:08:02 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 37409, None)
+26/12/11 15:08:02 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 37409, None)
+26/12/11 15:08:02 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211150801-0000/0 on worker-20261211150751-172.18.0.8-38283 (172.18.0.8:38283) with 2 core(s)
+26/12/11 15:08:02 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211150801-0000/0 on hostPort 172.18.0.8:38283 with 2 core(s), 1500.0 MiB RAM
+26/12/11 15:08:02 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211150801-0000/1 on worker-20261211150751-172.18.0.7-40803 (172.18.0.7:40803) with 2 core(s)
+26/12/11 15:08:02 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211150801-0000/1 on hostPort 172.18.0.7:40803 with 2 core(s), 1500.0 MiB RAM
+26/12/11 15:08:02 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211150801-0000/0 is now RUNNING
+26/12/11 15:08:02 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211150801-0000/1 is now RUNNING
+26/12/11 15:08:02 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/11 15:08:06 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/11 15:08:24 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/quarantine/events"}
+26/12/11 15:08:47 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "driver_pid": 155, "metrics_port": 8002}
+26/12/11 15:08:48 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+{"event": "stream_batch_committed", "batch_id": 18, "input_rows": 499997, "bronze_inserted": 499997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 18, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 19, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 19, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 20, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 20, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 21, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 21, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 22, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 22, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 23, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 23, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 24, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 24, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 25, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 25, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 26, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 26, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 27, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 27, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 28, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 28, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 29, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 29, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 30, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 30, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 31, "input_rows": 99995, "bronze_inserted": 99995, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 31, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 32, "input_rows": 99995, "bronze_inserted": 99995, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 32, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 33, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 33, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 34, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 34, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 35, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 35, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 36, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 36, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 37, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 37, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 38, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 38, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 39, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 39, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 40, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 40, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 41, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 41, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 42, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 42, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 43, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 43, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 44, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 44, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 45, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 45, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 46, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 46, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 47, "input_rows": 99996, "bronze_inserted": 99996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 47, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 48, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 48, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 49, "input_rows": 66235, "bronze_inserted": 66235, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 49, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "dedup_progress", "query_id": "235f2ac9-a7e2-4019-b91e-95d0a7a70d12", "run_id": "4c9cfb3e-6a73-494a-9362-1cba33603dbf", "batch_id": 50, "duplicates_dropped": 0, "late_records_dropped": 0}
