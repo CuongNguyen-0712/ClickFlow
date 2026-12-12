@@ -1,0 +1,69 @@
+# Cấu hình dùng chung cho simulator, producer, Collector API, Spark. Đọc qua src/common/config.py.
+
+kafka:
+  bootstrap_servers: localhost:29092,localhost:29093,localhost:29094   # từ máy host
+  bootstrap_servers_internal: kafka-1:9092,kafka-2:9092,kafka-3:9092   # từ trong Docker
+  topic: ecom.events.raw
+
+producer:            # confluent-kafka, thay đổi trong E1
+  enable.idempotence: true
+  acks: all
+  compression.type: lz4
+  linger.ms: 20
+  batch.size: 262144
+
+simulator:
+  kaggle_dataset: mkechinov/ecommerce-behavior-data-from-multi-category-store   # `make download` tải về data/raw/
+  source: s3://lake/raw/csv/   # `make upload` đẩy CSV lên đây; mọi thành phần đọc qua s3fs với lake.endpoint_host
+  files: [2019-Nov.csv]        # ưu tiên 1; thêm 2019-Oct.csv (ưu tiên 2) khi mở rộng Full — xem README "Dữ liệu nguồn"
+  chunk_size: 100000
+  speed: 100           # hệ số tăng tốc theo event_time; 0 = tối đa (có rate limit)
+  max_rate: 50000      # sự kiện/s khi speed = 0, tính cho tổng các tiến trình (chia đều cho từng tiến trình)
+  metrics_port: 8001   # /metrics cho Prometheus (configs/prometheus.yml → host.docker.internal:8001)
+  log_interval_s: 5    # chu kỳ log progress (JSON)
+  mode: producer       # producer | http (lô <= collector.max_batch tới collector.url)
+  http_linger_ms: 100  # mode http: gửi lô chưa đủ khi sự kiện đầu lô đã chờ chừng này
+  http_retries: 5      # mode http: số lần thử lại khi 503 / 5xx / 429 / lỗi mạng (backoff 0.2s × 2^n, tối đa 5s)
+  http_timeout_s: 10
+  fault_injection:     # --faults / --no-faults ghi đè enabled, --seed ghi đè seed
+    enabled: false
+    corrupt_ratio: 0.001
+    duplicate_ratio: 0.001
+    seed: 42
+    manifest_dir: data/manifests   # faults_<day>_seed<seed>.json: số chèn theo loại để đối soát E6
+
+collector:
+  url: http://localhost:8000/events
+  max_batch: 500
+
+lake:
+  bucket: lake
+  endpoint: http://minio:9000            # từ trong Docker (Spark, Connect)
+  endpoint_host: http://localhost:9002   # từ máy host (simulator, make_sample)
+  raw_csv: s3a://lake/raw/csv/           # CSV gốc tải tay
+  raw: s3a://lake/raw/ecom.events.raw/   # JSON gzip từ Kafka Connect
+  bronze: s3a://lake/verify-20261211/bronze/events/
+  quarantine: s3a://lake/verify-20261211/quarantine/events/
+  checkpoints: s3a://lake/verify-20261211/_checkpoints/
+
+stream:
+  source: kafka        # kafka continuous streaming | sample finite batch
+  sample_path: /opt/app/data/sample/events_sample_100k.csv
+  sample_rows: 100000
+  sample_day: '2019-11-01'
+  sample_bronze_path: s3a://lake/bronze/sample_events/
+  trigger_seconds: 10
+  watermark: 1 hour
+  max_offsets_per_trigger: 100000
+  starting_offsets: earliest   # chỉ áp dụng lần đầu; sau đó resume từ checkpoint
+  checkpoint_path: s3a://lake/verify-20261211/_checkpoints/kafka_to_delta_watermark_v1/  # stateful plan; giữ checkpoint stateless cũ
+  query_name: clickflow-kafka-to-delta
+  metrics_port: 8002
+
+maintenance:
+  retention_hours: 720           # 30 ngày; VACUUM mặc định DRY RUN
+  time_travel_hours: 720         # yêu cầu giữ time travel 30 ngày
+  max_stream_lag_hours: 168      # stream được phép gián đoạn tối đa 7 ngày
+  max_transaction_hours: 24      # tăng nếu transaction có thể chạy lâu hơn
+  target_file_size_bytes: 134217728  # mục tiêu OPTIMIZE 128 MiB
+  small_file_size_bytes: 16777216    # log file nhỏ <16 MiB

@@ -3,7 +3,7 @@
 #        make replay DAY=2019-11-01..2019-11-04 SPEED=0 WORKERS=4   # nhiều ngày song song
 DAY   ?= 2019-11-01
 SPEED ?= 100
-export DAY SPEED WORKERS MODE STREAM_CONFIG CLOSED_BEFORE
+export DAY SPEED WORKERS MODE STREAM_CONFIG CLOSED_BEFORE AUDIT_MANIFEST
 
 TARGETS := up up-core up-storage down init-lake smoke-storage smoke-storage-real test-storage \
            topics download upload sample replay stream stream-sample test-sample-bronze sink verify bench test \
@@ -28,7 +28,7 @@ sample:    ## cắt data/sample/events_sample_100k.csv từ raw/csv bằng Spark
 replay:    ## make replay DAY=2019-11-01 SPEED=100 [WORKERS=n] [MODE=producer|http]
 stream:    ## chạy nguồn cấu hình trong stream.source (hiện: sample)
 sink:      ## đăng ký Kafka Connect S3 Sink -> lake/raw/
-verify:    ## đối soát số dòng nguồn vs bronze theo ngày
+verify:    ## make verify DAY=2019-11-01 [AUDIT_MANIFEST=data/verify/audit.json]; exit 2 nếu không khớp
 bench:     ## chạy E1..E5, kết quả vào benchmarks/results/
 test:
 

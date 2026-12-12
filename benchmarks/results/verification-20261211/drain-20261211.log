@@ -1,0 +1,75 @@
+26/12/11 14:21:55 INFO SparkContext: Running Spark version 3.5.3
+26/12/11 14:21:55 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/11 14:21:55 INFO SparkContext: Java version 17.0.12
+26/12/11 14:21:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 14:21:55 INFO ResourceUtils: ==============================================================
+26/12/11 14:21:55 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 14:21:55 INFO ResourceUtils: ==============================================================
+26/12/11 14:21:55 INFO SparkContext: Submitted application: stream-to-bronze-kafka
+26/12/11 14:21:55 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 14:21:55 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/12/11 14:21:55 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 14:21:55 INFO SecurityManager: Changing view acls to: spark
+26/12/11 14:21:55 INFO SecurityManager: Changing modify acls to: spark
+26/12/11 14:21:55 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 14:21:55 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 14:21:55 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/11 14:21:56 INFO Utils: Successfully started service 'sparkDriver' on port 44821.
+26/12/11 14:21:56 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 14:21:56 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 14:21:56 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 14:21:56 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 14:21:56 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 14:21:57 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-620aff0b-7416-4f8c-9fc4-2dd3bba10005
+26/12/11 14:21:57 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/11 14:21:57 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 14:21:57 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 14:21:57 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 14:21:58 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/11 14:21:58 INFO TransportClientFactory: Successfully created connection to spark-master/172.22.0.8:7077 after 149 ms (0 ms spent in bootstraps)
+26/12/11 14:21:58 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261211142158-0001
+26/12/11 14:21:59 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41843.
+26/12/11 14:21:59 INFO NettyBlockTransferService: Server created on spark-master 0.0.0.0:41843
+26/12/11 14:21:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211142158-0001/0 on worker-20261211135223-172.22.0.9-38355 (172.22.0.9:38355) with 2 core(s)
+26/12/11 14:21:59 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 14:21:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211142158-0001/0 on hostPort 172.22.0.9:38355 with 2 core(s), 1500.0 MiB RAM
+26/12/11 14:21:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261211142158-0001/1 on worker-20261211135224-172.22.0.10-37293 (172.22.0.10:37293) with 2 core(s)
+26/12/11 14:21:59 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 41843, None)
+26/12/11 14:21:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261211142158-0001/1 on hostPort 172.22.0.10:37293 with 2 core(s), 1500.0 MiB RAM
+26/12/11 14:21:59 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:41843 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 41843, None)
+26/12/11 14:21:59 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 41843, None)
+26/12/11 14:21:59 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 41843, None)
+26/12/11 14:21:59 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211142158-0001/1 is now RUNNING
+26/12/11 14:22:00 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/11 14:22:00 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261211142158-0001/0 is now RUNNING
+26/12/11 14:22:06 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/11 14:22:31 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/verify-20261211/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/verify-20261211/quarantine/events"}
+26/12/11 14:23:12 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/verify-20261211/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "driver_pid": 2191, "metrics_port": 8002}
+26/12/11 14:23:14 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+{"event": "stream_batch_committed", "batch_id": 2, "input_rows": 499997, "bronze_inserted": 499997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 2, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 3, "input_rows": 99998, "bronze_inserted": 99998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 3, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 4, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 4, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 5, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 5, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 6, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 6, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 7, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 7, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 8, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 8, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 9, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 9, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 10, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 10, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 11, "input_rows": 99997, "bronze_inserted": 99997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 11, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 12, "input_rows": 45339, "bronze_inserted": 45339, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 12, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "dedup_progress", "query_id": "d8efd46c-ac00-4501-98a0-658ba1b5f8b7", "run_id": "a2540f17-7ea0-4f5e-a25c-15f978135641", "batch_id": 13, "duplicates_dropped": 0, "late_records_dropped": 0}
+exit=0

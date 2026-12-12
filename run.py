@@ -13,6 +13,9 @@ SPARK_SUBMIT = COMPOSE + ["exec", "-T", "spark-master", "/opt/spark/bin/spark-su
 DAY = os.environ.get("DAY", "2019-11-01")
 SPEED = os.environ.get("SPEED", "100")
 REPLAY_OPTS = [x for k in ("WORKERS", "MODE") if os.environ.get(k) for x in (f"--{k.lower()}", os.environ[k])]
+# AUDIT_MANIFEST: đường dẫn trong repo (vd. data/verify/audit.json) -> đường dẫn trong container Spark (/opt/app/...)
+_MANIFEST = os.environ.get("AUDIT_MANIFEST", "").replace("\\", "/")
+VERIFY_OPTS = ["--audit-manifest", _MANIFEST if _MANIFEST.startswith("/") else "/opt/app/" + _MANIFEST.removeprefix("./")] if _MANIFEST else []
 
 # shortcut: alias `local` tạo lại mỗi lần vì container minio không giữ config mc qua recreate
 UPLOAD_SH = ("mc alias set -q local http://127.0.0.1:9000 $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD"
@@ -47,7 +50,7 @@ TARGETS = {
     "stream-sample":      [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py", "--source", "sample"]],
     "test-sample-bronze": [SPARK_SUBMIT + ["/opt/app/tests/integration/sample_bronze_checks.py"]],
     "sink":     [[sys.executable, "-m", "src.ingestion.register_sink"]],
-    "verify":   [SPARK_SUBMIT + ["/opt/app/src/monitoring/reconcile.py", "--day", DAY]],
+    "verify":   [SPARK_SUBMIT + ["/opt/app/src/monitoring/reconcile.py", "--day", DAY, *VERIFY_OPTS]],
     "bench":    [["bash", f] for f in sorted(glob.glob("benchmarks/e*.sh"))],
     "test":     [[sys.executable, "-m", "pytest", "-q"]],
 }
