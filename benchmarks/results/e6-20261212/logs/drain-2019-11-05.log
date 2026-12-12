@@ -1,0 +1,66 @@
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/e6-20261212/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/e6-20261212/quarantine/events"}
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/e6-20261212/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "driver_pid": 11865, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 69, "input_rows": 99880, "bronze_inserted": 99769, "quarantine_inserted": 111, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 8, "parse_error": 11, "bad_event_time": 36, "missing_id": 37, "negative_price": 19}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 69, "duplicates_dropped": 117, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 70, "input_rows": 99898, "bronze_inserted": 99786, "quarantine_inserted": 112, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 12, "parse_error": 14, "bad_event_time": 36, "missing_id": 31, "negative_price": 19}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 70, "duplicates_dropped": 99, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 71, "input_rows": 99878, "bronze_inserted": 99776, "quarantine_inserted": 102, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 13, "parse_error": 10, "bad_event_time": 28, "missing_id": 30, "negative_price": 21}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 71, "duplicates_dropped": 119, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 72, "input_rows": 99906, "bronze_inserted": 99795, "quarantine_inserted": 111, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 14, "parse_error": 15, "bad_event_time": 37, "missing_id": 27, "negative_price": 18}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 72, "duplicates_dropped": 92, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 73, "input_rows": 99895, "bronze_inserted": 99787, "quarantine_inserted": 108, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 17, "parse_error": 20, "missing_id": 27, "bad_event_time": 33, "negative_price": 11}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 73, "duplicates_dropped": 102, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 74, "input_rows": 99894, "bronze_inserted": 99803, "quarantine_inserted": 91, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 11, "missing_id": 23, "bad_event_time": 26, "negative_price": 16}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 74, "duplicates_dropped": 103, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 75, "input_rows": 99907, "bronze_inserted": 99794, "quarantine_inserted": 113, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 16, "parse_error": 18, "missing_id": 25, "bad_event_time": 39, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 75, "duplicates_dropped": 91, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 76, "input_rows": 99896, "bronze_inserted": 99795, "quarantine_inserted": 101, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 11, "parse_error": 20, "missing_id": 34, "bad_event_time": 21, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 76, "duplicates_dropped": 102, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 77, "input_rows": 99892, "bronze_inserted": 99778, "quarantine_inserted": 114, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 21, "missing_id": 28, "bad_event_time": 30, "negative_price": 20}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 77, "duplicates_dropped": 106, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 78, "input_rows": 99910, "bronze_inserted": 99815, "quarantine_inserted": 95, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 6, "parse_error": 11, "missing_id": 43, "bad_event_time": 23, "negative_price": 12}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 78, "duplicates_dropped": 88, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 79, "input_rows": 99914, "bronze_inserted": 99811, "quarantine_inserted": 103, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 12, "missing_id": 35, "bad_event_time": 26, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 79, "duplicates_dropped": 84, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 80, "input_rows": 99894, "bronze_inserted": 99788, "quarantine_inserted": 106, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 10, "parse_error": 14, "missing_id": 31, "bad_event_time": 32, "negative_price": 19}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 80, "duplicates_dropped": 104, "late_records_dropped": 0}
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+26/12/12 07:44:12 ERROR TransportClient: Failed to send RPC RPC 4887937327286494054 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 4887937327286494054 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+26/12/12 07:44:14 ERROR TransportClient: Failed to send RPC RPC 8173239619018632841 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 8173239619018632841 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+26/12/12 07:44:14 ERROR TransportClient: Failed to send RPC RPC 5918935193940430136 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 5918935193940430136 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+26/12/12 07:44:14 ERROR TransportClient: Failed to send RPC RPC 7984853573996661663 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+26/12/12 07:44:14 ERROR TransportClient: Failed to send RPC RPC 7404649338738724064 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 7984853573996661663 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 7404649338738724064 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+26/12/12 07:44:14 ERROR TaskSchedulerImpl: Lost executor 1 on 172.21.0.7: Command exited with code 137
+26/12/12 07:44:15 ERROR TransportClient: Failed to send RPC RPC 7598688612523121229 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 7598688612523121229 to /172.21.0.7:46086: io.netty.channel.StacklessClosedChannelException
+26/12/12 07:44:15 WARN TaskSetManager: Lost task 2.0 in stage 694.0 (TID 7032) (172.21.0.8 executor 0): org.apache.hadoop.fs.s3a.AWSClientIOException: getFileStatus on s3a://lake/e6-20261212/bronze/events/event_date=2019-11-03/part-00007-2e40c64c-9a3c-4554-97af-e78054a47ed6.c000.snappy.parquet: com.amazonaws.SdkClientException: Unable to execute HTTP request: minio: Unable to execute HTTP request: minio
+Caused by: com.amazonaws.SdkClientException: Unable to execute HTTP request: minio
+Caused by: java.net.UnknownHostException: minio
+26/12/12 07:44:15 WARN TaskSetManager: Lost task 0.0 in stage 694.0 (TID 7030) (172.21.0.8 executor 0): org.apache.hadoop.fs.s3a.AWSClientIOException: getFileStatus on s3a://lake/e6-20261212/bronze/events/event_date=2019-11-01/part-00001-e0528685-525f-4103-b7e0-515621384005.c000.snappy.parquet: com.amazonaws.SdkClientException: Unable to execute HTTP request: minio: Unable to execute HTTP request: minio
+Caused by: com.amazonaws.SdkClientException: Unable to execute HTTP request: minio
+Caused by: java.net.UnknownHostException: minio
+26/12/12 07:44:15 ERROR TaskSchedulerImpl: Lost executor 0 on 172.21.0.8: Executor heartbeat timed out after 477077 ms
+{"event": "stream_batch_committed", "batch_id": 81, "input_rows": 99914, "bronze_inserted": 99825, "quarantine_inserted": 89, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 13, "parse_error": 17, "missing_id": 23, "bad_event_time": 25, "negative_price": 11}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 81, "duplicates_dropped": 168, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 82, "input_rows": 99903, "bronze_inserted": 99822, "quarantine_inserted": 81, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 16, "bad_event_time": 20, "missing_id": 22, "negative_price": 8}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 82, "duplicates_dropped": 95, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 83, "input_rows": 99898, "bronze_inserted": 99797, "quarantine_inserted": 101, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 19, "missing_id": 31, "bad_event_time": 29, "negative_price": 7}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 83, "duplicates_dropped": 99, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 84, "input_rows": 99882, "bronze_inserted": 99766, "quarantine_inserted": 116, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 24, "parse_error": 9, "missing_id": 40, "bad_event_time": 24, "negative_price": 19}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 84, "duplicates_dropped": 116, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 85, "input_rows": 99895, "bronze_inserted": 99806, "quarantine_inserted": 89, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 9, "parse_error": 14, "missing_id": 27, "bad_event_time": 22, "negative_price": 17}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 85, "duplicates_dropped": 102, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 86, "input_rows": 20754, "bronze_inserted": 20731, "quarantine_inserted": 23, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 4, "parse_error": 3, "bad_event_time": 6, "missing_id": 6, "negative_price": 4}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 86, "duplicates_dropped": 27, "late_records_dropped": 0}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "ae62dc49-2bdd-406c-b4f4-26c146c05425", "batch_id": 87, "duplicates_dropped": 0, "late_records_dropped": 0}

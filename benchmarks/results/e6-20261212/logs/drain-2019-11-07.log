@@ -1,0 +1,132 @@
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/e6-20261212/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/e6-20261212/quarantine/events"}
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/e6-20261212/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "driver_pid": 25853, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 106, "input_rows": 99916, "bronze_inserted": 99819, "quarantine_inserted": 97, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 14, "parse_error": 14, "bad_event_time": 32, "missing_id": 22, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 106, "duplicates_dropped": 81, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 107, "input_rows": 99895, "bronze_inserted": 99792, "quarantine_inserted": 103, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 13, "parse_error": 16, "missing_id": 29, "bad_event_time": 32, "negative_price": 13}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 107, "duplicates_dropped": 103, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 108, "input_rows": 99891, "bronze_inserted": 99780, "quarantine_inserted": 111, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 11, "parse_error": 14, "bad_event_time": 32, "missing_id": 35, "negative_price": 19}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 108, "duplicates_dropped": 106, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 109, "input_rows": 99889, "bronze_inserted": 99799, "quarantine_inserted": 90, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 9, "parse_error": 13, "bad_event_time": 28, "missing_id": 18, "negative_price": 22}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 109, "duplicates_dropped": 109, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 110, "input_rows": 99892, "bronze_inserted": 99786, "quarantine_inserted": 106, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 16, "bad_event_time": 25, "missing_id": 35, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 110, "duplicates_dropped": 105, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 111, "input_rows": 99888, "bronze_inserted": 99812, "quarantine_inserted": 76, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 16, "parse_error": 12, "missing_id": 16, "bad_event_time": 24, "negative_price": 8}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 111, "duplicates_dropped": 110, "late_records_dropped": 0}
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.SocketException: Connection reset
+26/12/12 10:56:39 ERROR TaskSchedulerImpl: Lost executor 0 on 172.21.0.7: Command exited with code 137
+{"event": "stream_batch_committed", "batch_id": 112, "input_rows": 99896, "bronze_inserted": 99789, "quarantine_inserted": 107, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 14, "parse_error": 13, "bad_event_time": 23, "missing_id": 41, "negative_price": 16}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 112, "duplicates_dropped": 145, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 113, "input_rows": 99902, "bronze_inserted": 99803, "quarantine_inserted": 99, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 16, "parse_error": 16, "missing_id": 26, "bad_event_time": 26, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 113, "duplicates_dropped": 95, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 114, "input_rows": 99922, "bronze_inserted": 99823, "quarantine_inserted": 99, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 11, "parse_error": 16, "missing_id": 25, "bad_event_time": 37, "negative_price": 10}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 114, "duplicates_dropped": 75, "late_records_dropped": 0}
+26/12/12 11:05:02 ERROR TaskSchedulerImpl: Lost executor 1 on 172.21.0.8: Command exited with code 137
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead.
+{"event": "stream_batch_committed", "batch_id": 115, "input_rows": 99901, "bronze_inserted": 99803, "quarantine_inserted": 98, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 22, "parse_error": 15, "missing_id": 28, "bad_event_time": 24, "negative_price": 9}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 115, "duplicates_dropped": 159, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 116, "input_rows": 99879, "bronze_inserted": 99784, "quarantine_inserted": 95, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 17, "parse_error": 10, "missing_id": 30, "bad_event_time": 22, "negative_price": 16}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 116, "duplicates_dropped": 119, "late_records_dropped": 0}
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+26/12/12 11:45:14 ERROR Inbox: Ignoring error
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+26/12/12 11:45:39 ERROR Inbox: Ignoring error
+26/12/12 11:45:40 ERROR Inbox: Ignoring error
+26/12/12 11:45:44 ERROR Inbox: Ignoring error
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+26/12/12 11:45:52 ERROR Inbox: Ignoring error
+26/12/12 11:45:58 ERROR TaskSchedulerImpl: Lost executor 2 on 172.21.0.7: Executor heartbeat timed out after 139493 ms
+26/12/12 11:45:59 ERROR TaskSchedulerImpl: Lost executor 3 on 172.21.0.8: Executor heartbeat timed out after 479236 ms
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 193 partition 0
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 193 partition 2
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 193 partition 1
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 193 partition 4
+{"event": "stream_batch_committed", "batch_id": 117, "input_rows": 99892, "bronze_inserted": 99794, "quarantine_inserted": 98, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 14, "parse_error": 17, "bad_event_time": 29, "missing_id": 20, "negative_price": 18}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 117, "duplicates_dropped": 208, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 118, "input_rows": 99902, "bronze_inserted": 99789, "quarantine_inserted": 113, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 18, "parse_error": 12, "bad_event_time": 41, "missing_id": 30, "negative_price": 12}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 118, "duplicates_dropped": 96, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 119, "input_rows": 99877, "bronze_inserted": 99762, "quarantine_inserted": 115, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 18, "parse_error": 10, "bad_event_time": 39, "missing_id": 31, "negative_price": 17}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 119, "duplicates_dropped": 118, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 120, "input_rows": 99878, "bronze_inserted": 99776, "quarantine_inserted": 102, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 21, "parse_error": 11, "missing_id": 24, "bad_event_time": 31, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "92040df3-ad26-46e7-a61a-68d55b631c8b", "batch_id": 120, "duplicates_dropped": 118, "late_records_dropped": 0}
+--- resume after Docker engine restart ---
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/e6-20261212/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/e6-20261212/quarantine/events"}
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/e6-20261212/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "b412af56-d21d-4e97-88bf-a7ff7d0918f8", "driver_pid": 187, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 121, "input_rows": 99893, "bronze_inserted": 99782, "quarantine_inserted": 111, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 13, "bad_event_time": 33, "missing_id": 37, "negative_price": 13}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "b412af56-d21d-4e97-88bf-a7ff7d0918f8", "batch_id": 121, "duplicates_dropped": 105, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 122, "input_rows": 99900, "bronze_inserted": 99801, "quarantine_inserted": 99, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 16, "parse_error": 13, "bad_event_time": 29, "missing_id": 26, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "b412af56-d21d-4e97-88bf-a7ff7d0918f8", "batch_id": 122, "duplicates_dropped": 96, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 123, "input_rows": 99895, "bronze_inserted": 99798, "quarantine_inserted": 97, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 11, "parse_error": 10, "missing_id": 30, "bad_event_time": 36, "negative_price": 10}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "b412af56-d21d-4e97-88bf-a7ff7d0918f8", "batch_id": 123, "duplicates_dropped": 103, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 124, "input_rows": 541, "bronze_inserted": 541, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "b412af56-d21d-4e97-88bf-a7ff7d0918f8", "batch_id": 124, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "b412af56-d21d-4e97-88bf-a7ff7d0918f8", "batch_id": 125, "duplicates_dropped": 0, "late_records_dropped": 0}

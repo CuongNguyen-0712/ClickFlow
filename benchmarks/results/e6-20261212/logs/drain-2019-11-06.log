@@ -1,0 +1,124 @@
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/e6-20261212/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/e6-20261212/quarantine/events"}
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/e6-20261212/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "driver_pid": 16252, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 88, "input_rows": 99884, "bronze_inserted": 99785, "quarantine_inserted": 99, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 14, "parse_error": 22, "missing_id": 25, "bad_event_time": 22, "negative_price": 16}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 88, "duplicates_dropped": 113, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 89, "input_rows": 99901, "bronze_inserted": 99788, "quarantine_inserted": 113, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 20, "parse_error": 16, "bad_event_time": 31, "missing_id": 31, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 89, "duplicates_dropped": 96, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 90, "input_rows": 99894, "bronze_inserted": 99800, "quarantine_inserted": 94, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 10, "parse_error": 10, "missing_id": 26, "bad_event_time": 30, "negative_price": 18}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 90, "duplicates_dropped": 104, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 91, "input_rows": 99891, "bronze_inserted": 99798, "quarantine_inserted": 93, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 12, "parse_error": 11, "missing_id": 30, "bad_event_time": 25, "negative_price": 15}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 91, "duplicates_dropped": 105, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 92, "input_rows": 99899, "bronze_inserted": 99814, "quarantine_inserted": 85, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 6, "parse_error": 11, "bad_event_time": 32, "missing_id": 22, "negative_price": 14}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 92, "duplicates_dropped": 99, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 93, "input_rows": 99901, "bronze_inserted": 99809, "quarantine_inserted": 92, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 17, "missing_id": 19, "bad_event_time": 24, "negative_price": 17}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 93, "duplicates_dropped": 95, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 94, "input_rows": 99901, "bronze_inserted": 99815, "quarantine_inserted": 86, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 13, "parse_error": 11, "missing_id": 28, "bad_event_time": 21, "negative_price": 13}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "f97a019e-1e8d-4ba9-a8ca-e650f7c7777e", "batch_id": 94, "duplicates_dropped": 97, "late_records_dropped": 0}
+: org.apache.hadoop.fs.s3a.AWSBadRequestException: getFileStatus on s3a://lake/e6-20261212/quarantine/events/_delta_log: com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908; S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8; Proxy: null), S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8:400 Bad Request: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908
+Caused by: com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908; S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8; Proxy: null), S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+26/12/12 08:09:22 ERROR MicroBatchExecution: Query clickflow-kafka-to-delta [id = a08c75dc-a5f5-457c-be64-8851f1e07a85, runId = f97a019e-1e8d-4ba9-a8ca-e650f7c7777e] terminated with error
+py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+: org.apache.hadoop.fs.s3a.AWSBadRequestException: getFileStatus on s3a://lake/e6-20261212/quarantine/events/_delta_log: com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908; S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8; Proxy: null), S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8:400 Bad Request: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908
+Caused by: com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908; S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8; Proxy: null), S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = a08c75dc-a5f5-457c-be64-8851f1e07a85, runId = f97a019e-1e8d-4ba9-a8ca-e650f7c7777e] terminated with exception: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+: org.apache.hadoop.fs.s3a.AWSBadRequestException: getFileStatus on s3a://lake/e6-20261212/quarantine/events/_delta_log: com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908; S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8; Proxy: null), S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8:400 Bad Request: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908
+Caused by: com.amazonaws.services.s3.model.AmazonS3Exception: Bad Request (Service: Amazon S3; Status Code: 400; Error Code: 400 Bad Request; Request ID: 18F0732BC7E37908; S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8; Proxy: null), S3 Extended Request ID: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+--- resume after AWSBadRequestException ---
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/e6-20261212/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/e6-20261212/quarantine/events"}
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/e6-20261212/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "73628cac-f3b0-4ec6-a1a9-9be900f4c8d5", "driver_pid": 18904, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 95, "input_rows": 99887, "bronze_inserted": 0, "quarantine_inserted": 104, "duplicates_ignored": 99783, "conflicting_event_ids": 0, "errors": {"bad_event_type": 14, "parse_error": 15, "missing_id": 36, "bad_event_time": 21, "negative_price": 18}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "73628cac-f3b0-4ec6-a1a9-9be900f4c8d5", "batch_id": 95, "duplicates_dropped": 109, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 96, "input_rows": 99879, "bronze_inserted": 99786, "quarantine_inserted": 93, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 15, "parse_error": 21, "missing_id": 26, "bad_event_time": 20, "negative_price": 11}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "73628cac-f3b0-4ec6-a1a9-9be900f4c8d5", "batch_id": 96, "duplicates_dropped": 119, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 97, "input_rows": 99901, "bronze_inserted": 99793, "quarantine_inserted": 108, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 9, "parse_error": 20, "missing_id": 33, "bad_event_time": 29, "negative_price": 17}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "73628cac-f3b0-4ec6-a1a9-9be900f4c8d5", "batch_id": 97, "duplicates_dropped": 95, "late_records_dropped": 0}
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+{"event": "stream_batch_committed", "batch_id": 98, "input_rows": 99884, "bronze_inserted": 99778, "quarantine_inserted": 106, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 18, "parse_error": 7, "missing_id": 31, "bad_event_time": 31, "negative_price": 19}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "73628cac-f3b0-4ec6-a1a9-9be900f4c8d5", "batch_id": 98, "duplicates_dropped": 114, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 99, "input_rows": 99906, "bronze_inserted": 99815, "quarantine_inserted": 91, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 16, "parse_error": 16, "missing_id": 21, "bad_event_time": 26, "negative_price": 12}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "73628cac-f3b0-4ec6-a1a9-9be900f4c8d5", "batch_id": 99, "duplicates_dropped": 90, "late_records_dropped": 0}
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+26/12/12 09:13:21 ERROR TaskSchedulerImpl: Lost executor 0 on 172.21.0.8: worker lost: Not receiving heartbeat for 60 seconds
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+26/12/12 09:14:16 ERROR TaskSchedulerImpl: Lost executor 1 on 172.21.0.7: worker lost: Not receiving heartbeat for 60 seconds
+26/12/12 09:14:19 ERROR Inbox: Ignoring error
+26/12/12 09:14:19 ERROR Inbox: Ignoring error
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 95 partition 6
+26/12/12 09:16:44 ERROR MicroBatchExecution: Query clickflow-kafka-to-delta [id = a08c75dc-a5f5-457c-be64-8851f1e07a85, runId = 73628cac-f3b0-4ec6-a1a9-9be900f4c8d5] terminated with error
+py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = a08c75dc-a5f5-457c-be64-8851f1e07a85, runId = 73628cac-f3b0-4ec6-a1a9-9be900f4c8d5] terminated with exception: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+--- resume 2 after negative-counter ValueError (batch 100) ---
+{"event": "lake_table_ready", "table": "bronze", "path": "s3a://lake/e6-20261212/bronze/events"}
+{"event": "lake_table_ready", "table": "quarantine", "path": "s3a://lake/e6-20261212/quarantine/events"}
+{"event": "kafka_stream_started", "topic": "ecom.events.raw", "checkpoint": "s3a://lake/e6-20261212/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "driver_pid": 23347, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 100, "input_rows": 99897, "bronze_inserted": 0, "quarantine_inserted": 0, "duplicates_ignored": 99811, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "batch_id": 100, "duplicates_dropped": 100, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 101, "input_rows": 99898, "bronze_inserted": 99794, "quarantine_inserted": 104, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 12, "parse_error": 15, "missing_id": 32, "bad_event_time": 37, "negative_price": 8}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "batch_id": 101, "duplicates_dropped": 98, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 102, "input_rows": 99902, "bronze_inserted": 99787, "quarantine_inserted": 115, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 22, "parse_error": 15, "bad_event_time": 31, "missing_id": 34, "negative_price": 13}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "batch_id": 102, "duplicates_dropped": 96, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 103, "input_rows": 99901, "bronze_inserted": 99820, "quarantine_inserted": 81, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 12, "parse_error": 15, "missing_id": 26, "bad_event_time": 19, "negative_price": 9}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "batch_id": 103, "duplicates_dropped": 95, "late_records_dropped": 0}
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-3: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-2: Temporary failure in name resolution
+java.net.UnknownHostException: kafka-1: Temporary failure in name resolution
+26/12/12 10:07:48 ERROR TransportClient: Failed to send RPC RPC 8329637605169339115 to /172.21.0.8:56726: io.netty.channel.StacklessClosedChannelException
+java.io.IOException: Failed to send RPC RPC 8329637605169339115 to /172.21.0.8:56726: io.netty.channel.StacklessClosedChannelException
+26/12/12 10:07:52 ERROR TransportRequestHandler: Error sending result RpcResponse[requestId=6715001452619841409,body=NioManagedBuffer[buf=java.nio.HeapByteBuffer[pos=0 lim=81 cap=156]]] to /172.21.0.8:56726; closing connection
+26/12/12 10:07:52 ERROR TransportRequestHandler: Error sending result RpcResponse[requestId=9124270620601527541,body=NioManagedBuffer[buf=java.nio.HeapByteBuffer[pos=0 lim=81 cap=156]]] to /172.21.0.8:56726; closing connection
+26/12/12 10:07:52 ERROR TaskSchedulerImpl: Lost executor 1 on 172.21.0.8: worker lost: Not receiving heartbeat for 60 seconds
+26/12/12 10:07:52 WARN TaskSetManager: Lost task 0.0 in stage 238.0 (TID 2359) (172.21.0.7 executor 0): org.apache.hadoop.fs.s3a.AWSClientIOException: getFileStatus on s3a://lake/e6-20261212/bronze/events/event_date=2019-11-06/part-00006-2e1f2daf-ae69-4c13-8419-bf5b4bcb18c8.c000.snappy.parquet: com.amazonaws.SdkClientException: Unable to execute HTTP request: minio: Unable to execute HTTP request: minio
+Caused by: com.amazonaws.SdkClientException: Unable to execute HTTP request: minio
+Caused by: java.net.UnknownHostException: minio
+26/12/12 10:07:52 ERROR TaskSchedulerImpl: Lost executor 0 on 172.21.0.7: worker lost: Not receiving heartbeat for 60 seconds
+26/12/12 10:07:53 ERROR Inbox: Ignoring error
+26/12/12 10:07:53 ERROR TransportClient: Failed to send RPC RPC 9039813706950051736 to /172.21.0.8:56726: io.netty.channel.StacklessClosedChannelException
+26/12/12 10:07:53 ERROR TaskSchedulerImpl: Ignoring update with state RUNNING for TID 2367 because its task set is gone (this is likely the result of receiving duplicate task finished status updates) or its executor has been marked as failed.
+java.io.IOException: Failed to send RPC RPC 9039813706950051736 to /172.21.0.8:56726: io.netty.channel.StacklessClosedChannelException
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 64 partition 1
+org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 64 partition 3
+{"event": "stream_batch_committed", "batch_id": 104, "input_rows": 98132, "bronze_inserted": 98045, "quarantine_inserted": 87, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {"bad_event_type": 16, "parse_error": 18, "missing_id": 20, "bad_event_time": 25, "negative_price": 8}}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "batch_id": 104, "duplicates_dropped": 220, "late_records_dropped": 0}
+{"event": "dedup_progress", "query_id": "a08c75dc-a5f5-457c-be64-8851f1e07a85", "run_id": "70b1b672-c3a9-4396-b0a1-5a781f782349", "batch_id": 105, "duplicates_dropped": 0, "late_records_dropped": 0}

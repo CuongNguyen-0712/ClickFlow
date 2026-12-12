@@ -1,0 +1,160 @@
+{
+  "experiment": "E6",
+  "bronze": "s3a://lake/e6-20261212/bronze/events",
+  "quarantine": "s3a://lake/e6-20261212/quarantine/events",
+  "seed": 42,
+  "quarantine_rows_total": 11654,
+  "quarantine_not_in_any_manifest": 0,
+  "days": [
+    {
+      "event_date": "2019-11-01",
+      "rows_source": 1445360,
+      "rows_bronze": 1445360,
+      "bronze_unique_ids": 1445360,
+      "corrupt_injected": 1470,
+      "corrupt_in_quarantine": 1470,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1452,
+      "duplicates_dropped_measured": 1452,
+      "duplicate_ids_once_in_bronze": 1452,
+      "late_records_dropped": 0,
+      "pass": true
+    },
+    {
+      "event_date": "2019-11-02",
+      "rows_source": 1555538,
+      "rows_bronze": 1555538,
+      "bronze_unique_ids": 1555538,
+      "corrupt_injected": 1528,
+      "corrupt_in_quarantine": 1528,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1504,
+      "duplicates_dropped_measured": 1504,
+      "duplicate_ids_once_in_bronze": 1504,
+      "late_records_dropped": 0,
+      "pass": true
+    },
+    {
+      "event_date": "2019-11-03",
+      "rows_source": 1567774,
+      "rows_bronze": 1567774,
+      "bronze_unique_ids": 1567774,
+      "corrupt_injected": 1612,
+      "corrupt_in_quarantine": 1612,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1512,
+      "duplicates_dropped_measured": 1512,
+      "duplicate_ids_once_in_bronze": 1512,
+      "late_records_dropped": 0,
+      "pass": true
+    },
+    {
+      "event_date": "2019-11-04",
+      "rows_source": 1793128,
+      "rows_bronze": 1793128,
+      "bronze_unique_ids": 1793128,
+      "corrupt_injected": 1825,
+      "corrupt_in_quarantine": 1825,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1770,
+      "duplicates_dropped_measured": 1770,
+      "duplicate_ids_once_in_bronze": 1770,
+      "late_records_dropped": 0,
+      "pass": true
+    },
+    {
+      "event_date": "2019-11-05",
+      "rows_source": 1717244,
+      "rows_bronze": 1717244,
+      "bronze_unique_ids": 1717244,
+      "corrupt_injected": 1766,
+      "corrupt_in_quarantine": 1766,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1730,
+      "duplicates_dropped_measured": 1814,
+      "duplicate_ids_once_in_bronze": 1730,
+      "late_records_dropped": 0,
+      "pass": false
+    },
+    {
+      "event_date": "2019-11-06",
+      "rows_source": 1694821,
+      "rows_bronze": 1694821,
+      "bronze_unique_ids": 1694821,
+      "corrupt_injected": 1637,
+      "corrupt_in_quarantine": 1637,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1735,
+      "duplicates_dropped_measured": 1845,
+      "duplicate_ids_once_in_bronze": 1735,
+      "late_records_dropped": 0,
+      "pass": false
+    },
+    {
+      "event_date": "2019-11-07",
+      "rows_source": 1796833,
+      "rows_bronze": 1796833,
+      "bronze_unique_ids": 1796833,
+      "corrupt_injected": 1816,
+      "corrupt_in_quarantine": 1816,
+      "corrupt_wrong_reason": 0,
+      "quarantine_unexplained": 0,
+      "duplicates_injected": 1840,
+      "duplicates_dropped_measured": 2051,
+      "duplicate_ids_once_in_bronze": 1840,
+      "late_records_dropped": 0,
+      "pass": false
+    }
+  ],
+  "null_rate_percent_bronze": {
+    "2019-11-01": {
+      "category_code": 31.881,
+      "brand": 14.8236,
+      "user_session": 0.0,
+      "price": 0.0
+    },
+    "2019-11-02": {
+      "category_code": 32.1279,
+      "brand": 14.9338,
+      "user_session": 0.0,
+      "price": 0.0
+    },
+    "2019-11-03": {
+      "category_code": 31.622,
+      "brand": 14.1986,
+      "user_session": 0.0,
+      "price": 0.0
+    },
+    "2019-11-04": {
+      "category_code": 33.186,
+      "brand": 13.4306,
+      "user_session": 0.0,
+      "price": 0.0
+    },
+    "2019-11-05": {
+      "category_code": 34.3921,
+      "brand": 13.5602,
+      "user_session": 0.0,
+      "price": 0.0
+    },
+    "2019-11-06": {
+      "category_code": 33.9829,
+      "brand": 13.8925,
+      "user_session": 0.0,
+      "price": 0.0
+    },
+    "2019-11-07": {
+      "category_code": 33.9182,
+      "brand": 14.2518,
+      "user_session": 0.0,
+      "price": 0.0
+    }
+  },
+  "pass": false
+}

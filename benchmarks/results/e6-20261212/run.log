@@ -1,0 +1,11 @@
+{"event": "e6_day_done", "day": "2019-11-01"}
+{"event": "e6_day_done", "day": "2019-11-02"}
+{"event": "e6_day_done", "day": "2019-11-03"}
+{"event": "e6_day_done", "day": "2019-11-04"}
+{"event": "e6_day_done", "day": "2019-11-05"}
+exit=1
+exit2=1
+{"event": "e6_day_done", "day": "2019-11-06", "resumed": 2}
+{"event": "e6_day_done", "day": "2019-11-07", "resumed": 1}
+exit4=0
+check=2
