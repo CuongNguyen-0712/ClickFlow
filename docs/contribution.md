@@ -18,6 +18,7 @@ Sinh từ `gh pr list --state all` ngày 11/12/2026, gán theo tác giả PR tr�
 | PR | Nội dung | Trạng thái |
 |---|---|---|
 | [#13](https://github.com/CuongNguyen-0712/ClickFlow/pull/13) | Feat/simulator v1 | merged |
+| [#32](https://github.com/CuongNguyen-0712/ClickFlow/pull/32) | Demo load 01–07/11 (verify 7/7) + E1 chính thức 13 cấu hình × 3 lần | merged (vào `main`, đồng bộ sang `develop` ở #33) |
 
 ### TV2 Tiến An (`@quynhtien1977`)
 
