@@ -51,7 +51,9 @@ TARGETS = {
     "test-sample-bronze": [SPARK_SUBMIT + ["/opt/app/tests/integration/sample_bronze_checks.py"]],
     "sink":     [[sys.executable, "-m", "src.ingestion.register_sink"]],
     "verify":   [SPARK_SUBMIT + ["/opt/app/src/monitoring/reconcile.py", "--day", DAY, *VERIFY_OPTS]],
-    "bench":    [["bash", f] for f in sorted(glob.glob("benchmarks/e*.sh"))],
+    # Mỗi e*.sh ghi 1 dòng/lần chạy vào benchmarks/results/ingestion_runs.csv; cuối cùng lấy trung bình + vẽ hình
+    "bench":    [["bash", f] for f in sorted(glob.glob("benchmarks/e*.sh"))]
+                + [[sys.executable, "-m", "benchmarks.ingestion_runs", "summarize", "--plot"]],
     "test":     [[sys.executable, "-m", "pytest", "-q"]],
 }
 
