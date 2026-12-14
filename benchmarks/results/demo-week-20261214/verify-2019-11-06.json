@@ -1,0 +1,38 @@
+{
+  "event": "processing_verification",
+  "parameters": {
+    "day": "2019-11-06",
+    "bronze_path": "s3a://lake/demo-20261214/bronze/events",
+    "bronze_version": 24
+  },
+  "source_path": "s3a://lake/raw/csv/2019-Nov.csv",
+  "quarantine_path": "s3a://lake/demo-20261214/quarantine/events",
+  "quarantine_version": 0,
+  "sample": false,
+  "ingest_from": null,
+  "ingest_to": null,
+  "audit_evidence": "manifest",
+  "results": {
+    "reconciliation": [
+      {
+        "event_date": "2019-11-06",
+        "rows_source": 1694821,
+        "rows_bronze": 1694821,
+        "rows_quarantine": 0,
+        "duplicates_dropped": 0,
+        "match": true
+      }
+    ],
+    "accounting_diagnostics": [
+      {
+        "event_date": "2019-11-06",
+        "evidence_complete": true,
+        "duplicates_dropped": 0,
+        "late_records_dropped": 0,
+        "durable_duplicates_ignored": 0,
+        "rows_source_unassigned": 0,
+        "rows_quarantine_unassigned": 0
+      }
+    ]
+  }
+}

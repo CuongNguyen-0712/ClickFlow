@@ -16,7 +16,7 @@ Hai hình được chụp trong các lần vận hành riêng. Trong lần kiể
 
 ## 7.3. Kết quả `make verify`
 
-Bảng 7.1. Đối soát theo ngày trên stack thật. Nguồn: `benchmarks/results/demo-week-20261211/reconcile.csv` (TV1, 11/12/2026); dòng 01/11 được TV4 chạy lại độc lập trên namespace riêng và cho cùng kết quả (`benchmarks/results/verification-20261211/`).
+Bảng 7.1. Hai lượt ngày 11 và 14/12/2026 cho kết quả giống nhau trên từng ngày. Bảng ghi số dòng của một lượt. Nguồn gồm hai tệp `reconcile.csv` trong `benchmarks/results/demo-week-20261211/` và `demo-week-20261214/`.
 
 | event_date | rows_source | rows_bronze | rows_quarantine | duplicates_dropped | match |
 |---|---:|---:|---:|---:|---|
@@ -29,9 +29,9 @@ Bảng 7.1. Đối soát theo ngày trên stack thật. Nguồn: `benchmarks/res
 | 2019-11-07 | 1.796.833 | 1.796.833 | 0 | 0 | true |
 | **Tổng** | **11.570.698** | **11.570.698** | **0** | **0** | **7/7** |
 
-Cả hai lần chạy đều gặp driver Spark hết RAM (VM Docker ~7,5–7,8 GB) và resume từ checkpoint với `max_offsets_per_trigger` 100.000. Kết quả vẫn khớp, đây là minh chứng thêm cho E4b.
+Ngày 11/12, Spark khôi phục từ checkpoint sau khi thiếu RAM. Ngày 14/12, nhóm chạy lại trên topic và bảng riêng. Lần kiểm tra đầu gặp lỗi lặp tên thư mục trong đường dẫn Delta. Sau khi sửa manifest, cả 63 truy vấn hoàn tất trong 5 phút 06 giây mà không cần phát lại dữ liệu.
 
-Với dữ liệu sạch, mỗi ngày có số dòng nguồn bằng số dòng Bronze. Truy vấn còn kiểm tra tính duy nhất của ID, offset của bản ghi lỗi và bằng chứng về bản đến muộn. Trường hợp thiếu bằng chứng trả về `match=false`. Tệp [audit manifest](../benchmarks/results/demo-week-20261211/audit-manifest.json) ghi số đếm dùng trong lượt Demo.
+Với dữ liệu sạch, mỗi ngày có số dòng nguồn bằng số dòng Bronze. Truy vấn còn kiểm tra tính duy nhất của ID, offset của bản ghi lỗi và bằng chứng về bản đến muộn. Trường hợp thiếu bằng chứng trả về `match=false`. Tệp [audit manifest](../benchmarks/results/demo-week-20261214/audit-manifest.json) ghi số đếm dùng trong lượt ngày 14/12.
 
 ![Hình 7.3. Grafana trong lượt kiểm tra độc lập ngày 01/11 có khoảng gián đoạn do thiếu bộ nhớ](figures/ch07_grafana_full_run.jpg)
 

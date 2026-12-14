@@ -8,11 +8,11 @@ Từ thư mục gốc, chạy `uv run --with markdown --with pymupdf python repo
 
 ## Kiểm tra số liệu
 
-Phạm vi chính là 01–07/11/2019 (UTC), 11.570.698 sự kiện. Chạy `python -m benchmarks.check_demo_week` để đối chiếu bộ bằng chứng lưu ngày 11/12. CSV đối soát và manifest của tuần được đính kèm PDF. EDA bao phủ toàn tháng. Lượt Full tạm dừng, không cộng vào kết quả tuần.
+Phạm vi chính là 01–07/11/2019 (UTC), 11.570.698 sự kiện. Chạy `python -m benchmarks.check_demo_week` để đối chiếu hai bộ bằng chứng ngày 11 và 14/12. CSV đối soát và manifest của lượt ngày 14/12 được đính kèm PDF. EDA bao phủ toàn tháng. Lượt Full tạm dừng, không cộng vào kết quả tuần.
 
 - [Thống kê CSV](../benchmarks/results/eda-2019-Nov.json) lưu số dòng theo ngày, giờ UTC, loại sự kiện và trường trống.
 - [Bảng đo chung](../benchmarks/results/consolidated/ingestion_runs_summary.csv) giữ số lần lặp và các chỉ tiêu đo được theo từng cấu hình. Xem [hướng dẫn tổng hợp](../benchmarks/results/README.md).
-- [Demo](../benchmarks/results/demo-week-20261211/reconcile.csv) dùng dữ liệu sạch. [E6](../benchmarks/results/e6-20261212/accounting.csv) dùng luồng có chèn lỗi. Chạy `python -m benchmarks.e6_audit benchmarks/results/e6-20261212` để kiểm tra lại log và kết quả E6.
+- [Demo ngày 11/12](../benchmarks/results/demo-week-20261211/reconcile.csv) và [Demo ngày 14/12](../benchmarks/results/demo-week-20261214/README.md) cùng dùng dữ liệu sạch. [E6](../benchmarks/results/e6-20261212/accounting.csv) dùng luồng có chèn lỗi. Chạy `python -m benchmarks.e6_audit benchmarks/results/e6-20261212` để kiểm tra lại log và kết quả E6.
 
 ## Câu hỏi luyện bảo vệ chéo
 

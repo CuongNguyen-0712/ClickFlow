@@ -1,0 +1,50 @@
+{"event": "kafka_stream_started", "topic": "ecom.events.demo.20261214", "checkpoint": "s3a://lake/demo-20261214/_checkpoints/kafka_to_delta_watermark_v1", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "driver_pid": 1001, "metrics_port": 8002}
+{"event": "stream_batch_committed", "batch_id": 0, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 0, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 1, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 1, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 2, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 2, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 3, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 3, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 4, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 4, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 5, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 5, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 6, "input_rows": 499999, "bronze_inserted": 499999, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 6, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 7, "input_rows": 499999, "bronze_inserted": 499999, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 7, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 8, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 8, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 9, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 9, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 10, "input_rows": 499999, "bronze_inserted": 499999, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 10, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 11, "input_rows": 499999, "bronze_inserted": 499999, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 11, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 12, "input_rows": 499997, "bronze_inserted": 499997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 12, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 13, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 13, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 14, "input_rows": 499999, "bronze_inserted": 499999, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 14, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 15, "input_rows": 499997, "bronze_inserted": 499997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 15, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 16, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 16, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 17, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 17, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 18, "input_rows": 499997, "bronze_inserted": 499997, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 18, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 19, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 19, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 20, "input_rows": 499996, "bronze_inserted": 499996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 20, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 21, "input_rows": 499998, "bronze_inserted": 499998, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 21, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 22, "input_rows": 499996, "bronze_inserted": 499996, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 22, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "stream_batch_committed", "batch_id": 23, "input_rows": 70746, "bronze_inserted": 70746, "quarantine_inserted": 0, "duplicates_ignored": 0, "conflicting_event_ids": 0, "errors": {}}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 23, "duplicates_dropped": 0, "late_records_dropped": 0}
+{"event": "dedup_progress", "query_id": "a83ef5e7-9418-4da3-991b-321d9518d649", "run_id": "93372641-aa93-459f-8f64-841aff7dbb94", "batch_id": 24, "duplicates_dropped": 0, "late_records_dropped": 0}

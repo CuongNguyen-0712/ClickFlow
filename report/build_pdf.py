@@ -69,15 +69,15 @@ COVER = """
 <footer>Phạm vi nghiệm thu từ 01 đến 07/11/2019 · 11.570.698 sự kiện</footer></header>
 <h1>Tóm tắt</h1>
 <p>Trong thương mại điện tử, một sự kiện bị mất hoặc ghi hai lần có thể làm sai kết quả phân tích hành vi. ClickFlow giải quyết bài toán đưa luồng sự kiện từ Kafka vào kho dữ liệu có thể truy vấn và đối soát theo ngày. Nhóm dùng bộ mô phỏng để phát lại các lượt xem, thêm vào giỏ và mua hàng qua producer hoặc API. Spark Structured Streaming kiểm tra dữ liệu, loại bản trùng và ghi hai bảng Delta trên MinIO. Kafka Connect lưu thêm bản sao JSON nén để truy vết.</p>
-<p>Nhóm chọn ngày 01–07/11/2019 để nghiệm thu. Cả bảy ngày đều khớp với nguồn sau khi khôi phục từ checkpoint, tổng cộng 11.570.698 sự kiện. Thống kê 67.501.979 dòng của cả tháng giúp xác định các ngày cao điểm ngoài tuần thử nghiệm. Khi chèn lỗi, hệ thống cách ly đúng 11.654 bản hỏng và giữ một bản cho mỗi ID trong 11.543 trường hợp trùng. Bộ đếm Spark ghi thừa 405 lượt trong ba ngày. Đối chiếu log giao nhận với dữ liệu đã ghi giúp phân biệt sai lệch giám sát với mất dữ liệu. Các phép đo trên một máy cũng cho thấy tăng số worker chưa cải thiện ổn định thông lượng ghi.</p>
+<p>Nhóm chọn ngày 01–07/11/2019 để nghiệm thu. Hai lượt kiểm chứng đều khớp với nguồn trong cả bảy ngày, mỗi lượt 11.570.698 sự kiện. Thống kê 67.501.979 dòng của cả tháng giúp xác định các ngày cao điểm ngoài tuần thử nghiệm. Khi chèn lỗi, hệ thống cách ly đúng 11.654 bản hỏng và giữ một bản cho mỗi ID trong 11.543 trường hợp trùng. Bộ đếm Spark ghi thừa 405 lượt trong ba ngày. Đối chiếu log giao nhận với dữ liệu đã ghi giúp phân biệt sai lệch giám sát với mất dữ liệu. Các phép đo trên một máy cũng cho thấy tăng số worker chưa cải thiện ổn định thông lượng ghi.</p>
 <h2>Mục lục</h2>
 """
 
 
 EVIDENCE = [
     "benchmarks/results/eda-2019-Nov.json",
-    "benchmarks/results/demo-week-20261211/reconcile.csv",
-    "benchmarks/results/demo-week-20261211/audit-manifest.json",
+    "benchmarks/results/demo-week-20261214/reconcile.csv",
+    "benchmarks/results/demo-week-20261214/audit-manifest.json",
     "benchmarks/results/e6-20261212/accounting.csv",
     "benchmarks/results/e6-20261212/minio-listing.json",
     "benchmarks/results/consolidated/ingestion_runs_summary.csv",

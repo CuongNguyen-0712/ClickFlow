@@ -1,0 +1,62 @@
+collector:
+  max_batch: 500
+  url: http://localhost:8000/events
+kafka:
+  bootstrap_servers: localhost:29092,localhost:29093,localhost:29094
+  bootstrap_servers_internal: kafka-1:9092,kafka-2:9092,kafka-3:9092
+  topic: ecom.events.demo.20261214
+lake:
+  bronze: s3a://lake/demo-20261214/bronze/events/
+  bucket: lake
+  checkpoints: s3a://lake/demo-20261214/_checkpoints/
+  endpoint: http://minio:9000
+  endpoint_host: http://localhost:9002
+  quarantine: s3a://lake/demo-20261214/quarantine/events/
+  raw: s3a://lake/raw/ecom.events.raw/
+  raw_csv: s3a://lake/raw/csv/
+maintenance:
+  max_stream_lag_hours: 168
+  max_transaction_hours: 24
+  retention_hours: 720
+  small_file_size_bytes: 16777216
+  target_file_size_bytes: 134217728
+  time_travel_hours: 720
+producer:
+  acks: all
+  batch.size: 262144
+  compression.type: lz4
+  enable.idempotence: true
+  linger.ms: 20
+simulator:
+  chunk_size: 100000
+  fault_injection:
+    corrupt_ratio: 0.001
+    duplicate_ratio: 0.001
+    enabled: false
+    manifest_dir: data/manifests
+    seed: 42
+  files:
+  - 2019-Nov.csv
+  http_linger_ms: 100
+  http_retries: 5
+  http_timeout_s: 10
+  kaggle_dataset: mkechinov/ecommerce-behavior-data-from-multi-category-store
+  log_interval_s: 5
+  max_rate: 50000
+  metrics_port: 8001
+  mode: producer
+  source: s3://lake/raw/csv/
+  speed: 100
+stream:
+  checkpoint_path: s3a://lake/demo-20261214/_checkpoints/kafka_to_delta_watermark_v1/
+  max_offsets_per_trigger: 500000
+  metrics_port: 8002
+  query_name: clickflow-demo-20261214
+  sample_bronze_path: s3a://lake/bronze/sample_events/
+  sample_day: '2019-11-01'
+  sample_path: /opt/app/data/sample/events_sample_100k.csv
+  sample_rows: 100000
+  source: kafka
+  starting_offsets: earliest
+  trigger_seconds: 10
+  watermark: 1 hour

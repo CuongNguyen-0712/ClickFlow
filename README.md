@@ -34,7 +34,7 @@ Dataset Kaggle [eCommerce behavior data from multi category store](https://www.k
 | 2 — nếu còn thời gian | `2019-Oct.csv` | ~5,7 GB | ~42 triệu | Mở rộng Full lên 2 tháng |
 | 3 — tuỳ chọn | 12/2019–4/2020 (REES46) | lớn | ~175 triệu | Chỉ khi còn đĩa và thời gian |
 
-**Phạm vi nghiệm thu là 7 ngày UTC từ 01 đến hết 07/11/2019, gồm 11.570.698 sự kiện.** Chạy `python -m benchmarks.check_demo_week` để kiểm tra lại [bằng chứng đã lưu](benchmarks/results/demo-week-20261211/README.md) mà không cần Docker.
+**Phạm vi nghiệm thu là 7 ngày UTC từ 01 đến hết 07/11/2019, gồm 11.570.698 sự kiện.** Chạy `python -m benchmarks.check_demo_week` để kiểm tra lại [lượt 11/12](benchmarks/results/demo-week-20261211/README.md) mà không cần Docker, đồng thời đối chiếu [lượt 14/12](benchmarks/results/demo-week-20261214/README.md).
 
 Để phát lại trên môi trường riêng, chuẩn bị CSV tại `data/raw/2019-Nov.csv`, topic trống và vùng Delta riêng như hướng dẫn trên. Bật luồng Kafka → Delta rồi chạy `python run.py replay-week` (một tiến trình, tốc độ ×1000, không chèn lỗi). Không phát vào topic của lượt Full đang lưu checkpoint. Lệnh này giới hạn ngày phát, vẫn cần tệp CSV nguồn. Mẫu 100.000 dòng dùng cho kiểm tra nhanh.
 

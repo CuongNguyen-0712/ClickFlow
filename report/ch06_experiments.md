@@ -193,9 +193,9 @@ Bảy ngày đều đạt tiêu chí dữ liệu. Riêng bộ đếm Spark khớ
 
 ## 6.9. Phạm vi nghiệm thu và kiểm tra lại kết quả
 
-Phạm vi nghiệm thu gồm bảy ngày UTC từ 01 đến hết 07/11/2019. Simulator phát tuần tự bằng một tiến trình để sự kiện của ngày sau không đẩy watermark vượt qua dữ liệu ngày trước. Kafka xác nhận 11.570.698 sự kiện trong 647,2 giây, trung bình 17.877,6 sự kiện/giây. Đây là tốc độ phát đến Kafka. Spark còn phải xử lý dữ liệu chờ sau khi producer kết thúc.
+Phạm vi nghiệm thu gồm bảy ngày UTC từ 01 đến hết 07/11/2019. Simulator phát tuần tự bằng một tiến trình để tránh đẩy watermark vượt qua dữ liệu của ngày trước. Trong lượt ngày 14/12/2026, Kafka xác nhận 11.570.698 sự kiện trong 618,7 giây, trung bình 18.701,5 sự kiện/giây. Sau khi phát xong, Spark chạy 28 phút 35 giây tính cả thời gian khởi động và dừng. Hai khoảng đo này thuộc hai giai đoạn nối tiếp.
 
-Hai lượt chạy Spark ghi lần lượt 8.004.563 và 3.566.135 dòng vào Bronze. Tổng khớp với số Kafka xác nhận. Lệnh `python -m benchmarks.check_demo_week` kiểm tra lại log, manifest, bảy báo cáo JSON và [bảng đối soát](../benchmarks/results/demo-week-20261211/reconcile.csv) với EDA. Bảng 7.1 trình bày từng ngày.
+Spark ghi đủ 11.570.698 dòng qua 24 batch. Delta phiên bản 24 có 31 tệp đang hoạt động, tổng cộng 995.157.417 byte. Lệnh `python -m benchmarks.check_demo_week` đối chiếu log, manifest, báo cáo JSON và [bảng kết quả](../benchmarks/results/demo-week-20261214/reconcile.csv) của hai lượt ngày 11 và 14/12 với EDA. Bảng 7.1 trình bày kết quả chung theo ngày.
 
 ## 6.10. Đối chiếu với thang điểm giữa kỳ
 
