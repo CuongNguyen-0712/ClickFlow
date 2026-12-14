@@ -30,11 +30,13 @@ Dataset Kaggle [eCommerce behavior data from multi category store](https://www.k
 
 | Ưu tiên | File | Kích thước | Số dòng (ước tính) | Dùng cho |
 |---|---|---|---|---|
-| **1 — làm trước** | `2019-Nov.csv` | 9,0 GB (zip 2,87 GB) | ~67 triệu | Dev (1 ngày `2019-11-01`), Demo (01–07/11), Full (cả tháng) |
+| **1 — nguồn chính** | `2019-Nov.csv` | 9,0 GB (zip 2,87 GB) | 67.501.979 | EDA cả tháng, kiểm chứng pipeline 01–07/11 |
 | 2 — nếu còn thời gian | `2019-Oct.csv` | ~5,7 GB | ~42 triệu | Mở rộng Full lên 2 tháng |
 | 3 — tuỳ chọn | 12/2019–4/2020 (REES46) | lớn | ~175 triệu | Chỉ khi còn đĩa và thời gian |
 
-Số dòng chính xác lấy từ notebook EDA (`notebooks/01_eda.ipynb`).
+**Phạm vi nghiệm thu là 7 ngày UTC từ 01 đến hết 07/11/2019, gồm 11.570.698 sự kiện.** Chạy `python -m benchmarks.check_demo_week` để kiểm tra lại [bằng chứng đã lưu](benchmarks/results/demo-week-20261211/README.md) mà không cần Docker.
+
+Để phát lại trên môi trường riêng, chuẩn bị CSV tại `data/raw/2019-Nov.csv`, topic trống và vùng Delta riêng như hướng dẫn trên. Bật luồng Kafka → Delta rồi chạy `python run.py replay-week` (một tiến trình, tốc độ ×1000, không chèn lỗi). Không phát vào topic của lượt Full đang lưu checkpoint. Lệnh này giới hạn ngày phát, vẫn cần tệp CSV nguồn. Mẫu 100.000 dòng dùng cho kiểm tra nhanh.
 
 **Cách lấy dữ liệu** (làm một lần, mỗi máy cần dữ liệu):
 
@@ -83,7 +85,7 @@ Sáu thí nghiệm tạo số liệu cho chương 6–7; script trong `benchmark
 | E3 | Độ trễ end-to-end | trigger 5/10/30 s; tốc độ ×100/×1000 | p50/p95 `produced_at`→`ingested_at`, số file |
 | E4 | Chịu lỗi | (a) tắt 1 broker; (b) kill job Spark rồi chạy lại từ checkpoint | số dòng bronze vs đã gửi: không mất, không trùng |
 | E5 | Định dạng và phân vùng | CSV vs JSON gzip vs Delta; có/không partition; trước/sau OPTIMIZE+ZORDER | dung lượng, số file, thời gian 3 truy vấn, partition pruning |
-| E6 | Chất lượng + nạp Full | chèn 0,1% hỏng + 0,1% trùng; nạp cả tháng 11/2019 | quarantine theo luật, trùng bị loại, tổng thời gian nạp |
+| E6 | Chất lượng trên 7 ngày | Chèn 0,1% hỏng và 0,1% trùng | Đối chiếu quarantine và ID trùng với manifest từng ngày |
 
 ## Thành phần
 
@@ -245,7 +247,7 @@ bước streaming Kafka phải có chống replay bền và đối soát.
   | `tv1` | Thơ Trần | Sources: dữ liệu, EDA, simulator, fault injector, chương 3, video |
   | `tv2` | Tiến An | Ingestion: Kafka, producer, Collector API, Kafka Connect, chương 2/4 (Kafka) |
   | `tv3` | Thanh Trúc | Storage: Spark Streaming, Delta, quality rules, chương 2/4 (Data Lake) |
-  | `tv4` | Nguyễn Quốc Cường (nhóm trưởng) | Hạ tầng, giám sát, benchmark, nạp Full, chương 1/5/6/7, ghép báo cáo |
+  | `tv4` | Nguyễn Quốc Cường (nhóm trưởng) | Hạ tầng, giám sát, benchmark, đối soát 7 ngày, chương 1/5/6/7, ghép báo cáo |
 
 - Dàn ý báo cáo và người viết từng chương: `report/outline.md`.
 - Tên nhánh và commit mang key issue để Jira liên kết, ví dụ `feat/sources-simulator-BIG-18`.

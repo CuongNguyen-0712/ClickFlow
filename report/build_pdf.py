@@ -48,31 +48,36 @@ header{border-top:6pt solid #0c666a;padding-top:18pt}
 header strong{letter-spacing:2pt;color:#08626a}
 header h1{break-before:avoid;font-size:50pt;border:0;margin:36mm 0 0;padding:0}
 header h2{font-size:21pt;line-height:1.35;max-width:145mm;margin:0 0 21mm}
-header p{font-size:12pt}header p:first-of-type{margin-bottom:16pt}
+header p{font-size:12pt}header .members{font-size:11pt;margin-top:14pt}header .members td{padding:8pt 6pt}
 header footer{margin-top:23mm;border-top:1pt solid #abc4c7;padding-top:10pt}
 nav a{display:flex;font-size:10pt;justify-content:space-between;padding:3pt 0;border-bottom:1px solid #d4e4e6}
 *{-webkit-print-color-adjust:exact}
 """
 COVER = """
-<header><strong>BÁO CÁO GIỮA KỲ &nbsp; / &nbsp; NHẬP MÔN DỮ LIỆU LỚN</strong>
+<header><strong>BÁO CÁO GIỮA KỲ</strong>
 <h1>ClickFlow</h1>
 <h2>Thu nhận và lưu trữ luồng sự kiện thương mại điện tử</h2>
-<p>Lớp học phần</p>
-<p>Thơ Trần &nbsp; · &nbsp; Nguồn dữ liệu và mô phỏng</p>
-<p>Tiến An &nbsp; · &nbsp; Kafka và tiếp nhận sự kiện</p>
-<p>Thanh Trúc &nbsp; · &nbsp; Spark và Delta Lake</p>
-<p>Nguyễn Quốc Cường &nbsp; · &nbsp; Hạ tầng và kiểm chứng</p>
-<footer>Hệ thống xử lý luồng trên Kafka, Spark Structured Streaming và MinIO<br>
-Dữ liệu hành vi tháng 11/2019 &nbsp; · &nbsp; Báo cáo ngày 12/12/2026</footer></header>
+<p>Học phần: Nhập môn dữ liệu lớn</p>
+<table class="members">
+<thead><tr><th>Họ và tên</th><th>MSSV</th><th>Phân công</th></tr></thead>
+<tbody>
+<tr><td>Nguyễn Tiến An</td><td>3123411005</td><td>Kafka và tiếp nhận sự kiện</td></tr>
+<tr><td>Nguyễn Quốc Cường</td><td>3123411044</td><td>Trưởng nhóm, hạ tầng và kiểm chứng</td></tr>
+<tr><td>Trần Đỗ Dáng Thơ</td><td>3123411288</td><td>Nguồn dữ liệu và mô phỏng</td></tr>
+<tr><td>Trần Nguyễn Thanh Trúc</td><td>3123411314</td><td>Spark và Delta Lake</td></tr>
+</tbody></table>
+<footer>Phạm vi nghiệm thu từ 01 đến 07/11/2019 · 11.570.698 sự kiện</footer></header>
 <h1>Tóm tắt</h1>
 <p>Trong thương mại điện tử, một sự kiện bị mất hoặc ghi hai lần có thể làm sai kết quả phân tích hành vi. ClickFlow giải quyết bài toán đưa luồng sự kiện từ Kafka vào kho dữ liệu có thể truy vấn và đối soát theo ngày. Nhóm dùng bộ mô phỏng để phát lại các lượt xem, thêm vào giỏ và mua hàng qua producer hoặc API. Spark Structured Streaming kiểm tra dữ liệu, loại bản trùng và ghi hai bảng Delta trên MinIO. Kafka Connect lưu thêm bản sao JSON nén để truy vết.</p>
-<p>Nhóm đã khảo sát 67.501.979 dòng nguồn của tháng 11/2019. Trong tuần đầu, cả 11.570.698 sự kiện đều khớp sau khi khôi phục từ checkpoint. Khi chèn lỗi, hệ thống cách ly đúng 11.654 bản hỏng và giữ một bản cho mỗi ID trong 11.543 trường hợp trùng. Bộ đếm Spark ghi thừa 405 lượt trong ba ngày. Đối chiếu log giao nhận với dữ liệu đã ghi giúp phân biệt sai lệch giám sát với mất dữ liệu. Các phép đo trên một máy cũng cho thấy tăng số worker chưa cải thiện ổn định thông lượng ghi.</p>
+<p>Nhóm chọn ngày 01–07/11/2019 để nghiệm thu. Cả bảy ngày đều khớp với nguồn sau khi khôi phục từ checkpoint, tổng cộng 11.570.698 sự kiện. Thống kê 67.501.979 dòng của cả tháng giúp xác định các ngày cao điểm ngoài tuần thử nghiệm. Khi chèn lỗi, hệ thống cách ly đúng 11.654 bản hỏng và giữ một bản cho mỗi ID trong 11.543 trường hợp trùng. Bộ đếm Spark ghi thừa 405 lượt trong ba ngày. Đối chiếu log giao nhận với dữ liệu đã ghi giúp phân biệt sai lệch giám sát với mất dữ liệu. Các phép đo trên một máy cũng cho thấy tăng số worker chưa cải thiện ổn định thông lượng ghi.</p>
 <h2>Mục lục</h2>
 """
 
 
 EVIDENCE = [
     "benchmarks/results/eda-2019-Nov.json",
+    "benchmarks/results/demo-week-20261211/reconcile.csv",
+    "benchmarks/results/demo-week-20261211/audit-manifest.json",
     "benchmarks/results/e6-20261212/accounting.csv",
     "benchmarks/results/e6-20261212/minio-listing.json",
     "benchmarks/results/consolidated/ingestion_runs_summary.csv",
@@ -100,19 +105,6 @@ def render_part(part):
     html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" /></p>',
                   r'<figure><img src="\2"><figcaption>\1</figcaption></figure>', html)
     return re.sub(r'<a href="(?!https?://|#)([^"]+)">(.+?)</a>', source_link, html, flags=re.S)
-
-
-def add_class_field(page):
-    label = page.search_for("Lớp học phần")[0]
-    field = pymupdf.Widget()
-    field.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    field.field_name = "lop_hoc_phan"
-    field.field_label = "Lớp học phần"
-    field.rect = pymupdf.Rect(label.x1 + 12, label.y0 - 2, 430, label.y1 + 1)
-    field.text_fontsize = 12
-    field.text_color = (0.09, 0.18, 0.23)
-    field.fill_color = (0.94, 0.97, 0.97)
-    page.add_widget(field)
 
 
 def build(out, browser):
@@ -144,7 +136,6 @@ def build(out, browser):
                 pages = [next(i for i, text in enumerate(starts, 1) if title[:22] in text and i > 2)
                          for title in titles]
                 if attempt:
-                    add_class_field(doc[0])
                     doc.set_toc([[1, title, page] for title, page in zip(titles, pages)])
                     for name in EVIDENCE:
                         path = REPORT.parent / name

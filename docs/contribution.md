@@ -1,11 +1,11 @@
 # Đóng góp thành viên
 
-| Thành viên | Vai trò | Thư mục sở hữu | Jira label |
-|---|---|---|---|
-| Thơ Trần | Sources | `src/sources/`, `data/`, `notebooks/` | `tv1` |
-| Tiến An | Ingestion | `src/ingestion/`, `docker/connect/`, `configs/kafka_topics.yaml` | `tv2` |
-| Thanh Trúc | Storage | `src/storage/`, `contracts/bronze_*.yaml`, `queries/` | `tv3` |
-| Nguyễn Quốc Cường | Nhóm trưởng, hạ tầng, giám sát | `docker-compose.yml`, `src/monitoring/`, `benchmarks/`, `.github/` | `tv4` |
+| Thành viên | MSSV | Vai trò | Thư mục sở hữu | Jira label |
+|---|---|---|---|---|
+| Trần Đỗ Dáng Thơ | 3123411288 | Sources | `src/sources/`, `data/`, `notebooks/` | `tv1` |
+| Nguyễn Tiến An | 3123411005 | Ingestion | `src/ingestion/`, `docker/connect/`, `configs/kafka_topics.yaml` | `tv2` |
+| Trần Nguyễn Thanh Trúc | 3123411314 | Storage | `src/storage/`, `contracts/bronze_*.yaml`, `queries/` | `tv3` |
+| Nguyễn Quốc Cường | 3123411044 | Nhóm trưởng, hạ tầng, giám sát | `docker-compose.yml`, `src/monitoring/`, `benchmarks/`, `.github/` | `tv4` |
 
 Lịch sử đóng góp chi tiết: commit/PR trên GitHub mang key `BIG-*`, xem trên từng issue Jira.
 
@@ -13,14 +13,14 @@ Lịch sử đóng góp chi tiết: commit/PR trên GitHub mang key `BIG-*`, xem
 
 Sinh từ `gh pr list --state all` và đối chiếu ngày 12/12/2026, gán theo tác giả PR trên GitHub. Bảng dưới ghi nhận công việc có bằng chứng qua GitHub.
 
-### TV1 Thơ Trần (`@Therchannn`)
+### TV1 Trần Đỗ Dáng Thơ (`@Therchannn`)
 
 | PR | Nội dung | Trạng thái |
 |---|---|---|
 | [#13](https://github.com/CuongNguyen-0712/ClickFlow/pull/13) | Feat/simulator v1 | merged |
 | [#32](https://github.com/CuongNguyen-0712/ClickFlow/pull/32) | Demo load 01–07/11 (verify 7/7) + E1 chính thức 13 cấu hình × 3 lần | merged (vào `main`, đề xuất đồng bộ qua #33) |
 
-### TV2 Tiến An (`@quynhtien1977`)
+### TV2 Nguyễn Tiến An (`@quynhtien1977`)
 
 | PR | Nội dung | Trạng thái |
 |---|---|---|
@@ -37,7 +37,7 @@ Sinh từ `gh pr list --state all` và đối chiếu ngày 12/12/2026, gán the
 | [#24](https://github.com/CuongNguyen-0712/ClickFlow/pull/24) | BIG-31: measure partition and worker scaling with a full verified matrix | merged |
 | [#25](https://github.com/CuongNguyen-0712/ClickFlow/pull/25) | BIG-29: Register idempotent S3 Sink and verify real MinIO readback | merged |
 
-### TV3 Thanh Trúc (`@gnasche-tntt`)
+### TV3 Trần Nguyễn Thanh Trúc (`@gnasche-tntt`)
 
 | PR | Nội dung | Trạng thái |
 |---|---|---|

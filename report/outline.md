@@ -5,8 +5,8 @@ Mỗi chương một file `report/chNN_*.md`, hình vào `report/figures/`, số
 | Chương | Nội dung | Người viết | Nguồn số liệu | Jira | File |
 |---|---|---|---|---|---|
 | 1. Giới thiệu | Bài toán, 4 câu hỏi kỹ thuật, phạm vi Sources → Ingestion → Storage, vì sao cần Big Data (Volume/Velocity/Veracity/phân tán) | TV4 Nguyễn Quốc Cường | README, EDA | BIG-55 | `ch01_introduction.md` |
-| 2. Cơ sở lý thuyết | Kafka (KRaft, partition, RF, ISR, idempotence); Data Lake, Delta Lake (ACID, time travel, OPTIMIZE/ZORDER); Spark Structured Streaming (checkpoint, watermark) | TV2 Tiến An (Kafka), TV3 Thanh Trúc (Delta/Spark) | — | BIG-53, BIG-54 | `ch02_kafka.md`, `ch02_data_lake_delta.md` |
-| 3. Dữ liệu và yêu cầu | Nguồn Kaggle, schema C1, kết quả EDA 2019-Nov, các mức Dev/Demo/Full, cách tạo Velocity/Veracity | TV1 Thơ Trần | `benchmarks/results/eda-2019-Nov.json` | BIG-52 | `ch03_data.md` |
+| 2. Cơ sở lý thuyết | Kafka (KRaft, partition, RF, ISR, idempotence); Data Lake, Delta Lake (ACID, time travel, OPTIMIZE/ZORDER); Spark Structured Streaming (checkpoint, watermark) | TV2 Nguyễn Tiến An (Kafka), TV3 Trần Nguyễn Thanh Trúc (Delta/Spark) | — | BIG-53, BIG-54 | `ch02_kafka.md`, `ch02_data_lake_delta.md` |
+| 3. Dữ liệu và yêu cầu | Nguồn Kaggle, schema C1, kết quả EDA 2019-Nov, nghiệm thu 01–07/11 và EDA cả tháng, cách tạo Velocity/Veracity | TV1 Trần Đỗ Dáng Thơ | `benchmarks/results/eda-2019-Nov.json` | BIG-52 | `ch03_data.md` |
 | 4. Thiết kế | Kiến trúc, data contract C1–C5, thiết kế topic/producer (ingestion), vùng lake/phân vùng/luật kiểm tra (storage), cấu trúc repo | TV2 (ingestion), TV3 (storage) | README, `contracts/` | BIG-53, BIG-54 | `ch04_ingestion.md`, `ch04_storage.md` |
 | 5. Cài đặt | Docker Compose, phiên bản ghim, Makefile, cách chạy, giám sát | TV4 | `docker-compose.yml`, README | BIG-55 | `ch05_setup.md` |
 | 6. Thực nghiệm | E1–E6: biến, cách đo, bảng/biểu đồ, ≥ 3 lần/cấu hình | TV4 tổng hợp; mỗi người viết E của mình | `benchmarks/results/` | BIG-55 | `ch06_experiments.md` (tổng hợp), `ch06_ingestion_experiments.md` |

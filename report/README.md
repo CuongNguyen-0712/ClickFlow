@@ -2,13 +2,13 @@
 
 [Bản PDF](ClickFlow_report.pdf) gồm tóm tắt, mục lục, chín chương, phụ lục hợp đồng dữ liệu, tài liệu tham khảo, đóng góp và khai báo AI.
 
-Điền lớp vào ô **Lớp học phần** trên bìa PDF rồi lưu bản để nộp. Dựng lại PDF từ mã nguồn sẽ tạo ô lớp trống.
-
 Từ thư mục gốc, chạy `uv run --with markdown --with pymupdf python report/build_pdf.py`. Chương trình dùng Chrome hoặc Edge để in A4 hai lượt, xác định số trang, sau đó tạo dấu trang trong PDF. Xem thứ tự chương tại [build_pdf.py](build_pdf.py). Bản đo riêng của TV2 được lưu tại [ch06_ingestion_experiments.md](ch06_ingestion_experiments.md). Chương 6 tổng hợp dùng ma trận E1 chính thức 39 lượt.
 
 [Video demo 5 phút 27 giây](ClickFlow_demo.mp4) có phụ đề tiếng Việt, sử dụng hình chụp hệ thống, bản ghi E4a và E4b cùng bảng đối soát. Đoạn Kafka UI bắt đầu ở 02:24, đoạn khôi phục Spark ở 03:33. PDF đính kèm bảng thống kê nguồn, bảng đối chiếu E6, danh sách phân vùng MinIO và tổng hợp benchmark.
 
 ## Kiểm tra số liệu
+
+Phạm vi chính là 01–07/11/2019 (UTC), 11.570.698 sự kiện. Chạy `python -m benchmarks.check_demo_week` để đối chiếu bộ bằng chứng lưu ngày 11/12. CSV đối soát và manifest của tuần được đính kèm PDF. EDA bao phủ toàn tháng. Lượt Full tạm dừng, không cộng vào kết quả tuần.
 
 - [Thống kê CSV](../benchmarks/results/eda-2019-Nov.json) lưu số dòng theo ngày, giờ UTC, loại sự kiện và trường trống.
 - [Bảng đo chung](../benchmarks/results/consolidated/ingestion_runs_summary.csv) giữ số lần lặp và các chỉ tiêu đo được theo từng cấu hình. Xem [hướng dẫn tổng hợp](../benchmarks/results/README.md).

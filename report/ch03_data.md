@@ -44,10 +44,10 @@ Ngày 16/11 có 6.502.957 sự kiện, gấp 4,50 lần ngày 01/11. Riêng ba n
 |---|---:|---|
 | Mẫu | 100.000 | Kiểm tra schema và lặp phép đo với đầu vào cố định |
 | Dev ngày 01/11 | 1.445.360 | Kiểm tra tích hợp và đối soát độc lập |
-| Demo ngày 01–07/11 | 11.570.698 | Kiểm tra tính liên tục và phục hồi qua nhiều ngày |
-| Full ngày 01–30/11 | 67.501.979 | Xác định khối lượng nguồn và kiểm tra tải cao điểm |
+| **Nghiệm thu 01–07/11** | **11.570.698** | Đối soát từng ngày từ CSV qua Kafka đến Delta |
+| EDA ngày 01–30/11 | 67.501.979 | Thống kê phân bố và nhận diện ngày cao điểm |
 
-Tuần đầu chỉ chiếm 17,14% số dòng và nằm trước đợt cao điểm. Vì vậy cần đo riêng các ngày giữa tháng trước khi dự báo thời gian nạp Full.
+Tuần đầu chiếm 17,14% số dòng và bao gồm cả ngày thường lẫn cuối tuần. Khoảng này cho phép kiểm tra ranh giới ngày UTC và phục hồi qua nhiều phân vùng trong giới hạn bộ nhớ của máy. Ba ngày cao điểm 15–17/11 nằm ngoài phạm vi nghiệm thu.
 
 ## 3.4. Từ dữ liệu lịch sử đến luồng sự kiện
 

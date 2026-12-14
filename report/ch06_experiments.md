@@ -186,14 +186,16 @@ Kịch bản: simulator phát lại 01–07/11/2019 với `--faults` (seed 42). 
 - **Tỷ lệ null ở bronze** (từ dữ liệu gốc): `category_code` 31,6–34,4%, `brand` 13,4–14,9%, `user_session` và `price` 0%.
 - Trong lúc chạy có ba sự cố: lỗi MinIO 400 tạm thời, một batch làm counter Prometheus nhận giá trị âm, và Docker Desktop khởi động lại. Cả ba lần đều chạy tiếp từ cùng checkpoint, và MERGE insert-only không tạo bản trùng.
 
-Kết luận: luật chất lượng tách đúng 100% bản ghi hỏng và trùng trên 11,57 triệu sự kiện. Tiêu chí chặt về bộ đếm drop chỉ đạt 4/7 vì metric của Spark không chịu được việc chạy lại task.
+Bảy ngày đều đạt tiêu chí dữ liệu. Riêng bộ đếm Spark khớp 4/7 ngày. Để xác định nguyên nhân của 405 lượt ghi thừa, cần đối chiếu bộ đếm theo từng lần Spark thực thi lại tác vụ.
 
 
 **Đối soát độc lập theo luồng.** Trong [bảng kiểm toán E6](../benchmarks/results/e6-20261212/accounting.csv), tổng số sự kiện được producer xác nhận là 11.593.895. Cộng số dòng ở đầu vào của từng batch đã ghi, tính mỗi mã batch một lần trong ngày, thu được 11.582.352. Chênh lệch là 11.543, đúng bằng số bản trùng đã chèn. Cả bảy ngày đều khớp theo phép kiểm này, đồng thời cột strict_match giữ kết quả của bộ đếm gốc. Phép trừ chỉ hợp lệ cho lần chạy cô lập có số bản đến muộn bằng 0 và đủ log giao nhận.
 
-## 6.9. Phạm vi xác nhận tải tháng
+## 6.9. Phạm vi nghiệm thu và kiểm tra lại kết quả
 
-Quét toàn bộ CSV thu được 67.501.979 dòng trong 30 ngày. Lượt Demo đã đối soát 11.570.698 dòng. Để đánh giá sức tải tháng, quy trình chia tháng thành từng đợt tối đa bảy ngày, ghi vào bảng và checkpoint riêng, rồi đối chiếu theo từng ngày. Chỉ khi có đủ 30 báo cáo khớp mới có thể kết luận về tính toàn vẹn của cả tháng. Thời gian quét CSV không đại diện cho thời gian nạp qua Kafka và Delta.
+Phạm vi nghiệm thu gồm bảy ngày UTC từ 01 đến hết 07/11/2019. Simulator phát tuần tự bằng một tiến trình để sự kiện của ngày sau không đẩy watermark vượt qua dữ liệu ngày trước. Kafka xác nhận 11.570.698 sự kiện trong 647,2 giây, trung bình 17.877,6 sự kiện/giây. Đây là tốc độ phát đến Kafka. Spark còn phải xử lý dữ liệu chờ sau khi producer kết thúc.
+
+Hai lượt chạy Spark ghi lần lượt 8.004.563 và 3.566.135 dòng vào Bronze. Tổng khớp với số Kafka xác nhận. Lệnh `python -m benchmarks.check_demo_week` kiểm tra lại log, manifest, bảy báo cáo JSON và [bảng đối soát](../benchmarks/results/demo-week-20261211/reconcile.csv) với EDA. Bảng 7.1 trình bày từng ngày.
 
 ## 6.10. Đối chiếu với thang điểm giữa kỳ
 
@@ -209,4 +211,4 @@ Bảng 6.8 dẫn tới bằng chứng cho từng tiêu chí ở mục 6.2, trang
 | Chất lượng báo cáo và khả năng tái lập | 1,0 | Chương 5 và phụ lục H hướng dẫn chạy từ mẫu 100.000 dòng. Có mã nguồn, cấu hình, nguồn số liệu, phân công và khai báo AI. |
 | **Tổng** | **10,0** | **Sáu tiêu chí theo đề** |
 
-Kết quả kiểm chứng xuyên suốt áp dụng cho tuần 01–07/11. Số liệu toàn tháng ở chương 3 mô tả đầu vào. Các lần chạy E4 và E6 có phạm vi riêng, nên kết luận về phục hồi và chất lượng chỉ áp dụng cho kịch bản đã thử.
+Kết quả bảy ngày áp dụng cho luồng sạch. E4 kiểm tra phục hồi trong tình huống gây lỗi có kiểm soát. E6 dùng cùng khoảng ngày với dữ liệu được chèn lỗi riêng.

@@ -46,6 +46,8 @@ TARGETS = {
     "upload":   [COMPOSE + ["exec", "-T", "minio", "sh", "-c", UPLOAD_SH]],
     "sample":   [SPARK_SUBMIT + ["/opt/app/src/sources/make_sample.py"]],
     "replay":   [[sys.executable, "-m", "src.sources.simulator", "--day", DAY, "--speed", SPEED, *REPLAY_OPTS]],
+    "replay-week": [[sys.executable, "-m", "src.sources.simulator", "--day", "2019-11-01..2019-11-07",
+                     "--mode", "producer", "--workers", "1", "--no-faults", "--speed", "1000", "--file", "data/raw/2019-Nov.csv"]],
     "stream":   [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py", *(["--config", os.environ["STREAM_CONFIG"]] if os.environ.get("STREAM_CONFIG") else [])]],
     "stream-sample":      [SPARK_SUBMIT + ["/opt/app/src/storage/stream_to_bronze.py", "--source", "sample"]],
     "test-sample-bronze": [SPARK_SUBMIT + ["/opt/app/tests/integration/sample_bronze_checks.py"]],

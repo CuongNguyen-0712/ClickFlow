@@ -45,7 +45,7 @@ acks=all không làm giảm thông lượng đo được ở E1 mà chỉ tăng 
 
 - **Một máy:** 3 broker, 2 worker Spark và MinIO chia chung CPU, RAM và đĩa. Kết quả E2 không phản ánh khả năng mở rộng trên cụm thật.
 - **RAM:** VM Docker khoảng 7,5–7,8 GB không đủ cho micro-batch 500.000 dòng khi bảng bronze đã lớn. Nạp mức Demo và lần kiểm chứng 01/11 đều gặp `Cannot allocate memory` và phải chạy lại với `max_offsets_per_trigger` 100.000.
-- **Mẫu hữu hạn:** E1–E5 dùng cohort 20.000–100.000 dòng. Mức Full (cả tháng, 67.501.979 sự kiện, [BIG-50](https://nguyenquoccuong07122004.atlassian.net/browse/BIG-50)) chưa có kết quả đối soát đủ 30 ngày.
+- **Giới hạn mẫu.** E1–E5 dùng các tập 20.000–100.000 dòng. Tuần nghiệm thu chưa bao gồm ngày 16/11 có 6.502.957 sự kiện. Tốc độ quan sát được trong tuần đầu chưa đủ để dự báo thời gian xử lý ngày cao điểm.
 - **Số lần lặp:** 3 lần/cấu hình đủ để thấy SD lớn ở E1/E3 nhưng không đủ để kiểm định thống kê; chương này chỉ kết luận khi chênh lệch vượt SD.
 - **Độ trễ khi backlog:** p50 `produced_at → ingested_at` ở mức Demo lên tới hàng nghìn giây do Spark chậm hơn tốc độ phát. Đây không phải độ trễ ở tải bình thường; độ trễ đó lấy từ E3.
 

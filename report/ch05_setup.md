@@ -60,6 +60,8 @@ python run.py download
 python run.py upload
 ```
 
+**Lượt nghiệm thu bảy ngày.** Dùng môi trường riêng có topic rỗng, bảng và checkpoint riêng. Đặt CSV tháng tại `data/raw/2019-Nov.csv` và bản giống hệt trên MinIO. Bật `python run.py stream` với nguồn Kafka, sau đó chạy `python run.py replay-week` ở cửa sổ khác. Khi Spark xử lý hết dữ liệu, tạo manifest với `--days 2019-11-01..2019-11-07`, số ACK thực tế và log của từng driver. Chạy verify lần lượt với từng giá trị DAY trong tuần. Để kiểm tra bộ kết quả có sẵn, dùng `python -m benchmarks.check_demo_week`.
+
 Để tái lập một ngày theo cách hữu hạn, phát xong rồi dùng `stream-drain` để xử lý đến offset cuối đã có. Cách này giúp xác định ranh giới lần chạy. Khi cần đo độ trễ lúc đang phát, phải khởi động `python run.py stream` trước và dùng terminal khác để phát dữ liệu.
 
 ```powershell
